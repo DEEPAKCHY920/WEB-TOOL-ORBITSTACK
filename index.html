@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PDF Converter - 100% Free & Secure | Orbitstack</title>
+  
+  <!-- SEO & OpenGraph Meta Tags -->
+  <meta name="description" content="Convert JPG, PNG, JPEG, WEBP and multiple images to high-quality PDF files instantly. 100% free, secure client-side conversion, no registration required.">
+  <meta name="keywords" content="Image to PDF Converter, JPG to PDF, PNG to PDF, WEBP to PDF, Convert Images to PDF Online, Free Image to PDF Converter, Orbitstack">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://orbitstack.tools/image-to-pdf">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image to PDF Converter - 100% Free & Secure | Orbitstack">
+  <meta property="og:description" content="Convert JPG, PNG, JPEG, WEBP images to PDF in seconds. Customizable page size, orientation, and margins. Processed 100% locally in your browser.">
+  <meta property="og:image" content="assets/logo.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Structured Data (Schema.org FAQ) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Orbitstack Image to PDF Converter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Convert JPG, PNG, and other images to high-quality PDF files instantly and securely in your browser."
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Wave Gradients (matching reference design) -->
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- SITE HEADER / NAVBAR -->
+  <header class="site-header">
+    <div class="site-container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <!-- Logo -->
+        <a href="index.html" class="nav-brand" aria-label="Orbitstack Home">
+          <img src="assets/logo.svg" alt="Orbitstack Logo" class="nav-logo-img">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="#converter" class="nav-link active">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#related-tools" class="nav-link">
+              PDF Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="#converter" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Image to PDF
+              </a>
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                Merge PDF
+              </a>
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Compress PDF
+              </a>
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                Split PDF
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#related-tools" class="nav-link">
+              Image Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg>
+                Compress Image
+              </a>
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                Resize Image
+              </a>
+              <a href="#related-tools" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Convert Image
+              </a>
+            </div>
+          </li>
+          <li class="nav-item"><a href="#related-tools" class="nav-link">All Tools</a></li>
+          <li class="nav-item"><a href="#guide" class="nav-link">Blog</a></li>
+        </ul>
+
+        <!-- Right Side Nav Actions -->
+        <div class="nav-actions">
+          <!-- Search Button -->
+          <button type="button" class="icon-btn" id="searchBtn" aria-label="Search tools" title="Search tools">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+
+          <!-- Login Button -->
+          <button type="button" class="btn-login" id="loginBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Login</span>
+          </button>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button type="button" class="nav-toggle-btn" id="navToggle" aria-label="Open mobile menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="site-container" id="converter">
+    
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <!-- Badge Pill -->
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <!-- Main Title -->
+      <div class="hero-title-wrap">
+        <div class="hero-title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">Image to PDF <span class="gradient-text">Converter</span></h1>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle">Convert JPG, PNG, JPEG, WEBP and other images to a high-quality PDF file instantly.</p>
+
+      <!-- Trust Indicators -->
+      <div class="hero-trust-row">
+        <div class="trust-item">
+          <span class="trust-check">✓</span>
+          <span>100% Free</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">✓</span>
+          <span>No Registration</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-check">✓</span>
+          <span>Secure & Private</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE WORKSPACE CARD (Left: Upload/Thumbnails, Right: Settings) -->
+    <section class="converter-card" aria-label="Image to PDF Converter Workspace">
+      <div class="converter-grid">
+        
+        <!-- LEFT COLUMN: Upload Area & Image Preview Tray -->
+        <div class="converter-main-col">
+          <!-- Hidden File Input -->
+          <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/jpg" style="display: none;">
+
+          <!-- Large Dropzone -->
+          <div class="upload-dropzone" id="dropzone" role="button" tabindex="0" aria-label="Dropzone for image upload">
+            <div class="dropzone-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16l-4-4-4 4"/>
+                <path d="M12 12v9"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+            </div>
+            <h2 class="dropzone-title">Drag & Drop Images Here</h2>
+            <p class="dropzone-sub">or click to upload from your device</p>
+            <button type="button" class="btn-choose" id="chooseFilesBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Choose Images</span>
+            </button>
+            <p class="dropzone-meta">Supported formats: JPG, JPEG, PNG, WEBP &nbsp;|&nbsp; Max 50 images</p>
+          </div>
+
+          <!-- Upload Stats Bar (revealed when files are selected) -->
+          <div class="upload-stats-bar" id="uploadStats">
+            <div class="stats-badges">
+              <span class="badge-tag" id="imageCountBadge">0 images</span>
+              <span id="totalSizeBadge">0 MB</span>
+            </div>
+            <div class="stats-actions">
+              <button type="button" class="btn-sm-outline" id="addMoreBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Add More
+              </button>
+              <button type="button" class="btn-sm-danger" id="clearAllBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <!-- Thumbnails Preview Tray -->
+          <div class="thumbnails-tray">
+            <div class="preview-container" id="previewContainer">
+              <!-- Dynamically populated or empty hint -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: PDF Settings Panel -->
+        <aside class="converter-sidebar" aria-label="PDF Generation Settings">
+          <div class="settings-panel">
+            <div class="settings-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>PDF Settings</span>
+            </div>
+
+            <!-- Page Size -->
+            <div class="setting-group">
+              <label class="setting-label" for="pageSize">Page Size</label>
+              <div class="select-wrapper">
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <select id="pageSize" class="form-select">
+                  <option value="a4" selected>A4 (210 × 297 mm)</option>
+                  <option value="a3">A3 (297 × 420 mm)</option>
+                  <option value="a5">A5 (148 × 210 mm)</option>
+                  <option value="letter">Letter (216 × 279 mm)</option>
+                  <option value="legal">Legal (216 × 356 mm)</option>
+                  <option value="custom">Custom Size</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+
+              <!-- Custom Dimensions (shown only if Custom Size selected) -->
+              <div class="custom-dimensions-grid" id="customDimensionsGroup" style="display: none;">
+                <div class="input-with-unit">
+                  <input type="number" id="customWidth" class="form-input no-icon" placeholder="Width" value="210" min="50" max="1000">
+                  <span class="input-unit">mm</span>
+                </div>
+                <div class="input-with-unit">
+                  <input type="number" id="customHeight" class="form-input no-icon" placeholder="Height" value="297" min="50" max="1000">
+                  <span class="input-unit">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Orientation -->
+            <div class="setting-group">
+              <label class="setting-label">Orientation</label>
+              <div class="orientation-toggle">
+                <button type="button" class="orientation-btn active" id="orientationPortrait">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/></svg>
+                  <span>Portrait</span>
+                </button>
+                <button type="button" class="orientation-btn" id="orientationLandscape">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+                  <span>Landscape</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Fit -->
+            <div class="setting-group">
+              <label class="setting-label" for="imageFit">Image Fit</label>
+              <div class="select-wrapper">
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                <select id="imageFit" class="form-select">
+                  <option value="fit" selected>Fit to Page</option>
+                  <option value="fill">Fill Page</option>
+                  <option value="original">Original Size</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <!-- Page Margin -->
+            <div class="setting-group">
+              <label class="setting-label" for="pageMargin">Page Margin</label>
+              <div class="select-wrapper">
+                <svg class="select-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" stroke-dasharray="2 2"/></svg>
+                <select id="pageMargin" class="form-select">
+                  <option value="medium" selected>Medium (20 mm)</option>
+                  <option value="none">No Margin (0 mm)</option>
+                  <option value="small">Small (10 mm)</option>
+                  <option value="large">Large (30 mm)</option>
+                  <option value="custom">Custom Margin</option>
+                </select>
+                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+
+              <!-- Custom Margin (shown if Custom selected) -->
+              <div class="setting-group" id="customMarginGroup" style="display: none; margin-top: 10px;">
+                <div class="input-with-unit">
+                  <input type="number" id="customMargin" class="form-input no-icon" placeholder="Margin in mm" value="15" min="0" max="100">
+                  <span class="input-unit">mm</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Advanced Settings Accordion -->
+            <button type="button" class="advanced-settings-toggle" id="toggleAdvancedBtn">
+              <span>Additional Settings</span>
+              <svg class="toggle-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div class="advanced-settings-panel" id="advancedSettingsPanel">
+              <!-- Image Quality -->
+              <div class="setting-group">
+                <label class="setting-label" for="imageQuality">Image Quality</label>
+                <select id="imageQuality" class="form-select no-icon" style="padding-left: 14px;">
+                  <option value="1.0">High (100% Original)</option>
+                  <option value="0.85" selected>Medium (Balanced, Recommended)</option>
+                  <option value="0.65">Low (Compressed & Smaller File)</option>
+                </select>
+              </div>
+
+              <!-- Output PDF Filename -->
+              <div class="setting-group">
+                <label class="setting-label" for="pdfFileName">PDF Filename</label>
+                <input type="text" id="pdfFileName" class="form-input no-icon" value="orbitstack-converted.pdf" placeholder="document-name.pdf">
+              </div>
+
+              <!-- Page Numbering Toggle -->
+              <div class="setting-group">
+                <label class="checkbox-label" for="pageNumbering">
+                  <input type="checkbox" id="pageNumbering">
+                  <span>Add page numbering (Page X of Y)</span>
+                </label>
+              </div>
+
+              <!-- Page Background Color -->
+              <div class="setting-group">
+                <label class="setting-label" for="pageBgColor">Page Background Color</label>
+                <div class="color-picker-row">
+                  <input type="color" id="pageBgColor" class="color-input" value="#FFFFFF">
+                  <span style="font-size: 0.85rem; color: var(--text-muted);">White (Default)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Convert CTA Button -->
+            <button type="button" class="btn-convert-main" id="convertBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Convert to PDF</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+
+            <!-- Progress Bar -->
+            <div class="progress-wrapper" id="progressWrapper">
+              <div class="progress-header">
+                <span id="progressStatus">Converting images...</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- FOUR FEATURE HIGHLIGHTS (Directly Under Main Card) -->
+    <section class="feature-highlights-row" aria-label="Orbitstack Key Advantages">
+      <div class="feature-pill-card">
+        <div class="feature-pill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="feature-pill-title">Secure & Private</h3>
+          <p class="feature-pill-desc">Your files are not stored</p>
+        </div>
+      </div>
+
+      <div class="feature-pill-card">
+        <div class="feature-pill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="feature-pill-title">Fast Conversion</h3>
+          <p class="feature-pill-desc">Convert in seconds</p>
+        </div>
+      </div>
+
+      <div class="feature-pill-card">
+        <div class="feature-pill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.267-8-12.356-8-5.096 0-5.096 8 0 8 5.095 0 7.267-8 12.356-8z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="feature-pill-title">No Limits</h3>
+          <p class="feature-pill-desc">Convert multiple images</p>
+        </div>
+      </div>
+
+      <div class="feature-pill-card">
+        <div class="feature-pill-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="feature-pill-title">Works on All Devices</h3>
+          <p class="feature-pill-desc">Mobile, tablet & desktop</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: HOW TO CONVERT IMAGES TO PDF (3 STEPS) -->
+    <section class="section-block" id="how-it-works">
+      <div class="section-title-wrap">
+        <span class="section-badge">Simple 3-Step Process</span>
+        <h2 class="section-title">How to Convert Images to PDF</h2>
+        <p class="section-desc">Turn your individual snapshots, receipts, photos, or documents into a neat PDF document in three effortless steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num-badge">1</span>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Upload Images</h3>
+          <p class="step-desc">Drag and drop or browse up to 50 JPG, PNG, JPEG, or WEBP images. You can also paste directly from your clipboard.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num-badge">2</span>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Customize Settings</h3>
+          <p class="step-desc">Pick page size (A4, Letter, etc.), orientation, fit mode, and margins. Drag thumbnails to rearrange page order with ease.</p>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num-badge">3</span>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </div>
+          <h3 class="step-title">Convert & Download</h3>
+          <p class="step-desc">Click Convert to PDF. Your file is created directly on your machine in seconds and downloads immediately.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: RELATED PDF TOOLS -->
+    <section class="section-block" id="related-tools">
+      <div class="section-title-wrap">
+        <span class="section-badge">Explore Orbitstack Suite</span>
+        <h2 class="section-title">Related PDF & Image Tools</h2>
+        <p class="section-desc">More lightning-fast, privacy-first web utilities designed for everyday productivity.</p>
+      </div>
+
+      <div class="related-tools-grid">
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">Merge PDF</h3>
+            <p class="tool-desc">Combine multiple PDF documents into one ordered file.</p>
+          </div>
+        </a>
+
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">Compress PDF</h3>
+            <p class="tool-desc">Reduce PDF file size without sacrificing readability.</p>
+          </div>
+        </a>
+
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon emerald">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">Split PDF</h3>
+            <p class="tool-desc">Extract single pages or custom page ranges into new PDFs.</p>
+          </div>
+        </a>
+
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">PDF to JPG</h3>
+            <p class="tool-desc">Convert PDF pages into high-resolution JPG images.</p>
+          </div>
+        </a>
+
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon rose">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">Protect PDF</h3>
+            <p class="tool-desc">Encrypt sensitive PDF documents with secure passwords.</p>
+          </div>
+        </a>
+
+        <a href="#converter" class="tool-card">
+          <div class="tool-icon indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="16 13 12 17 8 13"/></svg>
+          </div>
+          <div>
+            <h3 class="tool-title">PDF to Word</h3>
+            <p class="tool-desc">Convert your PDF files to editable DOCX text format.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION: SEO & KNOWLEDGE GUIDE -->
+    <section class="section-block" id="guide">
+      <article class="seo-article">
+        <h2>The Ultimate Free Image to PDF Converter Online</h2>
+        <p>In modern digital workflows, compiling scanned receipts, high-resolution photographs, whiteboard sketches, graphic design portfolios, and client deliverables into a single professional PDF is an essential daily need. <strong>Orbitstack Image to PDF Converter</strong> gives you an unmatched browser-native solution that transforms JPG, PNG, WEBP, and JPEG images into crisp, polished PDF files in milliseconds.</p>
+
+        <h3>Why Choose Client-Side In-Browser Conversion?</h3>
+        <p>Unlike traditional online converter services that upload your confidential documents and photos to remote cloud servers, Orbitstack processes 100% of your images locally in your browser sandbox using Web Standards and JavaScript. This provides key advantages:</p>
+        <ul>
+          <li><strong>Absolute Data Privacy:</strong> Your photos, legal documents, IDs, and sensitive paperwork never leave your device.</li>
+          <li><strong>Zero Upload Latency:</strong> No waiting for gigabytes of high-res images to upload over sluggish networks.</li>
+          <li><strong>Completely Free with No Caps:</strong> No registration, no watermarks, and no hidden subscriptions.</li>
+          <li><strong>Offline Capable:</strong> Once loaded, the converter runs smoothly even without active internet connection.</li>
+        </ul>
+
+        <h3>Supported Image Formats & Best Practices</h3>
+        <p>Orbitstack natively supports all modern web image formats:</p>
+        <ul>
+          <li><strong>JPG / JPEG:</strong> Ideal for photographic images, camera captures, and scans. Ensures balanced compression and crisp rendering.</li>
+          <li><strong>PNG:</strong> Preserves sharp typography, vector graphics, transparency, and high-contrast line work.</li>
+          <li><strong>WEBP:</strong> Modern high-efficiency format delivering superior visual quality with smaller file weight.</li>
+        </ul>
+
+        <h3>Customizable Page Dimensions & Proportional Fitting</h3>
+        <p>Tailor your resulting PDF to match exact print or distribution requirements. Choose international standard ISO sizes like <strong>A4</strong>, <strong>A3</strong>, and <strong>A5</strong>, or North American standards such as <strong>US Letter</strong> and <strong>Legal</strong>. With flexible margin options (None, Small, Medium, Large) and intelligent aspect-ratio preservation, your imagery is never clipped or distorted awkwardly.</p>
+      </article>
+    </section>
+
+    <!-- SECTION: FREQUENTLY ASKED QUESTIONS -->
+    <section class="section-block" id="faqs">
+      <div class="section-title-wrap">
+        <span class="section-badge">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Everything you need to know about converting images to PDF with Orbitstack.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item active">
+          <button type="button" class="faq-question">
+            <span>Is Orbitstack Image to PDF really 100% free?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Yes! Orbitstack is 100% free with no registration, no daily quota, no email capture, and no watermarks added to your output PDF documents.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Are my images and converted PDFs safe and private?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Absolutely. Your files are processed strictly inside your own browser window using client-side JavaScript. They are never transmitted, uploaded, or stored on any external server.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How many images can I convert into a single PDF?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            You can upload up to 50 images in a single conversion session. You can reorder the pages anytime by dragging the thumbnail cards before generating the PDF.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Can I change the order of the images before converting?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Yes. Simply grab the drag handle (⋮⋮) on any thumbnail preview card and drag it into your desired sequence. The numbering updates automatically.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Does this converter work on mobile devices?</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Yes! Orbitstack is fully responsive and optimized for touchscreens on iPhones, iPads, Android smartphones, tablets, and desktop workstations.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROFESSIONAL FOOTER (MATCHING USER REFERENCE DESIGN) -->
+  <footer class="site-footer">
+    <!-- Ambient Wave Glows for Footer -->
+    <div class="footer-glow-top-left" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-left" aria-hidden="true"></div>
+    <div class="footer-glow-top-right" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-right" aria-hidden="true"></div>
+
+    <div class="site-container">
+      <div class="footer-main-grid">
+        <!-- Brand Info Column -->
+        <div class="footer-brand-col">
+          <div class="footer-brand-header">
+            <a href="index.html" class="footer-brand-logo" aria-label="Orbitstack Home">
+              <svg class="footer-logo-svg" viewBox="0 0 170 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ftPlanet" x1="4" y1="4" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A78BFA"/>
+                    <stop offset="50%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                  <linearGradient id="ftRing" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C4B5FD"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="19" cy="19" r="11" fill="url(#ftPlanet)"/>
+                <circle cx="16" cy="15" r="3.5" fill="#FFFFFF" fill-opacity="0.35"/>
+                <ellipse cx="19" cy="19" rx="16" ry="6" transform="rotate(-28 19 19)" stroke="url(#ftRing)" stroke-width="2.5" fill="none"/>
+                <circle cx="31" cy="12" r="2.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1"/>
+                <text x="44" y="26" font-family="'Poppins', 'Inter', sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">Orbit<tspan fill="#8B5CF6">stack</tspan></text>
+              </svg>
+            </a>
+            <span class="footer-suite-badge">Tools Suite</span>
+          </div>
+
+          <p class="footer-brand-desc">
+            Orbitstack is your all-in-one suite of secure, client-side web productivity tools. Fast, free, and built with privacy at the core.
+          </p>
+
+          <!-- 5 Social Icons -->
+          <div class="footer-social-row">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 1: PDF Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h4>PDF Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="#converter"><span>Image to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>Merge PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>Compress PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>Split PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>PDF to Word</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Image Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h4>Image Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="#converter"><span>JPG to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#converter"><span>PNG to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#converter"><span>WEBP to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>Compress Image</span><span class="chevron">›</span></a></li>
+            <li><a href="#related-tools"><span>Resize Image</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Company -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h4>Company</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="#guide"><span>About Us</span><span class="chevron">›</span></a></li>
+            <li><a href="#guide"><span>Blog</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Contact Us</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Support</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Legal -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Legal</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="#guide"><span>Privacy Policy</span><span class="chevron">›</span></a></li>
+            <li><a href="#guide"><span>Terms & Conditions</span><span class="chevron">›</span></a></li>
+            <li><a href="#guide"><span>Disclaimer</span><span class="chevron">›</span></a></li>
+            <li><a href="#guide"><span>Cookie Policy</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <!-- Left: Product Badge -->
+        <div class="footer-product-badge">
+          <svg class="product-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>A Product of <strong>Orbitstack</strong></span>
+        </div>
+
+        <!-- Center: Copyright & Local Security Note -->
+        <div class="footer-center-meta">
+          <div class="footer-copyright-text">&copy; 2026 Orbitstack. All rights reserved.</div>
+          <div class="footer-security-sub">
+            <svg class="sec-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>Processed 100% locally on your device. No user files or telemetry are stored on our servers.</span>
+          </div>
+        </div>
+
+        <!-- Right: Crafted By -->
+        <div class="footer-crafted-by">
+          <span>Crafted with <span class="heart-purple">💜</span> by <strong>Deepak Choudhary</strong></span>
+          <svg class="ext-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODALS: SUCCESS SCREEN, SEARCH, LOGIN
+       ======================================================================== -->
+
+  <!-- SUCCESS MODAL SCREEN -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      
+      <div class="success-icon-wrap">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+
+      <h2 class="success-modal-title" id="successTitle">Conversion Complete!</h2>
+      <p class="success-modal-sub">Your PDF has been generated and downloaded automatically.</p>
+
+      <div class="success-stats-box">
+        <div class="success-stat-item">
+          <span class="label">Document Name:</span>
+          <span class="val" id="successFileName">orbitstack-converted.pdf</span>
+        </div>
+        <div class="success-stat-item">
+          <span class="label">Total Pages:</span>
+          <span class="val" id="successPageCount">0 Pages</span>
+        </div>
+        <div class="success-stat-item">
+          <span class="label">PDF File Size:</span>
+          <span class="val" id="successFileSize">0 KB</span>
+        </div>
+      </div>
+
+      <div class="modal-btn-row">
+        <button type="button" class="btn-primary-block" id="downloadPdfBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF Again
+        </button>
+        <button type="button" class="btn-secondary-block" id="previewPdfBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Preview in New Tab
+        </button>
+        <button type="button" class="btn-secondary-block" id="convertAnotherBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Convert Another File
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal-overlay" id="searchModal" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle">
+    <div class="modal-box search-modal-box">
+      <button type="button" class="modal-close-btn" id="searchModalClose" aria-label="Close search">&times;</button>
+      <h3 id="searchModalTitle" style="font-size: 1.2rem; margin-bottom: 16px;">Quick Tool Search</h3>
+      
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-field" id="toolSearchInput" placeholder="Search 25+ PDF & Image tools..." autocomplete="off">
+      </div>
+
+      <div class="search-results-list" id="searchResultsList">
+        <a href="#converter" class="search-tool-item">
+          <div>
+            <div class="search-tool-title">Image to PDF Converter</div>
+            <div class="search-tool-desc">Convert JPG, PNG, WEBP images to PDF</div>
+          </div>
+        </a>
+        <a href="#related-tools" class="search-tool-item">
+          <div>
+            <div class="search-tool-title">Merge PDF</div>
+            <div class="search-tool-desc">Combine multiple PDF files into one</div>
+          </div>
+        </a>
+        <a href="#related-tools" class="search-tool-item">
+          <div>
+            <div class="search-tool-title">Compress PDF</div>
+            <div class="search-tool-desc">Reduce PDF size with minimal quality loss</div>
+          </div>
+        </a>
+        <a href="#related-tools" class="search-tool-item">
+          <div>
+            <div class="search-tool-title">Split PDF</div>
+            <div class="search-tool-desc">Separate single or multiple pages from a PDF</div>
+          </div>
+        </a>
+        <a href="#related-tools" class="search-tool-item">
+          <div>
+            <div class="search-tool-title">PDF to JPG</div>
+            <div class="search-tool-desc">Extract pages into high resolution JPGs</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" id="loginModalClose" aria-label="Close modal">&times;</button>
+      
+      <div class="login-tabs">
+        <button type="button" class="login-tab-btn active" id="tabSignIn">Sign In</button>
+        <button type="button" class="login-tab-btn" id="tabSignUp">Create Account</button>
+      </div>
+
+      <h3 id="loginTitle" style="font-size: 1.35rem; margin-bottom: 6px;">Welcome to Orbitstack</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">Access your saved preferences and cloud sync features.</p>
+
+      <form id="authForm">
+        <div class="setting-group">
+          <label class="setting-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input no-icon" placeholder="name@example.com" required>
+        </div>
+        <div class="setting-group">
+          <label class="setting-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-input no-icon" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary-block" style="margin-top: 18px;">
+          Continue to Orbitstack
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu-drawer" id="mobileMenu" role="dialog" aria-modal="true">
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-header">
+        <img src="assets/logo.svg" alt="Orbitstack" style="height: 32px;">
+        <button type="button" class="modal-close-btn" id="mobileMenuClose" style="position: static;">&times;</button>
+      </div>
+      <ul class="mobile-nav-links">
+        <li><a href="#converter" class="mobile-nav-link">Home</a></li>
+        <li><a href="#related-tools" class="mobile-nav-link">PDF Tools</a></li>
+        <li><a href="#related-tools" class="mobile-nav-link">Image Tools</a></li>
+        <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+        <li><a href="#guide" class="mobile-nav-link">Guides & Blog</a></li>
+        <li><a href="#faqs" class="mobile-nav-link">FAQs</a></li>
+      </ul>
+      <button type="button" class="btn-login" style="margin-top: 24px; justify-content: center;" onclick="document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('loginBtn').click();">
+        <span>Login</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- THIRD-PARTY LIBRARIES (jsPDF & SortableJS) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+  <!-- APPLICATION SCRIPTS -->
+  <script src="js/upload.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/image-to-pdf", "destination": "/tools/image-to-pdf.html" },
+    { "source": "/image-compressor", "destination": "/tools/image-compressor.html" },
+    { "source": "/pdf-to-jpg", "destination": "/tools/pdf-to-jpg.html" },
+    { "source": "/qr-code-generator", "destination": "/tools/qr-code-generator.html" },
+    { "source": "/word-counter", "destination": "/tools/word-counter.html" },
+    { "source": "/json-formatter", "destination": "/tools/json-formatter.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

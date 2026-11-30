@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbitstack Tools - Free Online PDF, Image & Developer Utilities</title>
+  
+  <!-- SEO & OpenGraph Meta Tags -->
+  <meta name="description" content="Free online tools to convert, compress, edit and manage your files. Image to PDF, Image Compressor, PDF to JPG, QR Generator, and more. 100% private & client-side.">
+  <meta name="keywords" content="Free Online Tools, Free PDF Tools, Online Image Compressor, Image to PDF Converter, PDF Converter Online, Free Image Tools, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbitstack Tools">
+  <meta property="og:title" content="Orbitstack Tools - Free Online PDF, Image & Developer Utilities">
+  <meta property="og:description" content="Powerful online tools. Simple. Fast. Free. Convert, compress, and edit files right in your browser.">
+  <meta property="og:url" content="https://tools.orbitstack.in/">
+  <meta property="og:image" content="assets/logo/logo.svg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Orbitstack Tools - Free Online Utilities">
+  <meta name="twitter:description" content="Convert, compress, and edit files online for free.">
+  <meta name="twitter:image" content="assets/logo/logo.svg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo/logo.svg">
+
+  <!-- Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/homepage.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Orbitstack Tools",
+    "url": "https://tools.orbitstack.in/",
+    "description": "Powerful online tools for PDF conversion, image compression, developer utilities, and productivity.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Orbitstack",
+      "url": "https://orbitstack.in"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Background Ambient Wave Accents -->
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- SITE HEADER / NAVBAR -->
+  <header class="site-header">
+    <div class="site-container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <!-- Logo -->
+        <a href="index.html" class="nav-brand" aria-label="Orbitstack Tools Home">
+          <img src="assets/logo/logo.svg" alt="Orbitstack Logo" class="nav-logo-img">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link active">Home</a>
+          </li>
+
+          <!-- PDF Tools Dropdown -->
+          <li class="nav-item">
+            <a href="#featured-tools" class="nav-link">
+              PDF Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="tools/image-to-pdf.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Image to PDF
+              </a>
+              <a href="tools/pdf-to-jpg.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                PDF to JPG
+              </a>
+              <a href="tools/image-to-pdf.html#converter" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                PDF Merger
+              </a>
+            </div>
+          </li>
+
+          <!-- Image Tools Dropdown -->
+          <li class="nav-item">
+            <a href="#featured-tools" class="nav-link">
+              Image Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="tools/image-compressor.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                Image Compressor
+              </a>
+              <a href="tools/image-compressor.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                Image Resizer
+              </a>
+              <a href="tools/image-compressor.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                JPG to PNG
+              </a>
+            </div>
+          </li>
+
+          <!-- Developer Tools Dropdown -->
+          <li class="nav-item">
+            <a href="#featured-tools" class="nav-link">
+              Developer Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="nav-dropdown">
+              <a href="tools/json-formatter.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                JSON Formatter
+              </a>
+              <a href="tools/qr-code-generator.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                QR Code Generator
+              </a>
+              <a href="tools/word-counter.html" class="dropdown-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                Word Counter
+              </a>
+            </div>
+          </li>
+
+          <li class="nav-item"><a href="#categories" class="nav-link">All Tools</a></li>
+          <li class="nav-item"><a href="#faqs" class="nav-link">Blog</a></li>
+        </ul>
+
+        <!-- Right Side Nav Actions -->
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="searchBtn" aria-label="Search tools" title="Search tools">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-login" id="loginBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Login</span>
+          </button>
+
+          <button type="button" class="nav-toggle-btn" id="navToggle" aria-label="Open mobile menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN HOMEPAGE CONTENT -->
+  <main>
+    
+    <!-- HERO SECTION -->
+    <section class="home-hero">
+      <div class="site-container">
+        <div class="home-hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Free Client-Side Online Utilities</span>
+        </div>
+
+        <h1 class="home-hero-title">
+          Everything You Need, <span class="gradient-text">All in One Place.</span>
+        </h1>
+
+        <p class="home-hero-sub">
+          Free online tools to convert, compress, edit and manage your files. Fast, secure and easy to use.
+        </p>
+
+        <!-- Big Search Bar with Live Suggestions -->
+        <div class="hero-search-wrapper">
+          <div class="hero-search-bar">
+            <svg class="search-icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="Search for a tool (e.g., Image to PDF, Compressor, QR Code)..." autocomplete="off">
+            <button type="button" class="hero-search-btn" id="heroSearchBtn">Search</button>
+          </div>
+
+          <!-- Suggestions Dropdown -->
+          <div class="search-suggestions-dropdown" id="searchSuggestionsDropdown"></div>
+        </div>
+
+        <!-- Category Shortcut Pills -->
+        <div class="category-filter-row">
+          <button type="button" class="cat-pill active" data-category="all">All Tools</button>
+          <button type="button" class="cat-pill" data-category="pdf">PDF Tools</button>
+          <button type="button" class="cat-pill" data-category="image">Image Tools</button>
+          <button type="button" class="cat-pill" data-category="developer">Developer Tools</button>
+          <button type="button" class="cat-pill" data-category="text">Text Tools</button>
+          <button type="button" class="cat-pill" data-category="productivity">Productivity</button>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="hero-trust-row">
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>100% Free Tools</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>No Registration Required</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>Secure Processing</span>
+          </div>
+          <div class="trust-item">
+            <span class="trust-check">✓</span>
+            <span>Fast Performance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD PLACEMENT 1 (RESERVED ADSENSE CONTAINER) -->
+    <div class="site-container">
+      <div class="ad-slot-container" id="adSlotHomepageTop" aria-hidden="true">
+        <span>Advertisement Placement</span>
+      </div>
+    </div>
+
+    <!-- FEATURED TOOLS SECTION -->
+    <section class="section-block" id="featured-tools">
+      <div class="site-container">
+        <div class="section-title-wrap">
+          <span class="section-badge">Browse Suite</span>
+          <h2 class="section-title">Popular Online Tools</h2>
+          <p class="section-desc">Handcrafted web tools that process files locally in your browser for absolute speed and privacy.</p>
+        </div>
+
+        <!-- Dynamic Tools Grid -->
+        <div class="tools-grid" id="toolsGrid">
+          <!-- Populated by js/app.js from tools-data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section-block" id="categories" style="background: #FFFFFF;">
+      <div class="site-container">
+        <div class="section-title-wrap">
+          <span class="section-badge">Categories</span>
+          <h2 class="section-title">Explore by Tool Category</h2>
+          <p class="section-desc">Find exactly the tool you need organized across our major utility categories.</p>
+        </div>
+
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <h3 class="category-title">PDF Tools</h3>
+            <p class="category-desc">Convert, merge, split, and extract PDF documents with zero software installation.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h3 class="category-title">Image Tools</h3>
+            <p class="category-desc">Compress, resize, convert, and optimize images with precision quality sliders.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="category-title">Developer Utilities</h3>
+            <p class="category-desc">JSON formatting, code minifiers, syntax validators, and encoding tools for programmers.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+            </div>
+            <h3 class="category-title">Text Tools</h3>
+            <p class="category-desc">Word counters, character statistics, case converters, and slug generators.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </div>
+            <h3 class="category-title">Productivity Tools</h3>
+            <p class="category-desc">QR code generators, calculation utilities, and daily productivity essentials.</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h3 class="category-title">File Converters</h3>
+            <p class="category-desc">Cross-format conversions between JPG, PNG, WEBP, and PDF documents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE ORBITSTACK SECTION -->
+    <section class="section-block">
+      <div class="site-container">
+        <div class="section-title-wrap">
+          <span class="section-badge">Why Orbitstack</span>
+          <h2 class="section-title">Built for Speed, Privacy & Simplicity</h2>
+          <p class="section-desc">Experience web utilities crafted for modern standards with no compromises.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 class="feature-box-title">Free Forever</h3>
+            <p class="feature-box-desc">No subscriptions, no hidden limits, and no registration required for our core tool catalog.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3 class="feature-box-title">Fast Processing</h3>
+            <p class="feature-box-desc">Cutting-edge client-side JavaScript processes your files instantly using your device's native CPU.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <h3 class="feature-box-title">Secure & Private</h3>
+            <p class="feature-box-desc">Your files never leave your computer. Everything runs in your browser's secure sandbox.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="feature-box-title">Works Everywhere</h3>
+            <p class="feature-box-desc">Fully responsive on mobile phones, tablets, and desktop computers across Chrome, Safari, and Edge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section-block" style="background: #FFFFFF;">
+      <div class="site-container">
+        <div class="section-title-wrap">
+          <span class="section-badge">Simple Workflow</span>
+          <h2 class="section-title">How Orbitstack Tools Works</h2>
+          <p class="section-desc">Get your files converted or edited in three effortless steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-badge">1</span>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3 class="step-title">Choose Your Tool</h3>
+            <p class="step-desc">Pick from our curated catalog of PDF converters, image tools, or developer utilities.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">2</span>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 class="step-title">Upload or Enter Data</h3>
+            <p class="step-desc">Drag & drop your files or paste text. Customize dimensions, quality, and margins.</p>
+          </div>
+
+          <div class="step-card">
+            <span class="step-badge">3</span>
+            <div class="step-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <h3 class="step-title">Process & Download</h3>
+            <p class="step-desc">Your results are processed in milliseconds and ready for instant single or batch ZIP download.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS SECTION -->
+    <section class="section-block" id="faqs">
+      <div class="site-container">
+        <div class="section-title-wrap">
+          <span class="section-badge">Frequently Asked Questions</span>
+          <h2 class="section-title">Got Questions? We've Got Answers.</h2>
+          <p class="section-desc">Learn more about our technology, privacy, and free utility services.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button type="button" class="faq-question">
+              <span>Is Orbitstack Tools really 100% free?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes! All core tools on Orbitstack Tools are 100% free without sign-up requirements, subscriptions, or watermarks.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>Are my files and documents private and secure?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Yes. All file processing runs directly in your browser using modern Web APIs. Your images, PDFs, and data are never sent to external servers or stored in any database.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>What file formats are supported?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              We support standard document and image formats including PDF, JPG, JPEG, PNG, WEBP, SVG, and JSON.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>What are the maximum upload and file size limits?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">
+              Most tools support batches of up to 50 files and up to 50 MB per file, powered seamlessly by your device's memory.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM ORBITSTACK FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-glow-top-left" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-left" aria-hidden="true"></div>
+    <div class="footer-glow-top-right" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-right" aria-hidden="true"></div>
+
+    <div class="site-container">
+      <div class="footer-main-grid">
+        <!-- Brand Info Column -->
+        <div class="footer-brand-col">
+          <div class="footer-brand-header">
+            <a href="https://tools.orbitstack.in" class="footer-brand-logo" aria-label="Orbitstack Tools">
+              <svg class="footer-logo-svg" viewBox="0 0 170 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ftPlanet" x1="4" y1="4" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A78BFA"/>
+                    <stop offset="50%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                  <linearGradient id="ftRing" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C4B5FD"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="19" cy="19" r="11" fill="url(#ftPlanet)"/>
+                <circle cx="16" cy="15" r="3.5" fill="#FFFFFF" fill-opacity="0.35"/>
+                <ellipse cx="19" cy="19" rx="16" ry="6" transform="rotate(-28 19 19)" stroke="url(#ftRing)" stroke-width="2.5" fill="none"/>
+                <circle cx="31" cy="12" r="2.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1"/>
+                <text x="44" y="26" font-family="'Poppins', 'Inter', sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">Orbit<tspan fill="#8B5CF6">stack</tspan></text>
+              </svg>
+            </a>
+            <span class="footer-suite-badge">Tools Platform</span>
+          </div>
+
+          <p class="footer-brand-desc">
+            Smart tools for a smarter digital world. Fast, free, and built with privacy at the core.
+          </p>
+
+          <div class="footer-social-row">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 1: PDF Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h4>PDF Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="tools/image-to-pdf.html"><span>Image to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/pdf-to-jpg.html"><span>PDF to JPG</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/image-to-pdf.html#converter"><span>Merge PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/pdf-to-jpg.html"><span>Split PDF</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Image Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h4>Image Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="tools/image-compressor.html"><span>Image Compressor</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/image-compressor.html"><span>Image Resizer</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/image-compressor.html"><span>JPG to PNG</span><span class="chevron">›</span></a></li>
+            <li><a href="tools/image-compressor.html"><span>PNG to JPG</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Company -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h4>Company</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="https://orbitstack.in" target="_blank" rel="noopener"><span>Orbitstack Parent</span><span class="chevron">›</span></a></li>
+            <li><a href="#featured-tools"><span>All Tools</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>About Us</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Contact Us</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Legal -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Legal</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="#faqs"><span>Privacy Policy</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Terms & Conditions</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Disclaimer</span><span class="chevron">›</span></a></li>
+            <li><a href="#faqs"><span>Cookie Policy</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <a href="https://orbitstack.in" target="_blank" rel="noopener" class="footer-product-badge">
+          <svg class="product-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>A Product of <strong>Orbitstack</strong></span>
+        </a>
+
+        <div class="footer-center-meta">
+          <div class="footer-copyright-text">&copy; 2026 Orbitstack. All rights reserved.</div>
+          <div class="footer-security-sub">
+            <svg class="sec-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>Processed 100% locally on your device. No user files or telemetry are stored on our servers.</span>
+          </div>
+        </div>
+
+        <div class="footer-crafted-by">
+          <span>Crafted with <span class="heart-purple">💜</span> by <strong>Deepak Choudhary</strong></span>
+          <svg class="ext-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div class="modal-overlay" id="globalSearchModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 580px;">
+      <button type="button" class="modal-close-btn" id="modalSearchClose">&times;</button>
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Quick Tool Search</h3>
+      
+      <div style="position: relative; margin-bottom: 16px;">
+        <input type="text" id="modalSearchInput" class="field-input" placeholder="Type a tool name, e.g. PDF, Image, JSON, QR..." autocomplete="off">
+      </div>
+
+      <div id="modalSearchResults" style="max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 440px;">
+      <button type="button" class="modal-close-btn" id="loginModalClose">&times;</button>
+      <h3 style="font-size: 1.35rem; margin-bottom: 6px;">Welcome to Orbitstack</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">Access your preferences across all Orbitstack tools.</p>
+      <form id="authForm">
+        <div class="form-field-group">
+          <label class="field-label">Email Address</label>
+          <input type="email" class="field-input" placeholder="name@example.com" required>
+        </div>
+        <div class="form-field-group">
+          <label class="field-label">Password</label>
+          <input type="password" class="field-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; height: 46px; margin-top: 14px;">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true">
+    <div class="mobile-drawer-content">
+      <div class="mobile-drawer-header">
+        <img src="assets/logo/logo.svg" alt="Orbitstack" style="height: 32px;">
+        <button type="button" class="modal-close-btn" id="mobileDrawerClose" style="position: static;">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+        <li><a href="tools/image-to-pdf.html" class="mobile-nav-link">Image to PDF</a></li>
+        <li><a href="tools/image-compressor.html" class="mobile-nav-link">Image Compressor</a></li>
+        <li><a href="tools/pdf-to-jpg.html" class="mobile-nav-link">PDF to JPG</a></li>
+        <li><a href="tools/qr-code-generator.html" class="mobile-nav-link">QR Code Generator</a></li>
+        <li><a href="tools/word-counter.html" class="mobile-nav-link">Word Counter</a></li>
+        <li><a href="tools/json-formatter.html" class="mobile-nav-link">JSON Formatter</a></li>
+      </ul>
+      <button type="button" class="btn-primary" style="margin-top: 24px; width: 100%;" onclick="document.getElementById('mobileDrawer').classList.remove('open'); document.getElementById('loginBtn').click();">
+        Login
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/tools-data.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

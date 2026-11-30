@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to JPG Converter - Extract Pages as High-Res Images | Orbitstack Tools</title>
+  
+  <meta name="description" content="Convert PDF pages into high-resolution JPG images in your browser. 100% free, private, and instant single or ZIP download.">
+  <meta name="keywords" content="PDF to JPG, Convert PDF to Image, PDF to JPEG, Extract PDF Pages, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/pdf-to-jpg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/tool-pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="site-container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="../index.html" class="nav-brand" aria-label="Orbitstack Tools Home">
+          <img src="../assets/logo/logo.svg" alt="Orbitstack Logo" class="nav-logo-img">
+        </a>
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="../tools/image-to-pdf.html" class="nav-link active">PDF Tools</a></li>
+          <li class="nav-item"><a href="../tools/image-compressor.html" class="nav-link">Image Tools</a></li>
+          <li class="nav-item"><a href="../tools/json-formatter.html" class="nav-link">Developer Tools</a></li>
+          <li class="nav-item"><a href="../index.html#categories" class="nav-link">All Tools</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="../index.html" class="icon-btn" title="Back to Tools Home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </a>
+          <button type="button" class="btn-login" id="loginBtn"><span>Login</span></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="../index.html#featured-tools">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">PDF to JPG</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h1 class="tool-page-title">PDF to JPG <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Converter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Extract pages from your PDF document and save them as high-resolution JPG images.</p>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="tool-workspace-card">
+      <input type="file" id="pdfFileInput" accept="application/pdf" style="display: none;">
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="pdfDropzone" role="button" tabindex="0">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h3>Select PDF to Convert</h3>
+        <p>Drop your PDF file here or browse from your device</p>
+        <button type="button" class="btn-upload-action" id="choosePdfBtn">Choose PDF File</button>
+      </div>
+
+      <!-- PDF Workspace Area (shown when loaded) -->
+      <div id="pdfWorkspace" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 id="pdfDocTitle" style="font-size: 1.15rem; color: var(--text-main);">Document.pdf</h3>
+            <p id="pdfDocMeta" style="font-size: 0.85rem; color: var(--text-muted);">Pages rendered</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <select id="pdfRenderQuality" class="field-select" style="width: 140px; height: 38px;">
+              <option value="1.0">Standard (72 DPI)</option>
+              <option value="1.5" selected>High (150 DPI)</option>
+              <option value="2.0">Ultra HD (300 DPI)</option>
+            </select>
+            <button type="button" class="btn-primary" id="downloadAllPagesBtn" style="padding: 9px 18px;">Download All as ZIP</button>
+            <button type="button" class="btn-outline" id="convertNewPdfBtn" style="padding: 9px 18px;">Convert Another</button>
+          </div>
+        </div>
+
+        <!-- Rendered Pages Grid -->
+        <div id="pdfPagesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <article class="tool-guide-card">
+      <h2>How to Convert PDF Pages into JPG Images</h2>
+      <ol>
+        <li><strong>Select your PDF:</strong> Click "Choose PDF File" or drag your document into the box.</li>
+        <li><strong>Preview Pages:</strong> Each page of your PDF is rendered locally at high resolution.</li>
+        <li><strong>Download JPGs:</strong> Download single pages or click "Download All as ZIP" to get a clean archive.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-container">
+      <div class="footer-bottom-bar">
+        <a href="https://orbitstack.in" target="_blank" rel="noopener" class="footer-product-badge">
+          <span>A Product of <strong>Orbitstack</strong></span>
+        </a>
+        <div class="footer-copyright-text">&copy; 2026 Orbitstack. All rights reserved. Processed 100% locally on your device.</div>
+        <div class="footer-crafted-by">Crafted with <span class="heart-purple">💜</span> by <strong>Deepak Choudhary</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- PDF.js & JSZip -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/tools/pdf-to-jpg.js"></script>
+</body>
+</html>

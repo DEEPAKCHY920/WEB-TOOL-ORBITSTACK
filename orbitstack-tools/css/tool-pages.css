@@ -1,0 +1,266 @@
+/* ==========================================================================
+   ORBITSTACK TOOLS - INDIVIDUAL TOOL PAGES
+   ========================================================================== */
+
+/* Breadcrumb Navigation */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  padding: 24px 0 10px;
+}
+
+.breadcrumb-nav a {
+  color: var(--text-muted);
+  transition: color 0.2s;
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--primary);
+}
+
+.breadcrumb-separator {
+  color: #CBD5E1;
+}
+
+.breadcrumb-current {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Tool Header */
+.tool-page-header {
+  text-align: center;
+  padding: 20px 0 28px;
+}
+
+.tool-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.tool-badge-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.tool-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.tool-title-icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.tool-title-icon-badge svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+
+.tool-page-title {
+  font-size: 2.4rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.tool-page-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin: 0 auto 20px;
+}
+
+/* Tool Workspace Container */
+.tool-workspace-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  margin-bottom: 40px;
+}
+
+/* Common Upload Dropzone for Tools */
+.tool-dropzone {
+  border: 2px dashed var(--border-dashed);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-lg);
+  padding: 38px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.tool-dropzone:hover, .tool-dropzone.drag-active {
+  background: #F3EFFF;
+  border-color: var(--primary);
+}
+
+.dropzone-icon-box {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(103, 56, 232, 0.12);
+  color: var(--primary);
+}
+
+.dropzone-icon-box svg {
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+}
+
+.tool-dropzone h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.tool-dropzone p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.btn-upload-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-gradient);
+  color: #FFFFFF;
+  padding: 11px 24px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(103, 56, 232, 0.3);
+}
+
+.btn-upload-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(103, 56, 232, 0.45);
+}
+
+/* Tool Settings Panel */
+.tool-settings-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.tool-settings-header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.form-field-group {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 7px;
+}
+
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  height: 44px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.field-textarea {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 14px;
+  font-family: 'Inter', monospace;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Tool Instructions Article */
+.tool-guide-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  margin-bottom: 40px;
+}
+
+.tool-guide-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.tool-guide-card h3 {
+  font-size: 1.2rem;
+  margin: 22px 0 10px;
+}
+
+.tool-guide-card p {
+  color: var(--text-body);
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+.tool-guide-card ul, .tool-guide-card ol {
+  padding-left: 24px;
+  margin-bottom: 20px;
+  color: var(--text-body);
+}
+
+.tool-guide-card li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
