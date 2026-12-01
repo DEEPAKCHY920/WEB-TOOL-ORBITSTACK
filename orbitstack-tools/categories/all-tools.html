@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Tools Directory - Browse 21 Free Online Tools | Orbitstack Tools</title>
+  
+  <meta name="description" content="Explore all free online utilities by Orbitstack: PDF converter, merger, compressor, image tools, code minifiers, text tools, and QR code generator.">
+  <meta name="keywords" content="All Tools, Online Tools, PDF Tools, Image Tools, Developer Tools, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/all-tools">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/base/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/pages/homepage.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "All Online Image & PDF Tools Directory | Orbitstack Tools",
+    "url": "https://tools.orbitstack.in/all-tools",
+    "description": "Browse all online image compression, resizing, cropping, format conversion, and PDF tools provided by Orbitstack Tools.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <script src="/js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="/js/components/navbar.js"></script>
+
+  <main class="site-container" style="padding-top: 40px; padding-bottom: 80px;">
+    <!-- Directory Header -->
+    <div style="text-align: center; max-width: 720px; margin: 0 auto 36px;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 12px; color: var(--text-main);">All Orbitstack <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tools</span></h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">Fast, private, and 100% client-side web tools. No subscriptions, limits, or cloud tracking.</p>
+      
+      <!-- Live Search Box -->
+      <div style="position: relative; max-width: 480px; margin: 24px auto 0;">
+        <input type="text" id="directorySearchInput" class="field-input" placeholder="Search by name, format, or keyword..." style="height: 48px; border-radius: var(--radius-full); padding: 0 46px 0 20px; font-size: 0.95rem; box-shadow: var(--shadow-sm);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; right: 18px; top: 15px; color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="category-filter-row" id="directoryCategoryTabs" style="margin-bottom: 30px;">
+      <button type="button" class="cat-pill active" data-category="all">All Tools</button>
+      <button type="button" class="cat-pill" data-category="image">Image Tools</button>
+      <button type="button" class="cat-pill" data-category="pdf">PDF Tools</button>
+      <button type="button" class="cat-pill" data-category="developer">Developer &amp; Productivity</button>
+    </div>
+
+    <!-- Tools Grid Container -->
+    <div class="tools-grid" id="directoryToolsGrid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('directoryToolsGrid');
+      const searchInput = document.getElementById('directorySearchInput');
+      const categoryTabs = document.getElementById('directoryCategoryTabs');
+
+      let currentCategory = 'all';
+      let searchQuery = '';
+
+      function applyCategoryState(cat, pushUrl = false) {
+        const normalized = (cat || 'all').toLowerCase();
+        currentCategory = normalized === 'text' ? 'productivity' : normalized;
+
+        if (categoryTabs) {
+          categoryTabs.querySelectorAll('.cat-pill').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-category') === currentCategory);
+          });
+        }
+
+        if (pushUrl && window.history && window.history.pushState) {
+          const nextUrl = new URL(window.location.href);
+          if (currentCategory === 'all') {
+            nextUrl.searchParams.delete('category');
+          } else {
+            nextUrl.searchParams.set('category', currentCategory);
+          }
+          window.history.pushState({ category: currentCategory }, '', nextUrl.toString());
+        }
+
+        renderGrid();
+      }
+
+      function renderGrid() {
+        if (!grid || typeof OrbitstackToolsRegistry === 'undefined') return;
+
+        let tools = OrbitstackToolsRegistry.getAll();
+
+        if (currentCategory !== 'all') {
+          tools = OrbitstackToolsRegistry.getByCategory(currentCategory);
+        }
+
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          tools = tools.filter(t => 
+            t.name.toLowerCase().includes(q) || 
+            t.description.toLowerCase().includes(q) ||
+            t.keywords.some(k => k.toLowerCase().includes(q))
+          );
+        }
+
+        if (tools.length === 0) {
+          grid.innerHTML = `
+            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+              <p style="font-size: 1.1rem; margin-bottom: 8px;">No matching tools found.</p>
+              <button type="button" class="btn-outline-sm" onclick="document.getElementById('directorySearchInput').value=''; document.querySelector('[data-category=\\'all\\']').click();">Reset Filters</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = tools.map(tool => {
+          const href = (window.OrbitstackRoutes && typeof window.OrbitstackRoutes.resolveHref === 'function')
+            ? window.OrbitstackRoutes.resolveHref(tool.id)
+            : (tool.route || `/tools/${tool.slug}`);
+          return `
+          <a href="${href}" class="tool-card tool-card-clickable" id="card-${tool.id}">
+            <div class="tool-card-top">
+              <div class="tool-card-icon ${tool.iconColor}">
+                ${tool.iconSvg}
+              </div>
+              <span class="tool-category-badge">${tool.categoryName}</span>
+            </div>
+            <h3 class="tool-card-title">${tool.name}</h3>
+            <p class="tool-card-desc">${tool.description}</p>
+            <div class="tool-card-footer">
+              <span class="tool-card-link">
+                <span>Launch Tool</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </div>
+          </a>
+        `;}).join('');
+      }
+
+      // Category filter buttons
+      if (categoryTabs) {
+        categoryTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-pill');
+          if (!btn) return;
+          applyCategoryState(btn.getAttribute('data-category'), true);
+        });
+      }
+
+      // Live search input
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderGrid();
+        });
+      }
+
+      // Browser back/forward support for category query params
+      window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(window.location.search);
+        applyCategoryState(params.get('category') || 'all', false);
+      });
+
+      const initialParams = new URLSearchParams(window.location.search);
+      applyCategoryState(initialParams.get('category') || 'all', false);
+    });
+  </script>
+  <script src="/js/core/tools-data.js"></script>
+  <script src="/js/components/search.js"></script>
+  <script src="/js/components/footer.js"></script>
+</body>
+</html>
