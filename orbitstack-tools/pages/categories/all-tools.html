@@ -9,18 +9,18 @@
   <meta name="keywords" content="All Tools, Online Tools, PDF Tools, Image Tools, Developer Tools, Orbitstack Tools">
   <meta name="author" content="Orbitstack">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://tools.orbitstack.in/pages/categories/all-tools">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/all-tools">
 
-  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../../css/base/global.css">
-  <link rel="stylesheet" href="../../css/components/navbar.css">
-  <link rel="stylesheet" href="../../css/pages/homepage.css">
-  <link rel="stylesheet" href="../../css/components/footer.css">
+  <link rel="stylesheet" href="/css/base/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/pages/homepage.css">
+  <link rel="stylesheet" href="/css/components/footer.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,7 +40,7 @@
     }
   }
   </script>
-  <script src="../../js/core/routes.js"></script>
+  <script src="/js/core/routes.js"></script>
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 
   <!-- NAVBAR -->
     <header class="site-header" id="siteHeader"></header>
-  <script src="../../js/components/navbar.js"></script>
+  <script src="/js/components/navbar.js"></script>
 
   <main class="site-container" style="padding-top: 40px; padding-bottom: 80px;">
     <!-- Directory Header -->
@@ -140,9 +140,9 @@
         }
 
         grid.innerHTML = tools.map(tool => {
-          const href = (window.location.protocol !== 'file:' && !window.location.pathname.includes('/orbitstack-tools/') && tool.route)
-            ? tool.route
-            : tool.url.replace(/^tools\//, '');
+          const href = (window.OrbitstackRoutes && typeof window.OrbitstackRoutes.resolveHref === 'function')
+            ? window.OrbitstackRoutes.resolveHref(tool.id)
+            : (tool.route || `/tools/${tool.slug}`);
           return `
           <a href="${href}" class="tool-card tool-card-clickable" id="card-${tool.id}">
             <div class="tool-card-top">
@@ -190,8 +190,8 @@
       applyCategoryState(initialParams.get('category') || 'all', false);
     });
   </script>
-  <script src="../../js/core/tools-data.js"></script>
-  <script src="../../js/components/search.js"></script>
-  <script src="../../js/components/footer.js"></script>
+  <script src="/js/core/tools-data.js"></script>
+  <script src="/js/components/search.js"></script>
+  <script src="/js/components/footer.js"></script>
 </body>
 </html>

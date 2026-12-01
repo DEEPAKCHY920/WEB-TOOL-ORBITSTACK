@@ -14,64 +14,72 @@
   const THEME_KEY = 'orbitstack_theme';
 
   /* ------------------------------------------------------------------ *
-   * ROUTES: id -> clean public URL (verified against vercel.json rewrites)
+   * CLEAN-URL FALLBACK TABLE (delegates to window.OrbitstackRoutes first)
    * ------------------------------------------------------------------ */
-  const ROUTES = {
+  const FALLBACK_ROUTES = {
     'home': '/',
+    'about': '/about',
+    'contact': '/contact',
+    'help': '/help',
+    'pages/about': '/about',
+    'pages/contact': '/contact',
+    'pages/help': '/help',
     'all-tools': '/tools/all-tools',
-    'about': '/pages/about',
-    'contact': '/pages/contact',
-    'help': '/pages/help',
-    // legacy ids used elsewhere in the codebase
-    'pages/about': '/pages/about',
-    'pages/contact': '/pages/contact',
-    'pages/help': '/pages/help',
-    // legal
-    'privacy-policy': '/pages/privacy-policy',
-    'terms': '/pages/terms',
-    'disclaimer': '/pages/disclaimer',
-    'cookie-policy': '/pages/cookie-policy',
-    'copyright-policy': '/pages/copyright-policy',
-    // developer
-    'developer-tools': '/tools/developer-tools',
-    'json-formatter': '/tools/json-formatter',
-    'qr-code-generator': '/tools/qr-code-generator',
-    'word-counter': '/tools/word-counter'
+    'privacy-policy': '/privacy-policy',
+    'terms': '/terms',
+    'disclaimer': '/disclaimer',
+    'cookie-policy': '/cookie-policy',
+    'copyright-policy': '/copyright-policy'
   };
 
   [
-    'image/image-compressor', 'image/image-resizer', 'image/image-cropper', 'image/image-editor',
-    'image/image-converter', 'image/image-to-webp', 'image/jpg-to-png', 'image/png-to-jpg', 'image/webp-to-jpg',
-    'image/image-to-pdf', 'image/jpg-to-pdf', 'image/pdf-to-jpg', 'image/merge-pdf', 'image/compress-pdf',
-    'image/split-pdf', 'image/rotate-pdf', 'image/word-to-pdf'
-  ].forEach((id) => { ROUTES[id] = '/tools/' + id; });
+    'image-compressor', 'image-resizer', 'image-cropper', 'image-editor',
+    'image-converter', 'image-to-webp', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg',
+    'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf',
+    'split-pdf', 'rotate-pdf', 'word-to-pdf',
+    'developer-tools', 'json-formatter', 'qr-code-generator', 'word-counter'
+  ].forEach((id) => {
+    FALLBACK_ROUTES[id] = '/tools/' + id;
+  });
 
-  function routesLib() { return window.OrbitstackRoutes || null; }
+  function routesLib() {
+    return window.OrbitstackRoutes || null;
+  }
+
+  function hasRoutesLib() {
+    const lib = routesLib();
+    return !!(lib && typeof lib.resolveHref === 'function');
+  }
 
   function isLocalSubfolder() {
     const lib = routesLib();
     try {
       return !!(lib && typeof lib.isSubfolderHosted === 'function' && lib.isSubfolderHosted());
-    } catch (e) { return false; }
+    } catch (e) {
+      return false;
+    }
   }
 
   function hrefFor(idOrRoute, query) {
-    query = query || '';
-    // Only delegate for local file/subfolder previews; production always uses clean URLs.
+    const q = query || '';
     const lib = routesLib();
-    if (isLocalSubfolder() && lib && typeof lib.resolveHref === 'function') {
-      return lib.resolveHref(idOrRoute, query);
+    if (lib && typeof lib.resolveHref === 'function') {
+      return lib.resolveHref(idOrRoute, q);
     }
-    let route = ROUTES[idOrRoute];
-    if (!route) {
-      route = idOrRoute.charAt(0) === '/' ? idOrRoute : '/' + idOrRoute;
-      if (idOrRoute.charAt(0) !== '/') console.warn('[Orbitstack navbar] Unknown route id:', idOrRoute);
+    const route = FALLBACK_ROUTES[idOrRoute]
+      || (String(idOrRoute).charAt(0) === '/' ? normalizeRoute(idOrRoute) : '/' + idOrRoute);
+    if (!FALLBACK_ROUTES[idOrRoute] && String(idOrRoute).charAt(0) !== '/') {
+      console.warn('[Orbitstack navbar] Unknown route id:', idOrRoute);
     }
-    return query ? route + '?' + query : route;
+    return q ? route + (q.charAt(0) === '?' ? q : '?' + q) : route;
   }
 
   /** Map any pathname (clean or physical .html) to its canonical clean route. */
   function normalizeRoute(pathname) {
+    const lib = routesLib();
+    if (lib && typeof lib.normalizeRoute === 'function') {
+      return lib.normalizeRoute(pathname);
+    }
     let p = String(pathname || '/').replace(/\\/g, '/').split('#')[0].split('?')[0];
     p = p.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
     p = p.replace(/\/+$/, '') || '/';
@@ -266,23 +274,30 @@
       </div>`;
   }
 
-  function mountShellSynchronously() {
+  let renderedWithRoutesLib = hasRoutesLib();
+
+  function mountShellSynchronously(forceRerender) {
     const header = document.getElementById('siteHeader') || document.querySelector('header.site-header');
-    if (header && !header.querySelector('nav.navbar')) {
+    if (header && (forceRerender || !header.querySelector('nav.navbar'))) {
       header.innerHTML = buildHeaderMarkup();
     }
   }
 
-  function ensureOverlaysAndToast() {
+  function ensureOverlaysAndToast(forceRerender) {
     if (!document.getElementById('globalSearchModal')) {
       const wrap = document.createElement('div');
       wrap.innerHTML = buildSearchModalMarkup();
       document.body.appendChild(wrap.firstElementChild);
     }
-    if (!document.getElementById('mobileDrawer')) {
+    const existingDrawer = document.getElementById('mobileDrawer');
+    if (!existingDrawer) {
       const wrap = document.createElement('div');
       wrap.innerHTML = buildMobileDrawerMarkup();
       document.body.appendChild(wrap.firstElementChild);
+    } else if (forceRerender) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = buildMobileDrawerMarkup();
+      existingDrawer.replaceWith(wrap.firstElementChild);
     }
     if (!document.getElementById('toastContainer')) {
       const tc = document.createElement('div');
@@ -318,7 +333,7 @@
   function highlightActiveLinks() {
     const currentPath = normalizeRoute(window.location.pathname);
     const currentCategory = new URLSearchParams(window.location.search).get('category') || '';
-    const allToolsRoute = ROUTES['all-tools'];
+    const allToolsRoute = normalizeRoute(hrefFor('all-tools'));
 
     document.querySelectorAll('.nav-menu .active, .mobile-nav-list .active').forEach((el) => {
       el.classList.remove('active');
@@ -364,8 +379,12 @@
 
   /* --------------------------- Interactions --------------------------- */
   function setupInteractions() {
-    mountShellSynchronously();
-    ensureOverlaysAndToast();
+    const shouldUpgradeFromRoutesLib = !renderedWithRoutesLib && hasRoutesLib();
+    if (shouldUpgradeFromRoutesLib) {
+      renderedWithRoutesLib = true;
+    }
+    mountShellSynchronously(shouldUpgradeFromRoutesLib);
+    ensureOverlaysAndToast(shouldUpgradeFromRoutesLib);
     highlightActiveLinks();
 
     window.showToast = function (message, type, duration) {
@@ -581,9 +600,17 @@
       });
     }
 
-    /* ---- Search modal open/close (results logic lives in your search script) ---- */
+    /* ---- Search modal open/close (results logic lives in search.js) ---- */
+    const searchBtn = document.getElementById('searchBtn');
     const searchModal = document.getElementById('globalSearchModal');
     const searchClose = document.getElementById('modalSearchClose');
+    if (searchBtn && searchModal) {
+      searchBtn.addEventListener('click', () => {
+        searchModal.classList.add('active');
+        const input = document.getElementById('modalSearchInput');
+        if (input) setTimeout(() => input.focus(), 60);
+      });
+    }
     if (searchClose && searchModal) {
       searchClose.addEventListener('click', () => searchModal.classList.remove('active'));
     }

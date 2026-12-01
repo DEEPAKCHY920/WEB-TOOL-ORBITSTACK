@@ -73,7 +73,7 @@
             <a href="/" class="btn-primary">
               <span>Back to Homepage</span>
             </a>
-            <a href="/pages/categories/all-tools" class="btn-outline">
+            <a href="/tools/all-tools" class="btn-outline">
               <span>Explore All Tools</span>
             </a>
           </div>
@@ -172,7 +172,7 @@
         if (grid && window.OrbitstackCatalog) {
           const resolve = (tool) => (window.OrbitstackRoutes && window.OrbitstackRoutes.resolveHref)
             ? window.OrbitstackRoutes.resolveHref(tool.slug || tool.route)
-            : (tool.route || '/tools/' + tool.category + '/' + tool.slug);
+            : (tool.route || '/tools/' + tool.slug);
 
           const tools = SUGGESTED_IDS
             .map((id) => window.OrbitstackCatalog.getById(id))

@@ -1695,35 +1695,6 @@
     linear-gradient(-45deg, transparent 75%, #1e293b 75%);
 }
 
-@media (max-width: 920px) {
-  .compressor-grid,
-  .resizer-grid-container,
-  .editor-grid-layout,
-  .qr-grid-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 640px) {
-  .compressor-card {
-    padding: 18px;
-  }
-  .image-result-card {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .img-card-actions {
-    justify-content: flex-end;
-  }
-  .word-preview-sheet {
-    padding: 18px 14px;
-  }
-  .merge-summary-col {
-    min-width: 0;
-    width: 100%;
-  }
-}
-
 /* Responsive Tool Workspace Grids & Developer/Productivity Layouts */
 .dev-tabs-bar {
   display: flex;
@@ -1784,6 +1755,35 @@
 @media (max-width: 960px) {
   .word-stats-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .compressor-grid,
+  .resizer-grid-container,
+  .editor-grid-layout,
+  .qr-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .compressor-card {
+    padding: 18px;
+  }
+  .image-result-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .img-card-actions {
+    justify-content: flex-end;
+  }
+  .word-preview-sheet {
+    padding: 18px 14px;
+  }
+  .merge-summary-col {
+    min-width: 0;
+    width: 100%;
   }
 }
 

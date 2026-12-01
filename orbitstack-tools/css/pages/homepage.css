@@ -115,6 +115,7 @@
   }
   .hero-search-btn {
     padding: 9px 15px;
+    min-height: 40px;
     font-size: 0.86rem;
   }
 }
@@ -206,6 +207,10 @@
 
 .cat-pill {
   padding: 8px 18px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-full);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -637,7 +642,11 @@
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   color: var(--text-body);
-  padding: 5px 13px;
+  padding: 6px 14px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-full);
   font-size: 0.82rem;
   font-weight: 600;

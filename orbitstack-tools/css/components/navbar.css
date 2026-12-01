@@ -473,6 +473,7 @@
   z-index: 1100;
   opacity: 0;
   visibility: hidden;
+  overflow: hidden;
   transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 

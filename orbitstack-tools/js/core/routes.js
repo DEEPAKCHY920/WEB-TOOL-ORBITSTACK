@@ -1,7 +1,7 @@
 /**
  * Orbitstack Tools - Centralized Route, Theme & Asset Path Registry
- * Single source of truth for actual category-structured public routes,
- * physical HTML files, legacy route normalization, and asset resolution.
+ * Single source of truth for clean public routes, physical HTML files,
+ * legacy route normalization, and root-relative/local path resolution.
  */
 
 (function () {
@@ -19,42 +19,42 @@
 
   const ROUTE_ENTRIES = [
     { id: 'home', route: '/', file: '/index.html', category: 'core' },
-    { id: 'about', route: '/pages/about', file: '/pages/about.html', category: 'company' },
-    { id: 'contact', route: '/pages/contact', file: '/pages/contact.html', category: 'company' },
-    { id: 'help', route: '/pages/help', file: '/pages/help.html', category: 'company' },
-    { id: 'all-tools', route: '/pages/categories/all-tools', file: '/pages/categories/all-tools.html', category: 'category' },
-    { id: 'privacy-policy', route: '/pages/legal/privacy-policy', file: '/pages/legal/privacy-policy.html', category: 'legal' },
-    { id: 'terms', route: '/pages/legal/terms', file: '/pages/legal/terms.html', category: 'legal' },
-    { id: 'disclaimer', route: '/pages/legal/disclaimer', file: '/pages/legal/disclaimer.html', category: 'legal' },
-    { id: 'cookie-policy', route: '/pages/legal/cookie-policy', file: '/pages/legal/cookie-policy.html', category: 'legal' },
-    { id: 'copyright-policy', route: '/pages/legal/copyright-policy', file: '/pages/legal/copyright-policy.html', category: 'legal' },
+    { id: 'about', route: '/about', file: '/pages/about.html', category: 'company' },
+    { id: 'contact', route: '/contact', file: '/pages/contact.html', category: 'company' },
+    { id: 'help', route: '/help', file: '/pages/help.html', category: 'company' },
+    { id: 'all-tools', route: '/tools/all-tools', file: '/pages/categories/all-tools.html', category: 'category' },
+    { id: 'privacy-policy', route: '/privacy-policy', file: '/pages/legal/privacy-policy.html', category: 'legal' },
+    { id: 'terms', route: '/terms', file: '/pages/legal/terms.html', category: 'legal' },
+    { id: 'disclaimer', route: '/disclaimer', file: '/pages/legal/disclaimer.html', category: 'legal' },
+    { id: 'cookie-policy', route: '/cookie-policy', file: '/pages/legal/cookie-policy.html', category: 'legal' },
+    { id: 'copyright-policy', route: '/copyright-policy', file: '/pages/legal/copyright-policy.html', category: 'legal' },
 
     // Image Tools
-    { id: 'image-compressor', route: '/tools/image/image-compressor', file: '/tools/image/image-compressor.html', category: 'image' },
-    { id: 'image-resizer', route: '/tools/image/image-resizer', file: '/tools/image/image-resizer.html', category: 'image' },
-    { id: 'image-cropper', route: '/tools/image/image-cropper', file: '/tools/image/image-cropper.html', category: 'image' },
-    { id: 'image-editor', route: '/tools/image/image-editor', file: '/tools/image/image-editor.html', category: 'image' },
-    { id: 'image-converter', route: '/tools/image/image-converter', file: '/tools/image/image-converter.html', category: 'image' },
-    { id: 'image-to-webp', route: '/tools/image/image-to-webp', file: '/tools/image/image-to-webp.html', category: 'image' },
-    { id: 'jpg-to-png', route: '/tools/image/jpg-to-png', file: '/tools/image/jpg-to-png.html', category: 'image' },
-    { id: 'png-to-jpg', route: '/tools/image/png-to-jpg', file: '/tools/image/png-to-jpg.html', category: 'image' },
-    { id: 'webp-to-jpg', route: '/tools/image/webp-to-jpg', file: '/tools/image/webp-to-jpg.html', category: 'image' },
+    { id: 'image-compressor', route: '/tools/image-compressor', file: '/tools/image/image-compressor.html', category: 'image' },
+    { id: 'image-resizer', route: '/tools/image-resizer', file: '/tools/image/image-resizer.html', category: 'image' },
+    { id: 'image-cropper', route: '/tools/image-cropper', file: '/tools/image/image-cropper.html', category: 'image' },
+    { id: 'image-editor', route: '/tools/image-editor', file: '/tools/image/image-editor.html', category: 'image' },
+    { id: 'image-converter', route: '/tools/image-converter', file: '/tools/image/image-converter.html', category: 'image' },
+    { id: 'image-to-webp', route: '/tools/image-to-webp', file: '/tools/image/image-to-webp.html', category: 'image' },
+    { id: 'jpg-to-png', route: '/tools/jpg-to-png', file: '/tools/image/jpg-to-png.html', category: 'image' },
+    { id: 'png-to-jpg', route: '/tools/png-to-jpg', file: '/tools/image/png-to-jpg.html', category: 'image' },
+    { id: 'webp-to-jpg', route: '/tools/webp-to-jpg', file: '/tools/image/webp-to-jpg.html', category: 'image' },
 
     // PDF Tools
-    { id: 'image-to-pdf', route: '/tools/pdf/image-to-pdf', file: '/tools/pdf/image-to-pdf.html', category: 'pdf' },
-    { id: 'jpg-to-pdf', route: '/tools/pdf/jpg-to-pdf', file: '/tools/pdf/jpg-to-pdf.html', category: 'pdf' },
-    { id: 'pdf-to-jpg', route: '/tools/pdf/pdf-to-jpg', file: '/tools/pdf/pdf-to-jpg.html', category: 'pdf' },
-    { id: 'merge-pdf', route: '/tools/pdf/merge-pdf', file: '/tools/pdf/merge-pdf.html', category: 'pdf' },
-    { id: 'compress-pdf', route: '/tools/pdf/compress-pdf', file: '/tools/pdf/compress-pdf.html', category: 'pdf' },
-    { id: 'split-pdf', route: '/tools/pdf/split-pdf', file: '/tools/pdf/split-pdf.html', category: 'pdf' },
-    { id: 'rotate-pdf', route: '/tools/pdf/rotate-pdf', file: '/tools/pdf/rotate-pdf.html', category: 'pdf' },
-    { id: 'word-to-pdf', route: '/tools/pdf/word-to-pdf', file: '/tools/pdf/word-to-pdf.html', category: 'pdf' },
+    { id: 'image-to-pdf', route: '/tools/image-to-pdf', file: '/tools/pdf/image-to-pdf.html', category: 'pdf' },
+    { id: 'jpg-to-pdf', route: '/tools/jpg-to-pdf', file: '/tools/pdf/jpg-to-pdf.html', category: 'pdf' },
+    { id: 'pdf-to-jpg', route: '/tools/pdf-to-jpg', file: '/tools/pdf/pdf-to-jpg.html', category: 'pdf' },
+    { id: 'merge-pdf', route: '/tools/merge-pdf', file: '/tools/pdf/merge-pdf.html', category: 'pdf' },
+    { id: 'compress-pdf', route: '/tools/compress-pdf', file: '/tools/pdf/compress-pdf.html', category: 'pdf' },
+    { id: 'split-pdf', route: '/tools/split-pdf', file: '/tools/pdf/split-pdf.html', category: 'pdf' },
+    { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/tools/pdf/rotate-pdf.html', category: 'pdf' },
+    { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/tools/pdf/word-to-pdf.html', category: 'pdf' },
 
     // Developer & Productivity Tools
-    { id: 'developer-tools', route: '/tools/developer/developer-tools', file: '/tools/developer/developer-tools.html', category: 'developer' },
-    { id: 'json-formatter', route: '/tools/developer/json-formatter', file: '/tools/developer/json-formatter.html', category: 'developer' },
-    { id: 'qr-code-generator', route: '/tools/developer/qr-code-generator', file: '/tools/developer/qr-code-generator.html', category: 'developer' },
-    { id: 'word-counter', route: '/tools/developer/word-counter', file: '/tools/developer/word-counter.html', category: 'developer' }
+    { id: 'developer-tools', route: '/tools/developer-tools', file: '/tools/developer/developer-tools.html', category: 'developer' },
+    { id: 'json-formatter', route: '/tools/json-formatter', file: '/tools/developer/json-formatter.html', category: 'developer' },
+    { id: 'qr-code-generator', route: '/tools/qr-code-generator', file: '/tools/developer/qr-code-generator.html', category: 'developer' },
+    { id: 'word-counter', route: '/tools/word-counter', file: '/tools/developer/word-counter.html', category: 'developer' }
   ];
 
   const byId = {};
@@ -64,7 +64,8 @@
     byId[entry.id] = entry;
     byAnyPath[entry.route] = entry;
     byAnyPath[entry.file] = entry;
-    byAnyPath[entry.file.replace(/\.html$/i, '')] = entry;
+    const cleanPhysical = entry.file.replace(/\.html$/i, '');
+    byAnyPath[cleanPhysical] = entry;
 
     if (entry.id !== 'home') {
       byAnyPath[`/${entry.id}`] = entry;
@@ -77,6 +78,15 @@
     }
   });
 
+  // Legacy aliases requested for backward compatibility
+  if (byId['about']) byId['pages/about'] = byId['about'];
+  if (byId['contact']) byId['pages/contact'] = byId['contact'];
+  if (byId['help']) byId['pages/help'] = byId['help'];
+  if (byId['all-tools']) {
+    byId['pages/categories/all-tools'] = byId['all-tools'];
+    byAnyPath['/all-tools'] = byId['all-tools'];
+    byAnyPath['/all-tools.html'] = byId['all-tools'];
+  }
   if (byId['json-formatter']) {
     byAnyPath['/json-validator'] = byId['json-formatter'];
   }
@@ -87,7 +97,7 @@
   }
 
   function stripSubfolderPrefix(pathname) {
-    let p = (pathname || '/').replace(/\\/g, '/');
+    let p = String(pathname || '/').replace(/\\/g, '/').split('#')[0].split('?')[0];
     const marker = '/orbitstack-tools/';
     const idx = p.indexOf(marker);
     if (idx !== -1) {
@@ -108,12 +118,13 @@
     if (!idOrPath) return null;
     if (byId[idOrPath]) return byId[idOrPath];
     const norm = normalizeRoute(idOrPath);
-    return byAnyPath[norm] || null;
+    return byAnyPath[norm] || byAnyPath[stripSubfolderPrefix(idOrPath)] || null;
   }
 
   function resolveHref(idOrRoute, queryString = '') {
-    const entry = getEntry(idOrRoute);
-    const targetRoute = entry ? entry.route : (idOrRoute.startsWith('/') ? idOrRoute : `/${idOrRoute}`);
+    const raw = String(idOrRoute || '');
+    const entry = getEntry(raw);
+    const targetRoute = entry ? entry.route : (raw.startsWith('/') ? raw : `/${raw}`);
     const q = queryString ? (queryString.startsWith('?') ? queryString : `?${queryString}`) : '';
 
     if (!isSubfolderHosted()) {

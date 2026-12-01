@@ -7,13 +7,40 @@
 (function () {
   'use strict';
 
+  const FALLBACK_ROUTES = {
+    'home': '/',
+    'about': '/about',
+    'contact': '/contact',
+    'help': '/help',
+    'pages/about': '/about',
+    'pages/contact': '/contact',
+    'pages/help': '/help',
+    'all-tools': '/tools/all-tools',
+    'privacy-policy': '/privacy-policy',
+    'terms': '/terms',
+    'disclaimer': '/disclaimer',
+    'cookie-policy': '/cookie-policy',
+    'copyright-policy': '/copyright-policy'
+  };
+
+  [
+    'image-compressor', 'image-resizer', 'image-cropper', 'image-editor',
+    'image-converter', 'image-to-webp', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg',
+    'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf',
+    'split-pdf', 'rotate-pdf', 'word-to-pdf',
+    'developer-tools', 'json-formatter', 'qr-code-generator', 'word-counter'
+  ].forEach((id) => {
+    FALLBACK_ROUTES[id] = `/tools/${id}`;
+  });
+
   function routeHref(idOrRoute, query = '') {
     const r = window.OrbitstackRoutes;
     if (r && typeof r.resolveHref === 'function') {
       return r.resolveHref(idOrRoute, query);
     }
-    const base = idOrRoute.startsWith('/') ? idOrRoute : `/${idOrRoute}`;
-    return query ? `${base}?${query}` : base;
+    const base = FALLBACK_ROUTES[idOrRoute] || (idOrRoute.startsWith('/') ? idOrRoute : `/${idOrRoute}`);
+    const q = query ? (query.startsWith('?') ? query : `?${query}`) : '';
+    return `${base}${q}`;
   }
 
   function renderFooter(footerEl) {
