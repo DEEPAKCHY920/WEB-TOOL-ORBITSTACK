@@ -363,12 +363,13 @@
         ? r.normalizeRoute(hrefPathRaw || '/')
         : ((hrefPathRaw || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/');
 
+      const allToolsRoute = (r && r.byId && r.byId['all-tools'] ? r.byId['all-tools'].route : '/pages/categories/all-tools');
       let isMatch = false;
       if (hrefQuery) {
         const qCat = new URLSearchParams(hrefQuery).get('category');
         isMatch = (hrefNorm === canonicalNavPath && qCat && qCat === currentCategory);
-      } else if (hrefNorm === '/tools/all-tools') {
-        isMatch = (canonicalNavPath === '/tools/all-tools' && !currentCategory);
+      } else if (hrefNorm === allToolsRoute) {
+        isMatch = (canonicalNavPath === allToolsRoute && !currentCategory);
       } else {
         isMatch = (hrefNorm === canonicalNavPath);
       }

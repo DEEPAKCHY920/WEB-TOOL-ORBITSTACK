@@ -8,7 +8,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/all-tools</loc>
+    <loc>https://tools.orbitstack.in/pages/categories/all-tools</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -16,55 +16,55 @@
 
   <!-- Image Tools (9) -->
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-compressor</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-compressor</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-resizer</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-resizer</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-cropper</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-cropper</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-editor</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-editor</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-converter</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-converter</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-to-webp</loc>
+    <loc>https://tools.orbitstack.in/tools/image/image-to-webp</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/jpg-to-png</loc>
+    <loc>https://tools.orbitstack.in/tools/image/jpg-to-png</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/png-to-jpg</loc>
+    <loc>https://tools.orbitstack.in/tools/image/png-to-jpg</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/webp-to-jpg</loc>
+    <loc>https://tools.orbitstack.in/tools/image/webp-to-jpg</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -72,49 +72,49 @@
 
   <!-- PDF Tools (8) -->
   <url>
-    <loc>https://tools.orbitstack.in/tools/image-to-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/image-to-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/jpg-to-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/jpg-to-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/pdf-to-jpg</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/pdf-to-jpg</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/merge-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/merge-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/compress-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/compress-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/split-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/split-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/rotate-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/rotate-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/word-to-pdf</loc>
+    <loc>https://tools.orbitstack.in/tools/pdf/word-to-pdf</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -122,25 +122,25 @@
 
   <!-- Developer & Productivity Tools (4) -->
   <url>
-    <loc>https://tools.orbitstack.in/tools/json-formatter</loc>
+    <loc>https://tools.orbitstack.in/tools/developer/json-formatter</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/developer-tools</loc>
+    <loc>https://tools.orbitstack.in/tools/developer/developer-tools</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/qr-code-generator</loc>
+    <loc>https://tools.orbitstack.in/tools/developer/qr-code-generator</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/tools/word-counter</loc>
+    <loc>https://tools.orbitstack.in/tools/developer/word-counter</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -148,19 +148,19 @@
 
   <!-- Company & Support Pages -->
   <url>
-    <loc>https://tools.orbitstack.in/about</loc>
+    <loc>https://tools.orbitstack.in/pages/about</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/contact</loc>
+    <loc>https://tools.orbitstack.in/pages/contact</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/help</loc>
+    <loc>https://tools.orbitstack.in/pages/help</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -168,31 +168,31 @@
 
   <!-- Legal Pages -->
   <url>
-    <loc>https://tools.orbitstack.in/privacy-policy</loc>
+    <loc>https://tools.orbitstack.in/pages/legal/privacy-policy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/terms</loc>
+    <loc>https://tools.orbitstack.in/pages/legal/terms</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/disclaimer</loc>
+    <loc>https://tools.orbitstack.in/pages/legal/disclaimer</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/cookie-policy</loc>
+    <loc>https://tools.orbitstack.in/pages/legal/cookie-policy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://tools.orbitstack.in/copyright-policy</loc>
+    <loc>https://tools.orbitstack.in/pages/legal/copyright-policy</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

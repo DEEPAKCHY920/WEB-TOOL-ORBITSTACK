@@ -1,8 +1,7 @@
 /**
  * Orbitstack Tools - Centralized Route, Theme & Asset Path Registry
- * Single source of truth for clean public routes, legacy redirects/aliases,
- * physical HTML file mappings, and depth-independent asset resolution across
- * Vercel clean URLs, localhost dev servers, VS Code Live Server, and file://.
+ * Single source of truth for actual category-structured public routes,
+ * physical HTML files, legacy route normalization, and asset resolution.
  */
 
 (function () {
@@ -10,7 +9,6 @@
 
   const THEME_KEY = 'orbitstack_theme';
 
-  // Apply theme synchronously in <head> to prevent Light -> Dark flash on navigation
   try {
     const savedTheme = localStorage.getItem(THEME_KEY);
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,42 +19,42 @@
 
   const ROUTE_ENTRIES = [
     { id: 'home', route: '/', file: '/index.html', category: 'core' },
-    { id: 'about', route: '/about', file: '/pages/about.html', category: 'company' },
-    { id: 'contact', route: '/contact', file: '/pages/contact.html', category: 'company' },
-    { id: 'help', route: '/help', file: '/pages/help.html', category: 'company' },
-    { id: 'all-tools', route: '/tools/all-tools', file: '/pages/categories/all-tools.html', category: 'category' },
-    { id: 'privacy-policy', route: '/privacy-policy', file: '/pages/legal/privacy-policy.html', category: 'legal' },
-    { id: 'terms', route: '/terms', file: '/pages/legal/terms.html', category: 'legal' },
-    { id: 'disclaimer', route: '/disclaimer', file: '/pages/legal/disclaimer.html', category: 'legal' },
-    { id: 'cookie-policy', route: '/cookie-policy', file: '/pages/legal/cookie-policy.html', category: 'legal' },
-    { id: 'copyright-policy', route: '/copyright-policy', file: '/pages/legal/copyright-policy.html', category: 'legal' },
+    { id: 'about', route: '/pages/about', file: '/pages/about.html', category: 'company' },
+    { id: 'contact', route: '/pages/contact', file: '/pages/contact.html', category: 'company' },
+    { id: 'help', route: '/pages/help', file: '/pages/help.html', category: 'company' },
+    { id: 'all-tools', route: '/pages/categories/all-tools', file: '/pages/categories/all-tools.html', category: 'category' },
+    { id: 'privacy-policy', route: '/pages/legal/privacy-policy', file: '/pages/legal/privacy-policy.html', category: 'legal' },
+    { id: 'terms', route: '/pages/legal/terms', file: '/pages/legal/terms.html', category: 'legal' },
+    { id: 'disclaimer', route: '/pages/legal/disclaimer', file: '/pages/legal/disclaimer.html', category: 'legal' },
+    { id: 'cookie-policy', route: '/pages/legal/cookie-policy', file: '/pages/legal/cookie-policy.html', category: 'legal' },
+    { id: 'copyright-policy', route: '/pages/legal/copyright-policy', file: '/pages/legal/copyright-policy.html', category: 'legal' },
 
     // Image Tools
-    { id: 'image-compressor', route: '/tools/image-compressor', file: '/tools/image/image-compressor.html', category: 'image' },
-    { id: 'image-resizer', route: '/tools/image-resizer', file: '/tools/image/image-resizer.html', category: 'image' },
-    { id: 'image-cropper', route: '/tools/image-cropper', file: '/tools/image/image-cropper.html', category: 'image' },
-    { id: 'image-editor', route: '/tools/image-editor', file: '/tools/image/image-editor.html', category: 'image' },
-    { id: 'image-converter', route: '/tools/image-converter', file: '/tools/image/image-converter.html', category: 'image' },
-    { id: 'image-to-webp', route: '/tools/image-to-webp', file: '/tools/image/image-to-webp.html', category: 'image' },
-    { id: 'jpg-to-png', route: '/tools/jpg-to-png', file: '/tools/image/jpg-to-png.html', category: 'image' },
-    { id: 'png-to-jpg', route: '/tools/png-to-jpg', file: '/tools/image/png-to-jpg.html', category: 'image' },
-    { id: 'webp-to-jpg', route: '/tools/webp-to-jpg', file: '/tools/image/webp-to-jpg.html', category: 'image' },
+    { id: 'image-compressor', route: '/tools/image/image-compressor', file: '/tools/image/image-compressor.html', category: 'image' },
+    { id: 'image-resizer', route: '/tools/image/image-resizer', file: '/tools/image/image-resizer.html', category: 'image' },
+    { id: 'image-cropper', route: '/tools/image/image-cropper', file: '/tools/image/image-cropper.html', category: 'image' },
+    { id: 'image-editor', route: '/tools/image/image-editor', file: '/tools/image/image-editor.html', category: 'image' },
+    { id: 'image-converter', route: '/tools/image/image-converter', file: '/tools/image/image-converter.html', category: 'image' },
+    { id: 'image-to-webp', route: '/tools/image/image-to-webp', file: '/tools/image/image-to-webp.html', category: 'image' },
+    { id: 'jpg-to-png', route: '/tools/image/jpg-to-png', file: '/tools/image/jpg-to-png.html', category: 'image' },
+    { id: 'png-to-jpg', route: '/tools/image/png-to-jpg', file: '/tools/image/png-to-jpg.html', category: 'image' },
+    { id: 'webp-to-jpg', route: '/tools/image/webp-to-jpg', file: '/tools/image/webp-to-jpg.html', category: 'image' },
 
     // PDF Tools
-    { id: 'image-to-pdf', route: '/tools/image-to-pdf', file: '/tools/pdf/image-to-pdf.html', category: 'pdf' },
-    { id: 'jpg-to-pdf', route: '/tools/jpg-to-pdf', file: '/tools/pdf/jpg-to-pdf.html', category: 'pdf' },
-    { id: 'pdf-to-jpg', route: '/tools/pdf-to-jpg', file: '/tools/pdf/pdf-to-jpg.html', category: 'pdf' },
-    { id: 'merge-pdf', route: '/tools/merge-pdf', file: '/tools/pdf/merge-pdf.html', category: 'pdf' },
-    { id: 'compress-pdf', route: '/tools/compress-pdf', file: '/tools/pdf/compress-pdf.html', category: 'pdf' },
-    { id: 'split-pdf', route: '/tools/split-pdf', file: '/tools/pdf/split-pdf.html', category: 'pdf' },
-    { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/tools/pdf/rotate-pdf.html', category: 'pdf' },
-    { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/tools/pdf/word-to-pdf.html', category: 'pdf' },
+    { id: 'image-to-pdf', route: '/tools/pdf/image-to-pdf', file: '/tools/pdf/image-to-pdf.html', category: 'pdf' },
+    { id: 'jpg-to-pdf', route: '/tools/pdf/jpg-to-pdf', file: '/tools/pdf/jpg-to-pdf.html', category: 'pdf' },
+    { id: 'pdf-to-jpg', route: '/tools/pdf/pdf-to-jpg', file: '/tools/pdf/pdf-to-jpg.html', category: 'pdf' },
+    { id: 'merge-pdf', route: '/tools/pdf/merge-pdf', file: '/tools/pdf/merge-pdf.html', category: 'pdf' },
+    { id: 'compress-pdf', route: '/tools/pdf/compress-pdf', file: '/tools/pdf/compress-pdf.html', category: 'pdf' },
+    { id: 'split-pdf', route: '/tools/pdf/split-pdf', file: '/tools/pdf/split-pdf.html', category: 'pdf' },
+    { id: 'rotate-pdf', route: '/tools/pdf/rotate-pdf', file: '/tools/pdf/rotate-pdf.html', category: 'pdf' },
+    { id: 'word-to-pdf', route: '/tools/pdf/word-to-pdf', file: '/tools/pdf/word-to-pdf.html', category: 'pdf' },
 
     // Developer & Productivity Tools
-    { id: 'json-formatter', route: '/tools/json-formatter', file: '/tools/developer/json-formatter.html', category: 'developer' },
-    { id: 'developer-tools', route: '/tools/developer-tools', file: '/tools/developer/developer-tools.html', category: 'developer' },
-    { id: 'qr-code-generator', route: '/tools/qr-code-generator', file: '/tools/developer/qr-code-generator.html', category: 'developer' },
-    { id: 'word-counter', route: '/tools/word-counter', file: '/tools/developer/word-counter.html', category: 'developer' }
+    { id: 'developer-tools', route: '/tools/developer/developer-tools', file: '/tools/developer/developer-tools.html', category: 'developer' },
+    { id: 'json-formatter', route: '/tools/developer/json-formatter', file: '/tools/developer/json-formatter.html', category: 'developer' },
+    { id: 'qr-code-generator', route: '/tools/developer/qr-code-generator', file: '/tools/developer/qr-code-generator.html', category: 'developer' },
+    { id: 'word-counter', route: '/tools/developer/word-counter', file: '/tools/developer/word-counter.html', category: 'developer' }
   ];
 
   const byId = {};
@@ -71,9 +69,8 @@
     if (entry.id !== 'home') {
       byAnyPath[`/${entry.id}`] = entry;
       byAnyPath[`/${entry.id}.html`] = entry;
-      if (entry.route.startsWith('/tools/')) {
-        byAnyPath[`${entry.route}.html`] = entry;
-      }
+      byAnyPath[`/tools/${entry.id}`] = entry;
+      byAnyPath[`/tools/${entry.id}.html`] = entry;
     } else {
       byAnyPath['/index'] = entry;
       byAnyPath['/index.html'] = entry;
@@ -134,7 +131,6 @@
     return `${physical}${q}`;
   }
 
-  // When running via Live Server (/orbitstack-tools/...) or file://, adapt static clean /links inside <main>
   if (typeof document !== 'undefined' && isSubfolderHosted()) {
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('a[href^="/"]').forEach((a) => {
