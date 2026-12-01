@@ -19,19 +19,19 @@
   const ROUTES = {
     'home': '/',
     'all-tools': '/tools/all-tools',
-    'about': '/about',
-    'contact': '/contact',
-    'help': '/help',
+    'about': '/pages/about',
+    'contact': '/pages/contact',
+    'help': '/pages/help',
     // legacy ids used elsewhere in the codebase
-    'pages/about': '/about',
-    'pages/contact': '/contact',
-    'pages/help': '/help',
+    'pages/about': '/pages/about',
+    'pages/contact': '/pages/contact',
+    'pages/help': '/pages/help',
     // legal
-    'privacy-policy': '/privacy-policy',
-    'terms': '/terms',
-    'disclaimer': '/disclaimer',
-    'cookie-policy': '/cookie-policy',
-    'copyright-policy': '/copyright-policy',
+    'privacy-policy': '/pages/privacy-policy',
+    'terms': '/pages/terms',
+    'disclaimer': '/pages/disclaimer',
+    'cookie-policy': '/pages/cookie-policy',
+    'copyright-policy': '/pages/copyright-policy',
     // developer
     'developer-tools': '/tools/developer-tools',
     'json-formatter': '/tools/json-formatter',
@@ -44,7 +44,7 @@
     'image-converter', 'image-to-webp', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg',
     'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf',
     'split-pdf', 'rotate-pdf', 'word-to-pdf'
-  ].forEach((id) => { ROUTES[id] = '/tools/' + id; });
+  ].forEach((id) => { ROUTES[id] = '/tools/image/' + id; });
 
   function routesLib() { return window.OrbitstackRoutes || null; }
 
