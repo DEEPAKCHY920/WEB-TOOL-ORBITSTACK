@@ -42,12 +42,21 @@
     { "source": "/webp-to-jpg", "destination": "/tools/webp-to-jpg.html" },
     { "source": "/image-cropper", "destination": "/tools/image-cropper.html" },
     { "source": "/image-editor", "destination": "/tools/image-editor.html" },
+    { "source": "/image-converter", "destination": "/tools/image-converter.html" },
     { "source": "/developer-tools", "destination": "/tools/developer-tools.html" },
     { "source": "/json-formatter", "destination": "/tools/json-formatter.html" },
     { "source": "/json-validator", "destination": "/tools/json-formatter.html" },
     { "source": "/qr-code-generator", "destination": "/tools/qr-code-generator.html" },
     { "source": "/word-counter", "destination": "/tools/word-counter.html" },
-    { "source": "/all-tools", "destination": "/tools/all-tools.html" }
+    { "source": "/all-tools", "destination": "/tools/all-tools.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/help", "destination": "/help.html" },
+    { "source": "/privacy-policy", "destination": "/privacy-policy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/disclaimer", "destination": "/disclaimer.html" },
+    { "source": "/cookie-policy", "destination": "/cookie-policy.html" },
+    { "source": "/copyright-policy", "destination": "/copyright-policy.html" }
   ],
   "headers": [
     {
