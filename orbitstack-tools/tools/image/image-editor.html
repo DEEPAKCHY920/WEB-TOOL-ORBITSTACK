@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Editor Online - Brightness, Contrast, Saturation, Blur, Crop &amp; Export | Orbitstack Tools</title>
+  
+  <meta name="description" content="Edit photos online in real time: adjust brightness, contrast, saturation, blur, rotate, flip, crop with Undo/Redo, and export as JPG, PNG, or WEBP.">
+  <meta name="keywords" content="Image Editor Online, Photo Editor Free, Adjust Brightness Contrast, Crop Rotate Image, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/image-editor">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image Editor Online - Edit & Export Photos Free | Orbitstack Tools">
+  <meta property="og:description" content="Edit images locally with live brightness, contrast, saturation, blur, rotate, flip, crop, undo/redo, and multi-format export.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/image-editor">
+  <meta property="og:image" content="../assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base/global.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/pages/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Image Editor",
+    "url": "https://tools.orbitstack.in/image-editor",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Crop, rotate, flip, and preview images locally in your browser with resizable crop handles and standard aspect ratios.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <script src="../../js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=image">Image Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Image Editor</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h1 class="tool-page-title">Image <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Editor</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Adjust brightness, contrast, saturation, blur, rotate, flip, and crop photos live in your browser—with Undo/Redo and JPG/PNG/WEBP export.</p>
+    </section>
+
+    <section class="tool-workspace-card">
+      <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="tool-dropzone" id="imageDropzone" role="button" tabindex="0" aria-label="Upload image to edit">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Select Image to Edit</h3>
+        <p>Drop a JPG, PNG, or WEBP photo here or browse from your device (up to 50 MB)</p>
+        <button type="button" class="btn-upload-action" id="chooseImageBtn">Choose Image</button>
+      </div>
+
+      <div id="editorWorkspace" style="display: none; margin-top: 16px;">
+        <!-- Action Toolbar -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; background: var(--bg-subtle); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline-sm" id="rotateLeftBtn">&#8634; -90&deg;</button>
+            <button type="button" class="btn-outline-sm" id="rotateRightBtn">&#8635; +90&deg;</button>
+            <button type="button" class="btn-outline-sm" id="flipHBtn">&#8644; Flip H</button>
+            <button type="button" class="btn-outline-sm" id="flipVBtn">&#8645; Flip V</button>
+            <button type="button" class="btn-outline-sm" id="toggleCropModeBtn">&#9986; Crop</button>
+            <button type="button" class="btn-primary" id="applyCropBtn" style="display: none; height: 34px; padding: 0 14px; font-size: 0.82rem;">Apply Crop</button>
+            <button type="button" class="btn-outline-sm" id="cancelCropBtn" style="display: none;">Cancel Crop</button>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline-sm" id="undoBtn" disabled>&larr; Undo</button>
+            <button type="button" class="btn-outline-sm" id="redoBtn" disabled>Redo &rarr;</button>
+            <button type="button" class="btn-outline-sm" id="resetAdjustmentsBtn">Reset All</button>
+            <button type="button" class="btn-outline-sm" id="changeImageBtn">Change File</button>
+          </div>
+        </div>
+
+        <div class="editor-grid-layout">
+          <!-- Canvas Stage -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+            <div class="checkerboard-bg" style="border-radius: var(--radius-sm); padding: 12px; display: flex; align-items: center; justify-content: center; overflow: auto;">
+              <canvas id="editorCanvas" style="max-width: 100%; border-radius: 4px;"></canvas>
+            </div>
+            <div id="canvasInfoLabel" style="font-size: 0.83rem; color: var(--text-muted); margin-top: 10px;">Output Resolution: 0 &times; 0 px</div>
+          </div>
+
+          <!-- Adjustments & Export Sidebar -->
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 16px;">
+            <h4 style="font-size: 1.02rem; color: var(--text-main); margin: 0;">Color &amp; Detail Adjustments</h4>
+
+            <div>
+              <label for="brightnessSlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
+                <span>Brightness</span>
+                <span id="brightnessVal" style="color: var(--primary);">100%</span>
+              </label>
+              <input type="range" id="brightnessSlider" class="slider-control" min="20" max="200" value="100">
+            </div>
+
+            <div>
+              <label for="contrastSlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
+                <span>Contrast</span>
+                <span id="contrastVal" style="color: var(--primary);">100%</span>
+              </label>
+              <input type="range" id="contrastSlider" class="slider-control" min="20" max="200" value="100">
+            </div>
+
+            <div>
+              <label for="saturationSlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
+                <span>Saturation</span>
+                <span id="saturationVal" style="color: var(--primary);">100%</span>
+              </label>
+              <input type="range" id="saturationSlider" class="slider-control" min="0" max="200" value="100">
+            </div>
+
+            <div>
+              <label for="blurSlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
+                <span>Blur</span>
+                <span id="blurVal" style="color: var(--primary);">0 px</span>
+              </label>
+              <input type="range" id="blurSlider" class="slider-control" min="0" max="12" step="0.5" value="0">
+            </div>
+
+            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 4px 0;">
+
+            <div>
+              <label for="exportFormatSelect" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">Export Format</label>
+              <select id="exportFormatSelect" class="field-select">
+                <option value="image/png" selected>PNG (.png)</option>
+                <option value="image/jpeg">JPG (.jpg)</option>
+                <option value="image/webp">WEBP (.webp)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="exportQualitySlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px;">
+                <span>Export Quality</span>
+                <span id="exportQualityVal" style="color: var(--primary);">92%</span>
+              </label>
+              <input type="range" id="exportQualitySlider" class="slider-control" min="15" max="100" value="92">
+            </div>
+
+            <button type="button" class="btn-primary" id="exportImageBtn" style="width: 100%; height: 46px; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export Edited Image</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Edit Images Online with Orbitstack</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload your photo:</strong> Choose a JPG, PNG, or WEBP file from your computer.</li>
+          <li><strong>Adjust look &amp; geometry:</strong> Fine-tune Brightness, Contrast, Saturation, Blur, Rotate, Flip, or draw &amp; apply a Crop.</li>
+          <li><strong>Undo / Redo anytime:</strong> Step backwards or forwards cleanly across edits, or reset back to original.</li>
+          <li><strong>Export cleanly:</strong> Choose PNG, JPG, or WEBP format and download full-resolution edited pixels immediately.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Non-Destructive Preview, Full-Res Export</h3>
+        <p>Every adjustment slider updates your live preview non-destructively while applying all filters and crop bounds directly to your original full-resolution image during export.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Can I undo or reset edits before downloading?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Orbitstack tracks an Undo/Redo history stack across brightness, contrast, saturation, blur, rotation, flip, and crop operations, alongside a 1-click Reset All button.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Which output formats can I export from Image Editor?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">You can export directly as PNG, JPG, or WEBP with customizable quality—100% locally in your browser.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../js/tools/image-core.js"></script>
+  <script src="../../js/tools/image-editor.js"></script>
+  <script src="../../js/core/tools-data.js"></script>
+  <script src="../../js/components/search.js"></script>
+  <script src="../../js/components/footer.js"></script>
+</body>
+</html>

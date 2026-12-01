@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code Generator - Create Free Custom QR Codes | Orbitstack Tools</title>
+  
+  <meta name="description" content="Generate customizable high-resolution QR codes for websites, text, and WiFi. 100% free with custom colors and instant PNG download.">
+  <meta name="keywords" content="QR Code Generator, Create QR Code, Free QR Code Maker, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/qr-code-generator">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base/global.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/pages/tool-pages.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack QR Code Generator",
+    "url": "https://tools.orbitstack.in/qr-code-generator",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <script src="../../js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=developer">Productivity Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">QR Code Generator</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <h1 class="tool-page-title">QR Code <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Generator</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Create free, high-resolution custom QR codes for websites, WiFi, and business cards.</p>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="tool-workspace-card">
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;">
+        <!-- Left: Input Controls -->
+        <div>
+          <div class="form-field-group">
+            <label class="field-label" for="qrTextInput">Website URL or Text</label>
+            <textarea id="qrTextInput" class="field-textarea" placeholder="https://orbitstack.in or your custom text here...">https://tools.orbitstack.in</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px;">
+            <div class="form-field-group">
+              <label class="field-label" for="qrSize">Resolution</label>
+              <select id="qrSize" class="field-select">
+                <option value="200">Standard (200×200 px)</option>
+                <option value="256" selected>High (256×256 px)</option>
+                <option value="512">Ultra HD (512×512 px)</option>
+              </select>
+            </div>
+
+            <div class="form-field-group">
+              <label class="field-label">Colors (Foreground / BG)</label>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="color" id="qrFgColor" value="#11152D" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer;">
+                <input type="color" id="qrBgColor" value="#FFFFFF" style="width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer;">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: QR Code Preview -->
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; background: #FAF9FF; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 30px;">
+          <div id="qrDisplay" style="margin-bottom: 20px; min-height: 200px; display: flex; align-items: center; justify-content: center;"></div>
+          <button type="button" class="btn-primary" id="downloadQrBtn" style="width: 100%; max-width: 240px;">
+            Download QR Code (PNG)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <article class="tool-guide-card">
+      <h2>How to Generate a QR Code</h2>
+      <ol>
+        <li><strong>Enter your content:</strong> Type or paste any link (e.g. your website or social profile), contact information, or plain text.</li>
+        <li><strong>Customize style:</strong> Adjust resolution and pick your preferred foreground and background colors.</li>
+        <li><strong>Download:</strong> Click "Download QR Code" to save a clean PNG image ready for print, packaging, or digital sharing.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="../../js/tools/qr-generator.js"></script>
+  <script src="../../js/core/tools-data.js"></script>
+  <script src="../../js/components/search.js"></script>
+  <script src="../../js/components/footer.js"></script>
+</body>
+</html>

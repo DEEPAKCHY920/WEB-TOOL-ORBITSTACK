@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Center - Troubleshooting & Guides | Orbitstack Tools</title>
+  <meta name="description" content="Help Center for Orbitstack Image and PDF tools: supported formats, file limits, client-side privacy, and common fixes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/help">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Help Center - Troubleshooting & Guides | Orbitstack Tools">
+  <meta property="og:description" content="Help Center for Orbitstack Image and PDF tools: supported formats, file limits, client-side privacy, and common fixes.">
+  <meta property="og:url" content="https://tools.orbitstack.in/help">
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/base/global.css">
+  <link rel="stylesheet" href="../css/components/navbar.css">
+  <link rel="stylesheet" href="../css/pages/tool-pages.css">
+  <link rel="stylesheet" href="../css/components/footer.css">
+  <script src="../js/core/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Help Center</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Help Center</span>
+      </div>
+      <h1 class="tool-page-title">Help <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Center</span></h1>
+      <p class="tool-page-subtitle">Answers to common questions about file formats, browser processing limits, and tool workflows.</p>
+    </section>
+
+    
+      <section class="tool-guide-grid">
+        <div class="guide-card">
+          <h3>Image Tools Troubleshooting</h3>
+          <ul class="guide-steps-list">
+            <li><strong>Supported Formats:</strong> Most tools accept JPG, JPEG, PNG, and WEBP up to 50 MB per image (batches up to 50 files).</li>
+            <li><strong>Compression Size Savings:</strong> Already-optimized files may not compress further under the same format; switching output to WEBP or lowering quality typically shrinks file size further.</li>
+            <li><strong>PNG to JPG Transparency:</strong> JPG does not support transparency; choose your preferred background fill color before exporting.</li>
+          </ul>
+        </div>
+        <div class="guide-card">
+          <h3>PDF &amp; Word Tools Troubleshooting</h3>
+          <ul class="guide-steps-list">
+            <li><strong>Encrypted PDFs:</strong> Password-protected PDFs cannot be modified in the browser unless unlocked first.</li>
+            <li><strong>Word to PDF (.docx vs .doc):</strong> Standard OpenXML <code>.docx</code> files convert locally in the browser; legacy binary Word 97–2003 (<code>.doc</code>) files must be saved as <code>.docx</code> first.</li>
+            <li><strong>Still Need Help?</strong> Email <a href="mailto:contact@orbitstack.in" style="color: var(--primary); font-weight: 600;">contact@orbitstack.in</a>.</li>
+          </ul>
+        </div>
+      </section>
+    
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../js/core/tools-data.js"></script>
+  <script src="../js/components/search.js"></script>
+  <script src="../js/components/footer.js"></script>
+</body>
+</html>

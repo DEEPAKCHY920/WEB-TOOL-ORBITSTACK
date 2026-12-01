@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to JPG Converter - Extract Pages as High-Res Images | Orbitstack Tools</title>
+  
+  <meta name="description" content="Convert PDF pages into high-resolution JPG images in your browser. 100% free, private, and instant single or ZIP download.">
+  <meta name="keywords" content="PDF to JPG, Convert PDF to Image, PDF to JPEG, Extract PDF Pages, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf-to-jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF to JPG Converter - Extract Pages as High-Res Images | Orbitstack Tools">
+  <meta property="og:description" content="Convert PDF pages into crisp JPG images directly in your browser. Download individual pages or all pages as a ZIP archive.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf-to-jpg">
+  <meta property="og:image" content="../assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base/global.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/pages/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack PDF to JPG Converter",
+    "url": "https://tools.orbitstack.in/pdf-to-jpg",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Render and extract PDF pages as high-resolution JPG images locally in your browser with single or ZIP download.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <script src="../../js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">PDF to JPG</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h1 class="tool-page-title">PDF to JPG <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Converter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Extract pages from your PDF document and save them as high-resolution JPG images.</p>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="tool-workspace-card">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="pdfDropzone" role="button" tabindex="0" aria-label="Upload PDF file to convert to JPG">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h3>Select PDF to Convert</h3>
+        <p>Drop your PDF file here or browse from your device (up to 100 MB, 100% client-side)</p>
+        <button type="button" class="btn-upload-action" id="choosePdfBtn">Choose PDF File</button>
+      </div>
+
+      <!-- PDF Workspace Area (shown when loaded) -->
+      <div id="pdfWorkspace" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 id="pdfDocTitle" style="font-size: 1.15rem; color: var(--text-main);">Document.pdf</h3>
+            <p id="pdfDocMeta" style="font-size: 0.85rem; color: var(--text-muted);">Pages rendered</p>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <select id="pdfRenderQuality" class="field-select" style="width: 155px; height: 38px;" aria-label="Render Resolution">
+              <option value="1.0">Standard (72 DPI)</option>
+              <option value="1.5" selected>High (150 DPI)</option>
+              <option value="2.0">Ultra HD (300 DPI)</option>
+            </select>
+            <select id="jpgCompressionQuality" class="field-select" style="width: 145px; height: 38px;" aria-label="JPEG Image Quality">
+              <option value="0.95">Max JPG (95%)</option>
+              <option value="0.88" selected>High JPG (88%)</option>
+              <option value="0.72">Compact (72%)</option>
+            </select>
+            <button type="button" class="btn-primary" id="downloadAllPagesBtn" style="padding: 9px 18px;">Download All as ZIP</button>
+            <button type="button" class="btn-outline" id="convertNewPdfBtn" style="padding: 9px 18px;">Reset / New PDF</button>
+          </div>
+        </div>
+
+        <div id="renderStatusBox" class="merge-status-box" style="display: none; margin-bottom: 18px;" aria-live="polite">
+          <div class="merge-status-head">
+            <span id="renderStatusText">Rendering PDF pages...</span>
+            <span id="renderStatusStep"></span>
+          </div>
+          <div class="merge-progress-track">
+            <div id="renderProgressFill" class="merge-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Rendered Pages Grid -->
+        <div id="pdfPagesGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <article class="tool-guide-card">
+      <h2>How to Convert PDF Pages into JPG Images</h2>
+      <ol>
+        <li><strong>Select your PDF:</strong> Click "Choose PDF File" or drag and drop your document into the workspace.</li>
+        <li><strong>Pick resolution &amp; quality:</strong> Choose 72, 150, or 300 DPI rendering scale and your preferred JPEG compression quality.</li>
+        <li><strong>Download JPGs:</strong> Preview every page and download individual JPGs or click "Download All as ZIP" to grab every page at once.</li>
+      </ol>
+    </article>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Can I choose image quality before downloading JPGs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Adjust both render DPI (Standard 72 DPI, High 150 DPI, Ultra HD 300 DPI) and JPEG compression quality directly in the toolbar, and the pages re-render immediately.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>How do I download all converted PDF pages at once?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Click <strong>Download All as ZIP</strong> to bundle every converted JPG image cleanly into a single ZIP archive.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Are my PDF pages rendered privately?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Orbitstack renders PDF pages onto local HTML5 canvases in your browser via PDF.js without sending files to any server.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../../js/tools/pdf-core.js"></script>
+  <script src="../../js/tools/pdf-to-jpg.js"></script>
+  <script src="../../js/core/tools-data.js"></script>
+  <script src="../../js/components/search.js"></script>
+  <script src="../../js/components/footer.js"></script>
+</body>
+</html>

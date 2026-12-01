@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Tools Suite - Code Formatter, Minifier & Utilities | Orbitstack Tools</title>
+  
+  <meta name="description" content="All-in-one developer utilities: HTML/CSS/JS minifier, Base64 encoder/decoder, URL encoder, and UUID v4 generator. 100% free and client-side.">
+  <meta name="keywords" content="Developer Tools, HTML Formatter, CSS Minifier, JS Minifier, Base64 Encoder, URL Encoder, UUID Generator, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/developer-tools">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base/global.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/pages/tool-pages.css">
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <script src="../../js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Developer Tools</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h1 class="tool-page-title">Developer <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Utilities Suite</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Minify, format, encode, decode, and generate identifiers right inside your browser without leaking API keys or data.</p>
+    </section>
+
+    <!-- TABBED WORKSPACE -->
+    <section class="tool-workspace-card">
+      <!-- Tabs Navigation -->
+      <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color);" id="devTabsBar">
+        <button type="button" class="btn-outline-sm dev-tab-btn active" data-tab="html">HTML Formatter</button>
+        <button type="button" class="btn-outline-sm dev-tab-btn" data-tab="css">CSS Minifier</button>
+        <button type="button" class="btn-outline-sm dev-tab-btn" data-tab="js">JS Minifier</button>
+        <button type="button" class="btn-outline-sm dev-tab-btn" data-tab="base64">Base64 Encode/Decode</button>
+        <button type="button" class="btn-outline-sm dev-tab-btn" data-tab="url">URL Encoder</button>
+        <button type="button" class="btn-outline-sm dev-tab-btn" data-tab="uuid">UUID Generator</button>
+      </div>
+
+      <!-- Tab 1: HTML Formatter & Minifier -->
+      <div class="dev-tab-panel" id="tab-html" style="display: block;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">HTML Formatter & Minifier</h3>
+        <textarea id="htmlInput" class="field-input" rows="7" placeholder="Paste your HTML code here..." style="font-family: monospace; font-size: 0.88rem; margin-bottom: 14px;"></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="formatHtmlBtn">Beautify HTML</button>
+          <button type="button" class="btn-outline-sm" id="minifyHtmlBtn">Minify HTML</button>
+          <button type="button" class="btn-outline-sm" id="copyHtmlBtn">Copy Output</button>
+          <button type="button" class="btn-outline-sm" id="clearHtmlBtn">Clear</button>
+        </div>
+        <textarea id="htmlOutput" class="field-input" rows="7" readonly placeholder="Output will appear here..." style="font-family: monospace; font-size: 0.88rem; background: var(--bg-subtle);"></textarea>
+      </div>
+
+      <!-- Tab 2: CSS Minifier & Beautifier -->
+      <div class="dev-tab-panel" id="tab-css" style="display: none;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">CSS Minifier & Beautifier</h3>
+        <textarea id="cssInput" class="field-input" rows="7" placeholder="Paste your CSS stylesheet code here..." style="font-family: monospace; font-size: 0.88rem; margin-bottom: 14px;"></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="minifyCssBtn">Minify CSS</button>
+          <button type="button" class="btn-outline-sm" id="beautifyCssBtn">Beautify CSS</button>
+          <button type="button" class="btn-outline-sm" id="copyCssBtn">Copy Output</button>
+          <button type="button" class="btn-outline-sm" id="clearCssBtn">Clear</button>
+        </div>
+        <textarea id="cssOutput" class="field-input" rows="7" readonly placeholder="Minified CSS..." style="font-family: monospace; font-size: 0.88rem; background: var(--bg-subtle);"></textarea>
+      </div>
+
+      <!-- Tab 3: JavaScript Minifier -->
+      <div class="dev-tab-panel" id="tab-js" style="display: none;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">JavaScript Minifier</h3>
+        <textarea id="jsInput" class="field-input" rows="7" placeholder="Paste JavaScript code to minify..." style="font-family: monospace; font-size: 0.88rem; margin-bottom: 14px;"></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="minifyJsBtn">Minify JavaScript</button>
+          <button type="button" class="btn-outline-sm" id="copyJsBtn">Copy Output</button>
+          <button type="button" class="btn-outline-sm" id="clearJsBtn">Clear</button>
+        </div>
+        <textarea id="jsOutput" class="field-input" rows="7" readonly placeholder="Minified JS code..." style="font-family: monospace; font-size: 0.88rem; background: var(--bg-subtle);"></textarea>
+      </div>
+
+      <!-- Tab 4: Base64 Encoder & Decoder -->
+      <div class="dev-tab-panel" id="tab-base64" style="display: none;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">Base64 Encoder & Decoder</h3>
+        <textarea id="base64Input" class="field-input" rows="6" placeholder="Enter text or string to encode/decode..." style="font-family: monospace; font-size: 0.88rem; margin-bottom: 14px;"></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="encodeBase64Btn">Encode to Base64</button>
+          <button type="button" class="btn-outline-sm" id="decodeBase64Btn">Decode from Base64</button>
+          <button type="button" class="btn-outline-sm" id="copyBase64Btn">Copy</button>
+          <button type="button" class="btn-outline-sm" id="clearBase64Btn">Clear</button>
+        </div>
+        <textarea id="base64Output" class="field-input" rows="6" readonly placeholder="Result..." style="font-family: monospace; font-size: 0.88rem; background: var(--bg-subtle);"></textarea>
+      </div>
+
+      <!-- Tab 5: URL Encoder & Decoder -->
+      <div class="dev-tab-panel" id="tab-url" style="display: none;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">URL Encoder & Decoder</h3>
+        <textarea id="urlInput" class="field-input" rows="6" placeholder="Paste URL or query string..." style="font-family: monospace; font-size: 0.88rem; margin-bottom: 14px;"></textarea>
+        <div style="display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" id="encodeUrlBtn">Encode URL</button>
+          <button type="button" class="btn-outline-sm" id="decodeUrlBtn">Decode URL</button>
+          <button type="button" class="btn-outline-sm" id="copyUrlBtn">Copy</button>
+          <button type="button" class="btn-outline-sm" id="clearUrlBtn">Clear</button>
+        </div>
+        <textarea id="urlOutput" class="field-input" rows="6" readonly placeholder="Resulting URL..." style="font-family: monospace; font-size: 0.88rem; background: var(--bg-subtle);"></textarea>
+      </div>
+
+      <!-- Tab 6: UUID Generator -->
+      <div class="dev-tab-panel" id="tab-uuid" style="display: none;">
+        <h3 style="font-size: 1.15rem; margin-bottom: 12px; color: var(--text-main);">UUID v4 Generator</h3>
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 18px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <label style="font-size: 0.9rem; font-weight: 600; color: var(--text-main);">Count:</label>
+            <input type="number" id="uuidCount" class="field-input" value="5" min="1" max="50" style="width: 80px; font-weight: 600;">
+          </div>
+          <button type="button" class="btn-primary" id="generateUuidBtn">Generate UUIDs</button>
+          <button type="button" class="btn-outline-sm" id="copyUuidBtn">Copy All</button>
+        </div>
+        <textarea id="uuidOutput" class="field-input" rows="8" readonly placeholder="Generated UUIDs will appear here..." style="font-family: monospace; font-size: 0.95rem; font-weight: 600; line-height: 1.8; background: var(--bg-subtle);"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../js/tools/developer-tools.js"></script>
+  <script src="../../js/core/tools-data.js"></script>
+  <script src="../../js/components/search.js"></script>
+  <script src="../../js/components/footer.js"></script>
+</body>
+</html>

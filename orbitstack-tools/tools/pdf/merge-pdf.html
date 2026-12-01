@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge PDF - Combine Multiple PDF Files Online Free | Orbitstack Tools</title>
+  
+  <meta name="description" content="Merge multiple PDF files into a single unified document in seconds. 100% free, client-side, drag-and-drop reordering, and completely secure.">
+  <meta name="keywords" content="Merge PDF, Combine PDF, Join PDF, PDF Merger, Free PDF Tools, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/merge-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merge PDF - Combine Multiple PDF Files Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Merge multiple PDF files into one unified document locally in your browser with drag-and-drop page reordering and instant download.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/merge-pdf">
+  <meta property="og:image" content="../assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/base/global.css">
+  <link rel="stylesheet" href="../../css/components/navbar.css">
+  <link rel="stylesheet" href="../../css/pages/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Merge PDF",
+    "url": "https://tools.orbitstack.in/merge-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Combine multiple PDF documents into one organized PDF file online for free, processed 100% locally in your browser.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../css/components/footer.css">
+  <script src="../../js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Merge PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h1 class="tool-page-title">Merge <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PDF Files</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Combine multiple PDF documents into a single organized file in seconds. Drag to arrange pages in your preferred order.</p>
+    </section>
+
+    <!-- WORKSPACE CARD -->
+    <section class="tool-workspace-card" id="mergeCard">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple style="display: none;">
+
+      <!-- Inline Alert Banner -->
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="pdfDropzone" role="button" tabindex="0" aria-label="Upload PDF files to merge">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h3>Drag &amp; Drop PDF Files Here</h3>
+        <p>Select 2 or more PDF files from your device, or drop them anywhere inside this box</p>
+        <button type="button" class="btn-upload-action" id="choosePdfBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Choose PDF Files</span>
+        </button>
+        <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 14px; margin-bottom: 0;">
+          Min 2 PDFs &bull; Max 50 files &bull; Up to 50 MB per file &bull; 100% Client-Side
+        </p>
+      </div>
+
+      <!-- File List & Reorder Section -->
+      <div id="mergeWorkspace" style="display: none;">
+        <div class="merge-toolbar">
+          <div>
+            <h2 style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 2px;">
+              Uploaded PDF Files (<span id="fileCountBadge">0</span>)
+            </h2>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">
+              Drag files using the handle or use the arrow buttons to set your merge order
+            </p>
+          </div>
+          <div class="merge-toolbar-actions">
+            <button type="button" class="btn-outline-sm" id="addMoreFilesBtn">+ Add More Files</button>
+            <button type="button" class="btn-outline-sm" id="clearAllFilesBtn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Files list container -->
+        <div id="pdfFilesList" class="merge-files-list" aria-live="polite"></div>
+
+        <!-- Action bar -->
+        <div class="merge-action-bar">
+          <div class="merge-summary-col">
+            <div class="merge-stats-row">
+              <span>Documents: <strong id="summaryDocCount">0</strong></span>
+              <span>Total Pages: <strong id="summaryPageCount">0</strong></span>
+              <span>Total Size: <strong id="summaryTotalSize">0 KB</strong></span>
+            </div>
+            <div class="merge-filename-row">
+              <label for="outputFileName">Output filename:</label>
+              <input type="text" id="outputFileName" class="field-input" value="orbitstack-merged.pdf" placeholder="orbitstack-merged.pdf">
+            </div>
+          </div>
+          <button type="button" class="btn-primary merge-submit-btn" id="mergeBtn">
+            <span>Merge PDF Files</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+
+        <!-- Real Processing Status Indicator -->
+        <div id="mergeStatusBox" class="merge-status-box" style="display: none;" aria-live="polite">
+          <div class="merge-status-head">
+            <span id="mergeStatusText">Preparing PDF files...</span>
+            <span id="mergeStatusStep"></span>
+          </div>
+          <div class="merge-progress-track">
+            <div id="mergeProgressFill" class="merge-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="mergeSuccessCard" class="merge-success-card" style="display: none;" aria-live="polite">
+        <div class="success-icon-circle">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style="font-size: 1.55rem; margin-bottom: 8px;">PDF Successfully Merged!</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;" id="successSummaryText">Your combined PDF file is ready to download.</p>
+
+        <div class="result-stats-grid">
+          <div class="result-stat-card">
+            <div class="result-stat-label">Filename</div>
+            <div class="result-stat-value" id="resFileName">orbitstack-merged.pdf</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="result-stat-label">Total Pages</div>
+            <div class="result-stat-value" id="resTotalPages">0</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="result-stat-label">Merged Docs</div>
+            <div class="result-stat-value" id="resDocCount">0</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="result-stat-label">Final Size</div>
+            <div class="result-stat-value" id="resFileSize">0 KB</div>
+          </div>
+        </div>
+
+        <div class="result-actions-row">
+          <button type="button" class="btn-primary" id="downloadMergedPdfBtn" style="height: 48px; padding: 0 28px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Merged PDF</span>
+          </button>
+          <button type="button" class="btn-outline-sm" id="mergeAnotherBtn" style="height: 48px; padding: 0 22px;">Merge More PDFs</button>
+          <button type="button" class="btn-outline-sm" id="clearResultFilesBtn" style="height: 48px; padding: 0 22px; color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">Clear Files</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO & TOOL INFORMATION -->
+    <article class="tool-guide-card" id="guide">
+      <h2>Merge PDF Files Online for Free</h2>
+      <p>Combine multiple PDF documents into one organized PDF file using Orbitstack's free online PDF merger. Upload your documents, arrange them in your preferred order, and download your merged PDF instantly.</p>
+    </article>
+
+    <!-- HOW TO & PRIVACY -->
+    <section class="tool-guide-grid" id="how-it-works">
+      <div class="guide-card">
+        <h3>How to Merge PDF Files</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload your PDFs:</strong> Click <em>Choose PDF Files</em> or drag and drop two or more PDF documents into the upload area.</li>
+          <li><strong>Preview &amp; Reorder:</strong> Check page counts and file sizes, then drag files or use the arrow buttons to set your exact order.</li>
+          <li><strong>Merge PDF Files:</strong> Click <strong>Merge PDF Files</strong> to combine every page locally while keeping original dimensions and orientation.</li>
+          <li><strong>Download Instantly:</strong> Save your finished <code>orbitstack-merged.pdf</code> file with one click—no watermarks or sign-up.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Privacy and Security Information</h3>
+        <p>Orbitstack processes all PDF merging operations 100% locally inside your browser using JavaScript and WebAssembly. Your sensitive contracts, financial statements, academic papers, and personal scans are <strong>never uploaded</strong> to any external server or stored anywhere.</p>
+        <p style="margin-top: 12px;">Once you close or clear the workspace, all in-memory file buffers and temporary Blob URLs are immediately released from your device memory.</p>
+      </div>
+    </section>
+
+    <!-- FEATURES OF ORBITSTACK MERGE PDF -->
+    <section aria-labelledby="mergeFeaturesHeading">
+      <h2 id="mergeFeaturesHeading" style="font-size: 1.55rem; margin-bottom: 18px;">Features of Orbitstack Merge PDF</h2>
+      <div class="tool-features-grid">
+        <div class="tool-feature-card">
+          <div class="tool-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+          </div>
+          <h3>Drag &amp; Drop Reordering</h3>
+          <p>Arrange up to 50 PDF documents effortlessly using drag handles on desktop or touch-friendly reorder controls on mobile.</p>
+        </div>
+
+        <div class="tool-feature-card">
+          <div class="tool-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+          </div>
+          <h3>Preserves Layout &amp; Dimensions</h3>
+          <p>Original page sizes, portrait/landscape orientation, embedded fonts, vector graphics, and images stay intact without re-compression.</p>
+        </div>
+
+        <div class="tool-feature-card">
+          <div class="tool-feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3>Zero Server Uploads</h3>
+          <p>Powered by client-side <code>pdf-lib</code> processing so confidential documents never leave your browser sandbox.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Is Orbitstack Merge PDF completely free?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">
+          Yes. You can merge up to 50 PDF files at a time completely free with zero registration, no watermarks, and no daily limits.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Are my PDF files uploaded to a server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">
+          No. All file reading, page extraction, and merging happen strictly inside your browser's memory. Nothing is transmitted over the network.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Will merging change my PDF page sizes or orientation?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">
+          No. Each copied page keeps its exact original width, height, and orientation (portrait or landscape), even when combining mixed-size PDFs.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>What happens if I upload a corrupted or password-protected PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">
+          Orbitstack validates each PDF header and structure as soon as you add it. Corrupted, non-PDF, or encrypted files are safely rejected with a clear message without interrupting your remaining files.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CUSTOM ORBITSTACK 5-COLUMN FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+  <script src="../../js/tools/pdf-core.js"></script>
+  <script src="../../js/tools/merge-pdf.js"></script>
+  <script src="../../js/core/tools-data.js"></script>
+  <script src="../../js/components/search.js"></script>
+  <script src="../../js/components/footer.js"></script>
+</body>
+</html>
