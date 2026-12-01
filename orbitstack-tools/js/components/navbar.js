@@ -197,8 +197,8 @@
               </div>
             </li>
 
-            <li class="nav-item"><a href="${hrefFor('about')}" class="nav-link">About</a></li>
-            <li class="nav-item"><a href="${hrefFor('contact')}" class="nav-link">Contact</a></li>
+            <li class="nav-item"><a href="${hrefFor('pages/about')}" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="${hrefFor('pages/contact')}" class="nav-link">Contact</a></li>
           </ul>
 
           <div class="nav-actions">
