@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="tool-card-footer">
           <a href="${tool.url}" class="tool-card-link">
-            <span>Open Tool</span>
+            <span>Launch Tool</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
           </a>
         </div>

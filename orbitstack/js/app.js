@@ -480,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * Mobile Navigation Toggle
    */
   function setupMobileNav() {
+    if (window.__orbitstackNavInitialized) return;
     const navToggle = document.getElementById('navToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileMenuClose = document.getElementById('mobileMenuClose');
@@ -555,6 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const authForm = document.getElementById('authForm');
 
     if (loginBtn && loginModal) {
+      loginBtn.dataset.orbitAuthBound = 'true';
       loginBtn.addEventListener('click', () => {
         loginModal.classList.add('active');
       });

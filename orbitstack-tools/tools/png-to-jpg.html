@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PNG to JPG Converter - Convert PNG to JPEG with Background Fill | Orbitstack Tools</title>
+  
+  <meta name="description" content="Convert transparent or opaque PNG images to lightweight JPG files with customizable white or colored background fill and quality slider.">
+  <meta name="keywords" content="PNG to JPG, PNG to JPEG, Convert PNG to JPG Online, Transparent PNG to JPG, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/png-to-jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PNG to JPG Converter - Convert PNG to JPEG with Background Fill | Orbitstack Tools">
+  <meta property="og:description" content="Convert transparent or opaque PNG images to lightweight JPG files with customizable white or colored background fill and quality slider.">
+  <meta property="og:url" content="https://tools.orbitstack.in/png-to-jpg">
+  <meta property="og:image" content="../assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/tool-pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Orbitstack PNG to JPG",
+    "url": "https://tools.orbitstack.in/png-to-jpg",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Convert between JPG, PNG, and WEBP image formats locally in your browser with quality control and batch ZIP download."
+  }
+  </script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <div class="site-container">
+      <nav class="navbar" aria-label="Main Navigation">
+        <!-- Logo -->
+        <a href="../index.html" class="nav-brand" aria-label="Orbitstack Tools Home">
+          <img src="../assets/logo/logo.svg" alt="Orbitstack Logo" class="nav-logo-img">
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="../index.html" class="nav-link">Home</a>
+          </li>
+
+          <!-- Products Dropdown -->
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" id="productsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="productsDropdownMenu">
+              Products
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown" id="productsDropdownMenu" role="menu" aria-labelledby="productsDropdownBtn">
+              <div class="dropdown-header-label">Core Orbitstack Apps</div>
+              <div class="dropdown-grid">
+                <a href="image-compressor.html" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Image Compressor</span>
+                      <span class="dropdown-item-desc">Shrink JPG, PNG & WEBP up to 80%</span>
+                    </div>
+                  </div>
+                  <span class="dropdown-badge badge-popular">Popular</span>
+                </a>
+                <a href="image-to-pdf.html" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">PDF Generator</span>
+                      <span class="dropdown-item-desc">Convert images into custom PDFs</span>
+                    </div>
+                  </div>
+                </a>
+                <a href="all-tools.html?category=pdf" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">PDF Tools</span>
+                      <span class="dropdown-item-desc">Merge, split, compress & rotate PDFs</span>
+                    </div>
+                  </div>
+                  <span class="dropdown-badge badge-new">Suite</span>
+                </a>
+                <a href="all-tools.html" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">More Tools</span>
+                      <span class="dropdown-item-desc">Explore all 18+ client-side utilities</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <!-- Tools Dropdown -->
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" id="toolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="toolsDropdownMenu">
+              Tools
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown" id="toolsDropdownMenu" role="menu" aria-labelledby="toolsDropdownBtn">
+              <div class="dropdown-header-label">Browse by Category</div>
+              <div class="dropdown-grid">
+                <a href="all-tools.html?category=image" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Image Tools</span>
+                      <span class="dropdown-item-desc">Compress, resize, crop & convert formats</span>
+                    </div>
+                  </div>
+                </a>
+                <a href="all-tools.html?category=pdf" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">PDF Tools</span>
+                      <span class="dropdown-item-desc">Merge, split, compress, rotate & JPG</span>
+                    </div>
+                  </div>
+                </a>
+                <a href="all-tools.html?category=productivity" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Productivity Tools</span>
+                      <span class="dropdown-item-desc">QR codes, word counter & JSON tools</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <a href="all-tools.html" class="dropdown-footer-link" role="menuitem">
+                <span>View Full Tool Directory</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </li>
+
+          <!-- Resources Dropdown -->
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link nav-dropdown-trigger" id="resourcesDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="resourcesDropdownMenu">
+              Resources
+              <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-dropdown" id="resourcesDropdownMenu" role="menu" aria-labelledby="resourcesDropdownBtn">
+              <div class="dropdown-header-label">Learn &amp; Guides</div>
+              <div class="dropdown-grid">
+                <a href="../index.html#categories" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Documentation</span>
+                      <span class="dropdown-item-desc">Tool capabilities &amp; local processing specs</span>
+                    </div>
+                  </div>
+                </a>
+                <a href="../index.html#how-it-works" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Tutorials</span>
+                      <span class="dropdown-item-desc">3-step workflow walkthroughs</span>
+                    </div>
+                  </div>
+                </a>
+                <a href="../index.html#faqs" class="dropdown-item" role="menuitem">
+                  <div class="dropdown-item-left">
+                    <div class="dropdown-icon-wrap">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    </div>
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-title">Blog &amp; FAQs</span>
+                      <span class="dropdown-item-desc">Common questions &amp; updates</span>
+                    </div>
+                  </div>
+                  <span class="dropdown-badge badge-planned">Planned</span>
+                </a>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item"><a href="../index.html#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="../index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Right Side Nav Actions -->
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="searchBtn" aria-label="Search tools" title="Search tools (Ctrl+K)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark/light theme" title="Toggle theme">
+            <!-- Sun Icon (shown in dark theme) -->
+            <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <!-- Moon Icon (shown in light theme) -->
+            <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-login" id="loginBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Login</span>
+          </button>
+
+          <button type="button" class="nav-toggle-btn" id="navToggle" aria-label="Open mobile menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="all-tools.html">Image Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current" id="breadcrumbTitle">PNG to JPG</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h1 class="tool-page-title" id="pageMainHeading">PNG to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">JPG Converter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle" id="pageSubHeading">Convert PNG graphics to compact JPG files with custom background fill (White default) and quality control.</p>
+    </section>
+
+    <!-- WORKSPACE CARD -->
+    <section class="tool-workspace-card" id="converterWorkspaceCard" data-source-exts="png" data-target-mime="image/jpeg">
+      <input type="file" id="imageFileInput" accept="image/png,.png" multiple style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="imageDropzone" role="button" tabindex="0" aria-label="Upload images to convert">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <h3>Drag & Drop PNG Images Here</h3>
+        <p>Select up to 50 PNG files to flatten and convert into fast-loading JPGs</p>
+        <button type="button" class="btn-upload-action" id="chooseImagesBtn">Choose PNG Files</button>
+      </div>
+
+      <!-- Conversion Workspace -->
+      <div id="convertWorkspace" style="display: none; margin-top: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 style="font-size: 1.15rem; color: var(--text-main);">Images to Convert (<span id="fileCountBadge">0</span>)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Configure conversion settings and export cleanly</p>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline-sm" id="addMoreImagesBtn">+ Add More</button>
+            <button type="button" class="btn-outline-sm" id="clearAllBtn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">Clear</button>
+          </div>
+        </div>
+
+        <!-- Target Format & Options -->
+        <div style="background: var(--bg-subtle); padding: 18px 22px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 22px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+          <div style="display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <label for="targetFormatSelect" style="display: block; font-weight: 600; color: var(--text-main); font-size: 0.84rem; margin-bottom: 6px;">Output Format</label>
+              <select id="targetFormatSelect" class="field-input" style="width: auto; min-width: 145px; font-weight: 600;">
+                <option value="image/png">PNG (.png)</option>
+                <option value="image/jpeg">JPG (.jpg)</option>
+                <option value="image/webp">WEBP (.webp)</option>
+              </select>
+            </div>
+
+            <div id="bgColorGroup" style="display: none;">
+              <label for="bgColorInput" style="display: block; font-weight: 600; color: var(--text-main); font-size: 0.84rem; margin-bottom: 6px;">Background Fill</label>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <input type="color" id="bgColorInput" value="#FFFFFF" style="width: 38px; height: 38px; border: 1px solid var(--border-color); border-radius: 8px; padding: 2px; cursor: pointer; background: var(--bg-card);">
+                <button type="button" class="btn-outline-sm" data-bg-swatch="#FFFFFF" title="White">White</button>
+                <button type="button" class="btn-outline-sm" data-bg-swatch="#000000" title="Black">Black</button>
+              </div>
+            </div>
+
+            <div id="qualityGroup" style="display: none; min-width: 170px;">
+              <label for="convQualitySlider" style="display: flex; justify-content: space-between; font-weight: 600; color: var(--text-main); font-size: 0.84rem; margin-bottom: 6px;">
+                <span>Quality</span>
+                <span id="convQualityVal" style="color: var(--primary);">92%</span>
+              </label>
+              <input type="range" id="convQualitySlider" class="slider-control" min="15" max="100" value="92">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" id="convertAllBtn" style="height: 44px; padding: 0 24px;">
+              <span>Convert &amp; Download</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <button type="button" class="btn-outline-sm" id="downloadAllZipBtn" style="height: 44px; padding: 0 18px; display: none;">Download All ZIP</button>
+          </div>
+        </div>
+
+        <!-- Files List -->
+        <div id="imageListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Convert Image Formats</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload photos:</strong> Select single or multiple images (up to 50).</li>
+          <li><strong>Customize output:</strong> Set quality or background fill (for JPG transparency flattening).</li>
+          <li><strong>Instant conversion:</strong> Your browser encodes crisp canvas output with real size comparisons.</li>
+          <li><strong>Download:</strong> Save individual files or grab all converted images as a single ZIP archive.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Client-Side Privacy &amp; Transparency</h3>
+        <p>Conversion runs locally inside your browser using HTML5 Canvas APIs—zero files are ever uploaded or stored on any server.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Are my images uploaded to convert formats?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">No. Image decoding, canvas rendering, and ZIP packaging run 100% inside your browser.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>How are transparent PNG backgrounds handled when converting to JPG?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">JPG does not support alpha transparency, so Orbitstack fills transparent regions cleanly using your selected background color (White #FFFFFF by default).</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-glow-top-left" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-left" aria-hidden="true"></div>
+    <div class="footer-glow-top-right" aria-hidden="true"></div>
+    <div class="footer-glow-bottom-right" aria-hidden="true"></div>
+
+    <div class="site-container">
+      <div class="footer-main-grid">
+        <!-- Brand Info Column -->
+        <div class="footer-brand-col">
+          <div class="footer-brand-header">
+            <a href="https://tools.orbitstack.in" class="footer-brand-logo" aria-label="Orbitstack Tools">
+              <svg class="footer-logo-svg" viewBox="0 0 170 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="ftPlanet" x1="4" y1="4" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#A78BFA"/>
+                    <stop offset="50%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                  <linearGradient id="ftRing" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#C4B5FD"/>
+                    <stop offset="100%" stop-color="#6738E8"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="19" cy="19" r="11" fill="url(#ftPlanet)"/>
+                <circle cx="16" cy="15" r="3.5" fill="#FFFFFF" fill-opacity="0.35"/>
+                <ellipse cx="19" cy="19" rx="16" ry="6" transform="rotate(-28 19 19)" stroke="url(#ftRing)" stroke-width="2.5" fill="none"/>
+                <circle cx="31" cy="12" r="2.2" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="1"/>
+                <text x="44" y="26" font-family="'Poppins', 'Inter', sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">Orbit<tspan fill="#8B5CF6">stack</tspan></text>
+              </svg>
+            </a>
+            <span class="footer-suite-badge">Tools Platform</span>
+          </div>
+
+          <p class="footer-brand-desc">
+            Smart tools for a smarter digital world. Fast, free, and built with privacy at the core.
+          </p>
+
+          <div class="footer-social-row">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 1: PDF Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h4>PDF Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="image-to-pdf.html"><span>Image to PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="merge-pdf.html"><span>Merge PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="compress-pdf.html"><span>Compress PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="split-pdf.html"><span>Split PDF</span><span class="chevron">›</span></a></li>
+            <li><a href="word-to-pdf.html"><span>Word to PDF</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Image Tools -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <h4>Image Tools</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="image-compressor.html"><span>Image Compressor</span><span class="chevron">›</span></a></li>
+            <li><a href="image-resizer.html"><span>Image Resizer</span><span class="chevron">›</span></a></li>
+            <li><a href="jpg-to-png.html"><span>JPG to PNG</span><span class="chevron">›</span></a></li>
+            <li><a href="png-to-jpg.html"><span>PNG to JPG</span><span class="chevron">›</span></a></li>
+            <li><a href="image-editor.html"><span>Image Editor</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Company -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <h4>Company</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="https://orbitstack.in" target="_blank" rel="noopener"><span>Orbitstack Parent</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#featured-tools"><span>All Tools</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#faqs"><span>About Us</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#faqs"><span>Contact Us</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Legal -->
+        <div class="footer-nav-col">
+          <div class="footer-col-header">
+            <div class="col-header-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Legal</h4>
+          </div>
+          <ul class="footer-nav-list">
+            <li><a href="../index.html#faqs"><span>Privacy Policy</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#faqs"><span>Terms & Conditions</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#faqs"><span>Disclaimer</span><span class="chevron">›</span></a></li>
+            <li><a href="../index.html#faqs"><span>Cookie Policy</span><span class="chevron">›</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <a href="https://orbitstack.in" target="_blank" rel="noopener" class="footer-product-badge">
+          <svg class="product-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+            <polyline points="2 17 12 22 22 17"/>
+            <polyline points="2 12 12 17 22 12"/>
+          </svg>
+          <span>A Product of <strong>Orbitstack</strong></span>
+        </a>
+
+        <div class="footer-center-meta">
+          <div class="footer-copyright-text">&copy; 2026 Orbitstack. All rights reserved.</div>
+          <div class="footer-security-sub">
+            <svg class="sec-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>Processed 100% locally on your device. No user files or telemetry are stored on our servers.</span>
+          </div>
+        </div>
+
+        <div class="footer-crafted-by">
+          <span>Crafted with <span class="heart-purple">💜</span> by <strong>Deepak Choudhary</strong></span>
+          <svg class="ext-link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+  </div>
+  </div>
+
+  <!-- GLOBAL SEARCH MODAL -->
+  <div class="modal-overlay" id="globalSearchModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 580px;">
+      <button type="button" class="modal-close-btn" id="modalSearchClose">&times;</button>
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px;">Quick Tool Search</h3>
+      
+      <div style="position: relative; margin-bottom: 16px;">
+        <input type="text" id="modalSearchInput" class="field-input" placeholder="Type a tool name, e.g. PDF, Image, JSON, QR..." autocomplete="off">
+      </div>
+
+      <div id="modalSearchResults" style="max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width: 440px;">
+      <button type="button" class="modal-close-btn" id="loginModalClose">&times;</button>
+      <h3 style="font-size: 1.35rem; margin-bottom: 6px;">Welcome to Orbitstack</h3>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px;">Access your preferences across all Orbitstack tools.</p>
+      <form id="authForm">
+        <div class="form-field-group">
+          <label class="field-label">Email Address</label>
+          <input type="email" class="field-input" placeholder="name@example.com" required>
+        </div>
+        <div class="form-field-group">
+          <label class="field-label">Password</label>
+          <input type="password" class="field-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; height: 46px; margin-top: 14px;">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true">
+    <div class="mobile-drawer-content">
+      <div class="mobile-drawer-header">
+        <img src="../assets/logo/logo.svg" alt="Orbitstack" style="height: 32px;">
+        <button type="button" class="modal-close-btn" id="mobileDrawerClose" style="position: static;">&times;</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="../index.html" class="mobile-nav-link">Home</a></li>
+
+        <!-- Mobile Products Accordion -->
+        <li class="mobile-nav-item has-accordion">
+          <button type="button" class="mobile-nav-link mobile-accordion-toggle">
+            <span>Products</span>
+            <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mobile-accordion-content">
+            <a href="image-compressor.html" class="mobile-sub-link">Image Compressor</a>
+            <a href="image-to-pdf.html" class="mobile-sub-link">PDF Generator</a>
+            <a href="all-tools.html?category=pdf" class="mobile-sub-link">PDF Tools</a>
+            <a href="all-tools.html" class="mobile-sub-link">More Tools</a>
+          </div>
+        </li>
+
+        <!-- Mobile Tools Accordion -->
+        <li class="mobile-nav-item has-accordion">
+          <button type="button" class="mobile-nav-link mobile-accordion-toggle">
+            <span>Tools</span>
+            <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mobile-accordion-content">
+            <a href="all-tools.html?category=image" class="mobile-sub-link">Image Tools</a>
+            <a href="all-tools.html?category=pdf" class="mobile-sub-link">PDF Tools</a>
+            <a href="all-tools.html?category=productivity" class="mobile-sub-link">Productivity Tools</a>
+          </div>
+        </li>
+
+        <!-- Mobile Resources Accordion -->
+        <li class="mobile-nav-item has-accordion">
+          <button type="button" class="mobile-nav-link mobile-accordion-toggle">
+            <span>Resources</span>
+            <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mobile-accordion-content">
+            <a href="../index.html#categories" class="mobile-sub-link">Documentation</a>
+            <a href="../index.html#how-it-works" class="mobile-sub-link">Tutorials</a>
+            <a href="../index.html#faqs" class="mobile-sub-link"><span>Blog &amp; FAQs</span><span class="dropdown-badge badge-planned">Planned</span></a>
+          </div>
+        </li>
+
+        <li><a href="../index.html#about" class="mobile-nav-link">About</a></li>
+        <li><a href="../index.html#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+      <button type="button" class="btn-primary" style="margin-top: 24px; width: 100%;" onclick="document.getElementById('mobileDrawer').classList.remove('open'); document.getElementById('loginBtn').click();">
+        Login
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- CDN: JSZip for batch downloads -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../js/tools/image-core.js"></script>
+  <script src="../js/tools/image-converter.js"></script>
+  <script src="../js/tools-data.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/search.js"></script>
+</body>
+</html>

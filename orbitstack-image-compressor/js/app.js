@@ -571,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const authForm = document.getElementById('authForm');
 
     if (loginBtn && loginModal) {
+      loginBtn.dataset.orbitAuthBound = 'true';
       loginBtn.addEventListener('click', () => loginModal.classList.add('active'));
       if (loginModalClose) loginModalClose.addEventListener('click', () => loginModal.classList.remove('active'));
       loginModal.addEventListener('click', (e) => {
@@ -585,30 +586,32 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Mobile nav
-    const navToggle = document.getElementById('navToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileMenuClose = document.getElementById('mobileMenuClose');
+    // Mobile nav (handled by js/navbar.js when initialized)
+    if (!window.__orbitstackNavInitialized) {
+      const navToggle = document.getElementById('navToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuClose = document.getElementById('mobileMenuClose');
 
-    if (navToggle && mobileMenu) {
-      navToggle.addEventListener('click', () => {
-        mobileMenu.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      });
+      if (navToggle && mobileMenu) {
+        navToggle.addEventListener('click', () => {
+          mobileMenu.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
 
-      if (mobileMenuClose) {
-        mobileMenuClose.addEventListener('click', () => {
-          mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
+        if (mobileMenuClose) {
+          mobileMenuClose.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+          });
+        }
+
+        mobileMenu.addEventListener('click', (e) => {
+          if (e.target === mobileMenu || e.target.classList.contains('mobile-nav-link')) {
+            mobileMenu.classList.remove('active');
+            document.body.style.overflow = '';
+          }
         });
       }
-
-      mobileMenu.addEventListener('click', (e) => {
-        if (e.target === mobileMenu || e.target.classList.contains('mobile-nav-link')) {
-          mobileMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        }
-      });
     }
 
     // Escape key

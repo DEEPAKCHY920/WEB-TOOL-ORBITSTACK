@@ -171,6 +171,8 @@ input, select, textarea {
   gap: 5px;
   padding: 8px 4px;
   position: relative;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-link:hover, .nav-link.active {
@@ -190,13 +192,15 @@ input, select, textarea {
   position: relative;
 }
 
-.nav-item:hover .nav-dropdown {
+.nav-item:hover .nav-dropdown,
+.nav-item.dropdown-open .nav-dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.nav-item:hover svg.arrow {
+.nav-item:hover svg.arrow,
+.nav-item.dropdown-open svg.arrow {
   transform: rotate(180deg);
 }
 
