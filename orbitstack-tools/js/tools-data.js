@@ -280,58 +280,8 @@ const ORBITSTACK_TOOLS = [
     keywords: ['image editor', 'photo editor', 'edit picture']
   },
 
-  // ==================== DEVELOPER TOOLS ====================
-  {
-    id: 'json-formatter',
-    name: 'JSON Formatter',
-    slug: 'json-formatter',
-    url: 'tools/json-formatter.html',
-    route: '/json-formatter',
-    category: 'developer',
-    categoryName: 'Developer Tools',
-    iconColor: 'purple',
-    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
-    description: 'Beautify, validate, minify and debug JSON data with syntax highlighting and instant error detection.',
-    featured: true,
-    status: 'active',
-    seoTitle: 'JSON Formatter & Validator Online | Orbitstack Tools',
-    seoDesc: 'Format, validate, beautify and minify JSON data with detailed error alerts and 1-click copy.',
-    keywords: ['json formatter', 'json validator', 'beautify json', 'minify json', 'json pretty print', 'json parser']
-  },
-  {
-    id: 'json-validator',
-    name: 'JSON Validator',
-    slug: 'json-validator',
-    url: 'tools/json-formatter.html',
-    route: '/json-validator',
-    category: 'developer',
-    categoryName: 'Developer Tools',
-    iconColor: 'emerald',
-    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
-    description: 'Check whether your JSON payload is syntactically correct with clear error line indicators.',
-    featured: false,
-    status: 'active',
-    seoTitle: 'JSON Validator Online - Check JSON Syntax | Orbitstack Tools',
-    seoDesc: 'Validate JSON syntax in real time with line-by-line syntax error identification.',
-    keywords: ['json validator', 'validate json', 'json syntax check']
-  },
-  {
-    id: 'developer-tools',
-    name: 'Developer Tools Suite',
-    slug: 'developer-tools',
-    url: 'tools/developer-tools.html',
-    route: '/developer-tools',
-    category: 'developer',
-    categoryName: 'Developer Tools',
-    iconColor: 'blue',
-    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`,
-    description: 'HTML/CSS/JS minifier, Base64 encoder/decoder, URL encoder, and UUID generator.',
-    featured: true,
-    status: 'active',
-    seoTitle: 'Developer Utilities - Minifiers, Base64 & UUID Generator | Orbitstack Tools',
-    seoDesc: 'HTML/CSS/JS minifier, Base64 encoder/decoder, and UUID generator in one developer suite.',
-    keywords: ['html formatter', 'css minifier', 'js minifier', 'base64 encoder', 'uuid generator', 'url encoder']
-  },
+  // ==================== UPCOMING TOOLS PLACEHOLDER ====================
+  // Developer tools removed from active catalog (Coming Soon tab on directory/homepage)
 
   // ==================== TEXT & PRODUCTIVITY ====================
   {

@@ -24,6 +24,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (activeCategory === 'all') {
         renderTools(window.OrbitstackCatalog.getAll());
+      } else if (activeCategory === 'coming-soon' || activeCategory === 'developer') {
+        if (toolsGrid) {
+          toolsGrid.innerHTML = `
+            <div class="tool-card" style="grid-column: 1 / -1; text-align: center; padding: 52px 24px;">
+              <div style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;">COMING SOON</div>
+              <h3 class="tool-card-title" style="font-size: 1.4rem; margin-bottom: 8px;">Coming Soon</h3>
+              <p class="tool-card-desc" style="max-width: 520px; margin: 0 auto;">New online utilities are coming soon. Try our PDF and Image tools above!</p>
+            </div>
+          `;
+        }
       } else {
         renderTools(window.OrbitstackCatalog.getByCategory(activeCategory));
       }

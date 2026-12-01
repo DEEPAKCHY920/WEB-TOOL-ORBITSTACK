@@ -139,7 +139,7 @@
                     </div>
                     <div class="dropdown-item-text">
                       <span class="dropdown-item-title">Productivity Tools</span>
-                      <span class="dropdown-item-desc">QR codes, word counter & JSON tools</span>
+                      <span class="dropdown-item-desc">QR codes &amp; word counter tools</span>
                     </div>
                   </div>
                 </a>
@@ -270,7 +270,7 @@
       <button type="button" class="cat-pill" data-category="pdf">PDF Tools</button>
       <button type="button" class="cat-pill" data-category="image">Image Tools</button>
       <button type="button" class="cat-pill" data-category="productivity">Productivity Tools</button>
-      <button type="button" class="cat-pill" data-category="developer">Developer Tools</button>
+      <button type="button" class="cat-pill" data-category="coming-soon">Coming Soon</button>
     </div>
 
     <!-- Tools Grid Container -->
@@ -431,6 +431,7 @@
   </div>
   </div>
   </div>
+  </div>
 
   <!-- GLOBAL SEARCH MODAL -->
   <div class="modal-overlay" id="globalSearchModal" role="dialog" aria-modal="true">
@@ -561,6 +562,18 @@
 
       function renderGrid() {
         if (!grid || typeof OrbitstackToolsRegistry === 'undefined') return;
+
+        if (currentCategory === 'coming-soon' || currentCategory === 'developer') {
+          grid.innerHTML = `
+            <div class="tool-card" style="grid-column: 1 / -1; text-align: center; padding: 52px 24px;">
+              <div style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;">COMING SOON</div>
+              <h3 class="tool-card-title" style="font-size: 1.4rem; margin-bottom: 8px;">More Tools Coming Soon</h3>
+              <p class="tool-card-desc" style="max-width: 520px; margin: 0 auto 20px;">We are building new browser-based utilities. Meanwhile, explore our full PDF, Image, and Productivity suite.</p>
+              <button type="button" class="btn-outline-sm" onclick="document.querySelector('[data-category=\\'all\\']').click();">Browse Available Tools</button>
+            </div>
+          `;
+          return;
+        }
 
         let tools = OrbitstackToolsRegistry.getAll();
 
