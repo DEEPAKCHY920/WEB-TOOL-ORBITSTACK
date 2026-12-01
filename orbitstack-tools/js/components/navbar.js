@@ -40,11 +40,11 @@
   };
 
   [
-    'image-compressor', 'image-resizer', 'image-cropper', 'image-editor',
-    'image-converter', 'image-to-webp', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg',
-    'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf',
-    'split-pdf', 'rotate-pdf', 'word-to-pdf'
-  ].forEach((id) => { ROUTES[id] = '/tools/image/' + id; });
+    'image/image-compressor', 'image/image-resizer', 'image/image-cropper', 'image/image-editor',
+    'image/image-converter', 'image/image-to-webp', 'image/jpg-to-png', 'image/png-to-jpg', 'image/webp-to-jpg',
+    'image/image-to-pdf', 'image/jpg-to-pdf', 'image/pdf-to-jpg', 'image/merge-pdf', 'image/compress-pdf',
+    'image/split-pdf', 'image/rotate-pdf', 'image/word-to-pdf'
+  ].forEach((id) => { ROUTES[id] = '/tools/' + id; });
 
   function routesLib() { return window.OrbitstackRoutes || null; }
 
