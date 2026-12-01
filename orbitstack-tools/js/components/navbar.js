@@ -27,14 +27,17 @@
   }
 
   function logoSrc() {
-    const p = (typeof window !== 'undefined' ? window.location.pathname : '/').replace(/\\/g, '/');
-    if (p.includes('/pages/legal/') || p.includes('/pages/categories/') || /\/tools\/(image|pdf|developer)\//.test(p)) {
-      return '../../assets/logo/logo.svg';
+    if (r && typeof r.isSubfolderHosted === 'function' && r.isSubfolderHosted()) {
+      const p = (typeof window !== 'undefined' ? window.location.pathname : '/').replace(/\\/g, '/');
+      if (p.includes('/pages/legal/') || p.includes('/pages/categories/') || /\/tools\/(image|pdf|developer)\//.test(p)) {
+        return '../../assets/logo/logo.svg';
+      }
+      if (p.includes('/pages/') || p.includes('/tools/')) {
+        return '../assets/logo/logo.svg';
+      }
+      return 'assets/logo/logo.svg';
     }
-    if (p.includes('/pages/') || p.includes('/tools/')) {
-      return '../assets/logo/logo.svg';
-    }
-    return 'assets/logo/logo.svg';
+    return '/assets/logo/logo.svg';
   }
 
   function buildHeaderMarkup() {
