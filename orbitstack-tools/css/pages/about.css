@@ -103,12 +103,12 @@
 
 .about-visual-glow {
   position: absolute;
-  width: 240px;
-  height: 240px;
+  width: min(210px, 75%);
+  height: min(210px, 75%);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(139, 92, 246, 0.24) 0%, transparent 70%);
-  top: -60px;
-  right: -40px;
+  top: -20px;
+  right: 0;
   pointer-events: none;
 }
 

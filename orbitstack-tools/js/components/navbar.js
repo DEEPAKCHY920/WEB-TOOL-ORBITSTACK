@@ -1,14 +1,10 @@
 /**
  * Orbitstack Tools - Centralized Shared Navbar, Mobile Drawer, Modals & Navigation Controller
- * Renders the single source-of-truth navigation bar synchronously into #siteHeader to eliminate FOUC,
- * injects #globalSearchModal, #mobileDrawer, and #toastContainer on demand, and handles:
- *   - Unified Hover + Click dropdowns with viewport edge alignment & single-open enforcement
- *   - Full ARIA + Arrow/Home/End/Escape keyboard navigation
- *   - Light/Dark Theme toggle & persistence
- *   - Mobile Drawer + Scroll Lock + Category Accordions
- *   - Clean-route active page & parent menu highlighting via OrbitstackRoutes
+ * - Self-contained clean-URL route table (no load-order dependency on OrbitstackRoutes)
+ * - Desktop + mobile menus generated from one data source
+ * - Hover + click dropdowns, full keyboard navigation, theme toggle, mobile drawer
+ * - Active-link highlighting that works for clean URLs AND physical .html paths
  */
-
 (function () {
   'use strict';
 
@@ -16,28 +12,162 @@
   window.__orbitstackNavbarInitialized = true;
 
   const THEME_KEY = 'orbitstack_theme';
-  const r = window.OrbitstackRoutes;
 
-  function hrefFor(idOrRoute, query = '') {
-    if (r && typeof r.resolveHref === 'function') {
-      return r.resolveHref(idOrRoute, query);
+  /* ------------------------------------------------------------------ *
+   * ROUTES: id -> clean public URL (verified against vercel.json rewrites)
+   * ------------------------------------------------------------------ */
+  const ROUTES = {
+    'home': '/',
+    'all-tools': '/tools/all-tools',
+    'about': '/about',
+    'contact': '/contact',
+    'help': '/help',
+    // legacy ids used elsewhere in the codebase
+    'pages/about': '/about',
+    'pages/contact': '/contact',
+    'pages/help': '/help',
+    // legal
+    'privacy-policy': '/privacy-policy',
+    'terms': '/terms',
+    'disclaimer': '/disclaimer',
+    'cookie-policy': '/cookie-policy',
+    'copyright-policy': '/copyright-policy',
+    // developer
+    'developer-tools': '/tools/developer-tools',
+    'json-formatter': '/tools/json-formatter',
+    'qr-code-generator': '/tools/qr-code-generator',
+    'word-counter': '/tools/word-counter'
+  };
+
+  [
+    'image-compressor', 'image-resizer', 'image-cropper', 'image-editor',
+    'image-converter', 'image-to-webp', 'jpg-to-png', 'png-to-jpg', 'webp-to-jpg',
+    'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf', 'compress-pdf',
+    'split-pdf', 'rotate-pdf', 'word-to-pdf'
+  ].forEach((id) => { ROUTES[id] = '/tools/' + id; });
+
+  function routesLib() { return window.OrbitstackRoutes || null; }
+
+  function isLocalSubfolder() {
+    const lib = routesLib();
+    try {
+      return !!(lib && typeof lib.isSubfolderHosted === 'function' && lib.isSubfolderHosted());
+    } catch (e) { return false; }
+  }
+
+  function hrefFor(idOrRoute, query) {
+    query = query || '';
+    // Only delegate for local file/subfolder previews; production always uses clean URLs.
+    const lib = routesLib();
+    if (isLocalSubfolder() && lib && typeof lib.resolveHref === 'function') {
+      return lib.resolveHref(idOrRoute, query);
     }
-    const base = idOrRoute.startsWith('/') ? idOrRoute : `/${idOrRoute}`;
-    return query ? `${base}?${query}` : base;
+    let route = ROUTES[idOrRoute];
+    if (!route) {
+      route = idOrRoute.charAt(0) === '/' ? idOrRoute : '/' + idOrRoute;
+      if (idOrRoute.charAt(0) !== '/') console.warn('[Orbitstack navbar] Unknown route id:', idOrRoute);
+    }
+    return query ? route + '?' + query : route;
+  }
+
+  /** Map any pathname (clean or physical .html) to its canonical clean route. */
+  function normalizeRoute(pathname) {
+    let p = String(pathname || '/').replace(/\\/g, '/').split('#')[0].split('?')[0];
+    p = p.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+    p = p.replace(/\/+$/, '') || '/';
+
+    if (p === '/index') return '/';
+    p = p.replace(/^\/pages\/categories\/all-tools$/, '/tools/all-tools');
+    p = p.replace(/^\/pages\/legal\/([^/]+)$/, '/$1');
+    p = p.replace(/^\/pages\/(about|contact|help)$/, '/$1');
+    p = p.replace(/^\/tools\/(image|pdf|developer)\/([^/]+)$/, '/tools/$2');
+    return p;
   }
 
   function logoSrc() {
-    if (r && typeof r.isSubfolderHosted === 'function' && r.isSubfolderHosted()) {
-      const p = (typeof window !== 'undefined' ? window.location.pathname : '/').replace(/\\/g, '/');
+    if (isLocalSubfolder()) {
+      const p = (window.location.pathname || '/').replace(/\\/g, '/');
       if (p.includes('/pages/legal/') || p.includes('/pages/categories/') || /\/tools\/(image|pdf|developer)\//.test(p)) {
         return '../../assets/logo/logo.svg';
       }
-      if (p.includes('/pages/') || p.includes('/tools/')) {
-        return '../assets/logo/logo.svg';
-      }
+      if (p.includes('/pages/') || p.includes('/tools/')) return '../assets/logo/logo.svg';
       return 'assets/logo/logo.svg';
     }
     return '/assets/logo/logo.svg';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * MENU DATA (single source for desktop dropdowns + mobile accordions)
+   * ------------------------------------------------------------------ */
+  const IMAGE_TOOLS = [
+    { id: 'image-compressor', title: 'Image Compressor', desc: 'Shrink JPG, PNG &amp; WEBP size', popular: true,
+      icon: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>' },
+    { id: 'image-resizer', title: 'Image Resizer', desc: 'Resize by pixels or percentage',
+      icon: '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>' },
+    { id: 'image-cropper', title: 'Image Cropper', desc: 'Crop photos with aspect ratios',
+      icon: '<path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/>' },
+    { id: 'image-editor', title: 'Image Editor', desc: 'Filters, adjust, rotate &amp; export',
+      icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' },
+    { id: 'image-converter', title: 'Image Converter', desc: 'Batch JPG, PNG &amp; WEBP convert',
+      icon: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>' },
+    { id: 'jpg-to-png', title: 'JPG to PNG', desc: 'Lossless PNG conversion',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' },
+    { id: 'png-to-jpg', title: 'PNG to JPG', desc: 'Background fill &amp; compression',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/>' },
+    { id: 'image-to-webp', title: 'Image to WEBP', desc: 'Next-gen web optimization',
+      icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
+    { id: 'webp-to-jpg', title: 'WEBP to JPG', desc: 'Universal JPEG compatibility',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 15l4-4 4 4"/>' }
+  ];
+
+  const PDF_TOOLS = [
+    { id: 'image-to-pdf', title: 'Image to PDF', desc: 'Photos &amp; scans to PDF',
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
+    { id: 'jpg-to-pdf', title: 'JPG to PDF', desc: 'Turn JPGs into structured PDF',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>' },
+    { id: 'pdf-to-jpg', title: 'PDF to JPG', desc: 'Render PDF pages as images',
+      icon: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>' },
+    { id: 'merge-pdf', title: 'Merge PDF', desc: 'Combine multiple PDFs cleanly', popular: true,
+      icon: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>' },
+    { id: 'compress-pdf', title: 'Compress PDF', desc: 'Shrink PDF file size',
+      icon: '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/>' },
+    { id: 'split-pdf', title: 'Split PDF', desc: 'Extract custom page ranges',
+      icon: '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/>' },
+    { id: 'rotate-pdf', title: 'Rotate PDF', desc: 'Fix page orientation permanently',
+      icon: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
+    { id: 'word-to-pdf', title: 'Word to PDF', desc: 'Convert DOCX documents to PDF',
+      icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' }
+  ];
+
+  const ARROW_SVG = '<svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>';
+
+  function dropdownItemMarkup(t) {
+    return `
+      <a href="${hrefFor(t.id)}" class="dropdown-item" role="menuitem">
+        <div class="dropdown-item-left">
+          <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${t.icon}</svg></div>
+          <div class="dropdown-item-text"><span class="dropdown-item-title">${t.title}</span><span class="dropdown-item-desc">${t.desc}</span></div>
+        </div>
+        ${t.popular ? '<span class="dropdown-badge badge-popular">Popular</span>' : ''}
+      </a>`;
+  }
+
+  function dropdownMarkup(key, label, headerLabel, tools, category, footerText) {
+    return `
+      <li class="nav-item has-dropdown">
+        <button type="button" class="nav-link nav-dropdown-trigger" id="${key}DropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="${key}DropdownMenu">
+          <span>${label}</span>${ARROW_SVG}
+        </button>
+        <div class="nav-dropdown nav-dropdown--wide" id="${key}DropdownMenu" role="menu" aria-labelledby="${key}DropdownBtn">
+          <div class="dropdown-header-label">${headerLabel}</div>
+          <div class="dropdown-grid">${tools.map(dropdownItemMarkup).join('')}</div>
+          <div class="dropdown-footer-action">
+            <a href="${hrefFor('all-tools', 'category=' + category)}" class="dropdown-footer-link" role="menuitem">
+              <span>${footerText}</span><span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </li>`;
   }
 
   function buildHeaderMarkup() {
@@ -50,155 +180,13 @@
           </a>
 
           <ul class="nav-menu">
-            <li class="nav-item">
-              <a href="${hrefFor('home')}" class="nav-link">Home</a>
-            </li>
-            <li class="nav-item">
-              <a href="${hrefFor('all-tools')}" class="nav-link">All Tools</a>
-            </li>
-
-            <!-- Image Tools Dropdown -->
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link nav-dropdown-trigger" id="imageToolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="imageToolsDropdownMenu">
-                <span>Image Tools</span>
-                <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="nav-dropdown nav-dropdown--wide" id="imageToolsDropdownMenu" role="menu" aria-labelledby="imageToolsDropdownBtn">
-                <div class="dropdown-header-label">Image Processing Utilities</div>
-                <div class="dropdown-grid">
-                  <a href="${hrefFor('image-compressor')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image Compressor</span><span class="dropdown-item-desc">Shrink JPG, PNG &amp; WEBP size</span></div>
-                    </div>
-                    <span class="dropdown-badge badge-popular">Popular</span>
-                  </a>
-                  <a href="${hrefFor('image-resizer')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image Resizer</span><span class="dropdown-item-desc">Resize by pixels or percentage</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('image-cropper')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image Cropper</span><span class="dropdown-item-desc">Crop photos with aspect ratios</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('image-editor')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image Editor</span><span class="dropdown-item-desc">Filters, adjust, rotate &amp; export</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('image-converter')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image Converter</span><span class="dropdown-item-desc">Batch JPG, PNG &amp; WEBP convert</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('jpg-to-png')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">JPG to PNG</span><span class="dropdown-item-desc">Lossless PNG conversion</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('png-to-jpg')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">PNG to JPG</span><span class="dropdown-item-desc">Background fill &amp; compression</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('image-to-webp')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image to WEBP</span><span class="dropdown-item-desc">Next-gen web optimization</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('webp-to-jpg')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 15l4-4 4 4"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">WEBP to JPG</span><span class="dropdown-item-desc">Universal JPEG compatibility</span></div>
-                    </div>
-                  </a>
-                </div>
-                <div class="dropdown-footer-action">
-                  <a href="${hrefFor('all-tools', 'category=image')}" class="dropdown-footer-link" role="menuitem">
-                    <span>Explore All Image Tools</span><span>&rarr;</span>
-                  </a>
-                </div>
-              </div>
-            </li>
-
-            <!-- PDF Tools Dropdown -->
-            <li class="nav-item has-dropdown">
-              <button type="button" class="nav-link nav-dropdown-trigger" id="pdfToolsDropdownBtn" aria-haspopup="true" aria-expanded="false" aria-controls="pdfToolsDropdownMenu">
-                <span>PDF Tools</span>
-                <svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="nav-dropdown nav-dropdown--wide" id="pdfToolsDropdownMenu" role="menu" aria-labelledby="pdfToolsDropdownBtn">
-                <div class="dropdown-header-label">PDF Document Suite</div>
-                <div class="dropdown-grid">
-                  <a href="${hrefFor('image-to-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Image to PDF</span><span class="dropdown-item-desc">Photos &amp; scans to PDF</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('jpg-to-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">JPG to PDF</span><span class="dropdown-item-desc">Turn JPGs into structured PDF</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('pdf-to-jpg')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">PDF to JPG</span><span class="dropdown-item-desc">Render PDF pages as images</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('merge-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Merge PDF</span><span class="dropdown-item-desc">Combine multiple PDFs cleanly</span></div>
-                    </div>
-                    <span class="dropdown-badge badge-popular">Popular</span>
-                  </a>
-                  <a href="${hrefFor('compress-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Compress PDF</span><span class="dropdown-item-desc">Shrink PDF file size</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('split-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 5 19 12"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Split PDF</span><span class="dropdown-item-desc">Extract custom page ranges</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('rotate-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Rotate PDF</span><span class="dropdown-item-desc">Fix page orientation permanently</span></div>
-                    </div>
-                  </a>
-                  <a href="${hrefFor('word-to-pdf')}" class="dropdown-item" role="menuitem">
-                    <div class="dropdown-item-left">
-                      <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-                      <div class="dropdown-item-text"><span class="dropdown-item-title">Word to PDF</span><span class="dropdown-item-desc">Convert DOCX documents to PDF</span></div>
-                    </div>
-                  </a>
-                </div>
-                <div class="dropdown-footer-action">
-                  <a href="${hrefFor('all-tools', 'category=pdf')}" class="dropdown-footer-link" role="menuitem">
-                    <span>Explore All PDF Tools</span><span>&rarr;</span>
-                  </a>
-                </div>
-              </div>
-            </li>
-
-            <li class="nav-item"><a href="${hrefFor('pages/about')}" class="nav-link">About</a></li>
-            <li class="nav-item"><a href="${hrefFor('pages/contact')}" class="nav-link">Contact</a></li>
+            <li class="nav-item"><a href="${hrefFor('home')}" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="${hrefFor('all-tools')}" class="nav-link">All Tools</a></li>
+            ${dropdownMarkup('imageTools', 'Image Tools', 'Image Processing Utilities', IMAGE_TOOLS, 'image', 'Explore All Image Tools')}
+            ${dropdownMarkup('pdfTools', 'PDF Tools', 'PDF Document Suite', PDF_TOOLS, 'pdf', 'Explore All PDF Tools')}
+            <li class="nav-item"><a href="${hrefFor('developer-tools')}" class="nav-link">Developer Tools</a></li>
+            <li class="nav-item"><a href="${hrefFor('about')}" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="${hrefFor('contact')}" class="nav-link">Contact</a></li>
           </ul>
 
           <div class="nav-actions">
@@ -223,6 +211,20 @@
       </div>`;
   }
 
+  function mobileAccordionMarkup(label, tools, category, footerText) {
+    return `
+      <li class="mobile-nav-item has-accordion">
+        <button type="button" class="mobile-nav-link mobile-accordion-toggle" aria-expanded="false">
+          <span>${label}</span>
+          <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="mobile-accordion-content">
+          ${tools.map((t) => `<a href="${hrefFor(t.id)}" class="mobile-sub-link">${t.title}</a>`).join('')}
+          <a href="${hrefFor('all-tools', 'category=' + category)}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">${footerText} &rarr;</a>
+        </div>
+      </li>`;
+  }
+
   function buildMobileDrawerMarkup() {
     const logo = logoSrc();
     return `
@@ -237,43 +239,11 @@
           <ul class="mobile-nav-list">
             <li><a href="${hrefFor('home')}" class="mobile-nav-link">Home</a></li>
             <li><a href="${hrefFor('all-tools')}" class="mobile-nav-link">All Tools</a></li>
-            <li class="mobile-nav-item has-accordion">
-              <button type="button" class="mobile-nav-link mobile-accordion-toggle" aria-expanded="false">
-                <span>Image Tools</span>
-                <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="mobile-accordion-content">
-                <a href="${hrefFor('image-compressor')}" class="mobile-sub-link">Image Compressor</a>
-                <a href="${hrefFor('image-resizer')}" class="mobile-sub-link">Image Resizer</a>
-                <a href="${hrefFor('image-cropper')}" class="mobile-sub-link">Image Cropper</a>
-                <a href="${hrefFor('image-editor')}" class="mobile-sub-link">Image Editor</a>
-                <a href="${hrefFor('image-converter')}" class="mobile-sub-link">Image Converter</a>
-                <a href="${hrefFor('jpg-to-png')}" class="mobile-sub-link">JPG to PNG</a>
-                <a href="${hrefFor('png-to-jpg')}" class="mobile-sub-link">PNG to JPG</a>
-                <a href="${hrefFor('image-to-webp')}" class="mobile-sub-link">Image to WEBP</a>
-                <a href="${hrefFor('webp-to-jpg')}" class="mobile-sub-link">WEBP to JPG</a>
-                <a href="${hrefFor('all-tools', 'category=image')}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">All Image Tools &rarr;</a>
-              </div>
-            </li>
-            <li class="mobile-nav-item has-accordion">
-              <button type="button" class="mobile-nav-link mobile-accordion-toggle" aria-expanded="false">
-                <span>PDF Tools</span>
-                <svg class="mobile-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-              </button>
-              <div class="mobile-accordion-content">
-                <a href="${hrefFor('image-to-pdf')}" class="mobile-sub-link">Image to PDF</a>
-                <a href="${hrefFor('jpg-to-pdf')}" class="mobile-sub-link">JPG to PDF</a>
-                <a href="${hrefFor('pdf-to-jpg')}" class="mobile-sub-link">PDF to JPG</a>
-                <a href="${hrefFor('merge-pdf')}" class="mobile-sub-link">Merge PDF</a>
-                <a href="${hrefFor('compress-pdf')}" class="mobile-sub-link">Compress PDF</a>
-                <a href="${hrefFor('split-pdf')}" class="mobile-sub-link">Split PDF</a>
-                <a href="${hrefFor('rotate-pdf')}" class="mobile-sub-link">Rotate PDF</a>
-                <a href="${hrefFor('word-to-pdf')}" class="mobile-sub-link">Word to PDF</a>
-                <a href="${hrefFor('all-tools', 'category=pdf')}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">All PDF Tools &rarr;</a>
-              </div>
-            </li>
-            <li><a href="${hrefFor('pages/about')}" class="mobile-nav-link">About</a></li>
-            <li><a href="${hrefFor('pages/contact')}" class="mobile-nav-link">Contact</a></li>
+            ${mobileAccordionMarkup('Image Tools', IMAGE_TOOLS, 'image', 'All Image Tools')}
+            ${mobileAccordionMarkup('PDF Tools', PDF_TOOLS, 'pdf', 'All PDF Tools')}
+            <li><a href="${hrefFor('developer-tools')}" class="mobile-nav-link">Developer Tools</a></li>
+            <li><a href="${hrefFor('about')}" class="mobile-nav-link">About</a></li>
+            <li><a href="${hrefFor('contact')}" class="mobile-nav-link">Contact</a></li>
           </ul>
           <a href="${hrefFor('all-tools')}" class="btn-primary" style="margin-top: 24px; width: 100%; justify-content: center;">
             <span>Explore All Tools &rarr;</span>
@@ -323,6 +293,7 @@
     }
   }
 
+  /* ------------------------------ Theme ------------------------------ */
   function initTheme() {
     try {
       const savedTheme = localStorage.getItem(THEME_KEY);
@@ -339,54 +310,51 @@
     document.documentElement.setAttribute('data-theme', newTheme);
     try { localStorage.setItem(THEME_KEY, newTheme); } catch (e) {}
     if (window.showToast) {
-      window.showToast(`Switched to ${newTheme === 'dark' ? 'Dark' : 'Light'} Mode`, 'info', 2000);
+      window.showToast('Switched to ' + (newTheme === 'dark' ? 'Dark' : 'Light') + ' Mode', 'info', 2000);
     }
   }
 
+  /* ------------------------- Active link state ------------------------ */
   function highlightActiveLinks() {
-    const canonicalNavPath = r
-      ? r.normalizeRoute(window.location.pathname)
-      : ((window.location.pathname || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/');
+    const currentPath = normalizeRoute(window.location.pathname);
     const currentCategory = new URLSearchParams(window.location.search).get('category') || '';
+    const allToolsRoute = ROUTES['all-tools'];
 
     document.querySelectorAll('.nav-menu .active, .mobile-nav-list .active').forEach((el) => {
       el.classList.remove('active');
       el.removeAttribute('aria-current');
     });
 
-    document.querySelectorAll('.dropdown-item, .dropdown-footer-link, .nav-menu > .nav-item > a.nav-link, .mobile-nav-link, .mobile-sub-link').forEach((link) => {
+    document.querySelectorAll(
+      '.dropdown-item, .dropdown-footer-link, .nav-menu > .nav-item > a.nav-link, .mobile-nav-link, .mobile-sub-link'
+    ).forEach((link) => {
       const rawHref = link.getAttribute('href');
-      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http') || rawHref.startsWith('mailto:')) return;
+      if (!rawHref || rawHref.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(rawHref)) return;
 
-      const [hrefPathRaw, hrefQuery] = rawHref.split('#')[0].split('?');
-      const hrefNorm = r
-        ? r.normalizeRoute(hrefPathRaw || '/')
-        : ((hrefPathRaw || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/');
+      const noHash = rawHref.split('#')[0];
+      const qIdx = noHash.indexOf('?');
+      const hrefPath = qIdx >= 0 ? noHash.slice(0, qIdx) : noHash;
+      const hrefQuery = qIdx >= 0 ? noHash.slice(qIdx + 1) : '';
+      const hrefNorm = normalizeRoute(hrefPath || '/');
 
-      const allToolsRoute = (r && r.byId && r.byId['all-tools'] ? r.byId['all-tools'].route : '/pages/categories/all-tools');
-      let isMatch = false;
+      let isMatch;
       if (hrefQuery) {
         const qCat = new URLSearchParams(hrefQuery).get('category');
-        isMatch = (hrefNorm === canonicalNavPath && qCat && qCat === currentCategory);
+        isMatch = hrefNorm === currentPath && !!qCat && qCat === currentCategory;
       } else if (hrefNorm === allToolsRoute) {
-        isMatch = (canonicalNavPath === allToolsRoute && !currentCategory);
+        isMatch = currentPath === allToolsRoute && !currentCategory;
       } else {
-        isMatch = (hrefNorm === canonicalNavPath);
+        isMatch = hrefNorm === currentPath;
       }
 
-      if (isMatch) {
-        link.classList.add('active');
-        link.setAttribute('aria-current', 'page');
+      if (!isMatch) return;
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
 
-        const parentDropdown = link.closest('.nav-item.has-dropdown');
-        if (parentDropdown) {
-          parentDropdown.querySelector('.nav-dropdown-trigger')?.classList.add('active');
-        }
-        const parentAccordion = link.closest('.mobile-nav-item.has-accordion');
-        if (parentAccordion) {
-          parentAccordion.querySelector('.mobile-accordion-toggle')?.classList.add('active');
-        }
-      }
+      const parentDropdown = link.closest('.nav-item.has-dropdown');
+      if (parentDropdown) parentDropdown.querySelector('.nav-dropdown-trigger')?.classList.add('active');
+      const parentAccordion = link.closest('.mobile-nav-item.has-accordion');
+      if (parentAccordion) parentAccordion.querySelector('.mobile-accordion-toggle')?.classList.add('active');
     });
   }
 
@@ -394,53 +362,48 @@
   mountShellSynchronously();
   highlightActiveLinks();
 
+  /* --------------------------- Interactions --------------------------- */
   function setupInteractions() {
     mountShellSynchronously();
     ensureOverlaysAndToast();
     highlightActiveLinks();
 
-    window.showToast = function (message, type = 'info', duration = 3500) {
+    window.showToast = function (message, type, duration) {
+      type = type || 'info';
+      duration = duration || 3500;
       const container = document.getElementById('toastContainer');
       if (!container) return;
 
       const toast = document.createElement('div');
-      toast.className = `toast toast-${type}`;
+      toast.className = 'toast toast-' + type;
 
-      let iconSvg = '';
+      let iconSvg;
       if (type === 'success') {
-        iconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+        iconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
       } else if (type === 'error') {
-        iconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+        iconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
       } else {
-        iconSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`;
+        iconSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
       }
 
-      toast.innerHTML = `
-        <div class="toast-icon">${iconSvg}</div>
-        <div class="toast-msg">${message}</div>
-        <button class="toast-close" type="button" aria-label="Close notification">&times;</button>
-      `;
+      toast.innerHTML =
+        '<div class="toast-icon">' + iconSvg + '</div>' +
+        '<div class="toast-msg">' + message + '</div>' +
+        '<button class="toast-close" type="button" aria-label="Close notification">&times;</button>';
 
-      toast.querySelector('.toast-close').addEventListener('click', () => {
+      const dismiss = () => {
         toast.classList.add('toast-hide');
         setTimeout(() => toast.remove(), 250);
-      });
-
+      };
+      toast.querySelector('.toast-close').addEventListener('click', dismiss);
       container.appendChild(toast);
-
-      setTimeout(() => {
-        if (toast.parentElement) {
-          toast.classList.add('toast-hide');
-          setTimeout(() => toast.remove(), 250);
-        }
-      }, duration);
+      setTimeout(() => { if (toast.parentElement) dismiss(); }, duration);
     };
 
     const themeToggleBtn = document.getElementById('themeToggle');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', toggleTheme);
-    }
+    if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
 
+    /* ---- Dropdowns ---- */
     const dropdownItems = Array.from(document.querySelectorAll('.nav-item.has-dropdown'));
     let hoverCloseTimer = null;
     let openedByHoverAt = 0;
@@ -453,9 +416,7 @@
       if (!menu) return;
       menu.classList.remove('dropdown-align-right');
       const rect = menu.getBoundingClientRect();
-      if (rect.right > window.innerWidth - 16) {
-        menu.classList.add('dropdown-align-right');
-      }
+      if (rect.right > window.innerWidth - 16) menu.classList.add('dropdown-align-right');
     }
 
     function closeDropdown(item) {
@@ -465,10 +426,8 @@
       if (trigger) trigger.setAttribute('aria-expanded', 'false');
     }
 
-    function closeAllDropdowns(exceptItem = null) {
-      dropdownItems.forEach((item) => {
-        if (item !== exceptItem) closeDropdown(item);
-      });
+    function closeAllDropdowns(exceptItem) {
+      dropdownItems.forEach((item) => { if (item !== exceptItem) closeDropdown(item); });
     }
 
     function openDropdown(item) {
@@ -486,20 +445,9 @@
       const menu = item.querySelector('.nav-dropdown');
       if (!trigger || !menu) return;
 
-      trigger.setAttribute('aria-haspopup', 'true');
-      trigger.setAttribute('aria-expanded', 'false');
-      if (menu.id) trigger.setAttribute('aria-controls', menu.id);
-      menu.setAttribute('role', 'menu');
-      menu.querySelectorAll('.dropdown-item, .dropdown-footer-link').forEach((link) => {
-        link.setAttribute('role', 'menuitem');
-      });
-
       item.addEventListener('mouseenter', () => {
         if (!supportsDesktopHover()) return;
-        if (hoverCloseTimer) {
-          clearTimeout(hoverCloseTimer);
-          hoverCloseTimer = null;
-        }
+        if (hoverCloseTimer) { clearTimeout(hoverCloseTimer); hoverCloseTimer = null; }
         if (!item.classList.contains('dropdown-open')) {
           openedByHoverAt = Date.now();
           openDropdown(item);
@@ -532,7 +480,7 @@
           if (document.activeElement === trigger) {
             e.preventDefault();
             openDropdown(item);
-            if (e.key === 'ArrowDown') links[0]?.focus();
+            if (e.key === 'ArrowDown' && links[0]) links[0].focus();
           }
           return;
         }
@@ -541,10 +489,10 @@
         const activeIdx = links.indexOf(document.activeElement);
         if (e.key === 'ArrowDown') {
           e.preventDefault();
-          links[(activeIdx < 0 ? 0 : (activeIdx + 1) % links.length)]?.focus();
+          links[activeIdx < 0 ? 0 : (activeIdx + 1) % links.length]?.focus();
         } else if (e.key === 'ArrowUp') {
           e.preventDefault();
-          links[(activeIdx <= 0 ? links.length - 1 : activeIdx - 1)]?.focus();
+          links[activeIdx <= 0 ? links.length - 1 : activeIdx - 1]?.focus();
         } else if (e.key === 'Home') {
           e.preventDefault();
           links[0]?.focus();
@@ -560,19 +508,17 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.nav-item.has-dropdown')) {
-        closeAllDropdowns();
-      }
+      if (!e.target.closest('.nav-item.has-dropdown')) closeAllDropdowns();
     });
 
     window.addEventListener('resize', () => {
       const openItem = dropdownItems.find((it) => it.classList.contains('dropdown-open'));
-      if (openItem) {
-        if (window.innerWidth <= 980) closeAllDropdowns();
-        else positionDropdown(openItem.querySelector('.nav-dropdown'));
-      }
+      if (!openItem) return;
+      if (window.innerWidth <= 980) closeAllDropdowns();
+      else positionDropdown(openItem.querySelector('.nav-dropdown'));
     });
 
+    /* ---- Mobile drawer ---- */
     const navToggle = document.getElementById('navToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     const mobileDrawerClose = document.getElementById('mobileDrawerClose');
@@ -584,7 +530,7 @@
       mobileDrawer.setAttribute('aria-hidden', 'false');
       if (navToggle) navToggle.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
-      mobileDrawerClose?.focus();
+      if (mobileDrawerClose) mobileDrawerClose.focus();
     }
 
     function closeMobileDrawer() {
@@ -596,10 +542,6 @@
     }
 
     if (navToggle && mobileDrawer) {
-      navToggle.setAttribute('aria-controls', 'mobileDrawer');
-      navToggle.setAttribute('aria-expanded', 'false');
-      mobileDrawer.setAttribute('aria-hidden', 'true');
-
       navToggle.addEventListener('click', openMobileDrawer);
       if (mobileDrawerClose) {
         mobileDrawerClose.addEventListener('click', () => {
@@ -618,20 +560,36 @@
       mobileAccordions.forEach((acc) => {
         const toggle = acc.querySelector('.mobile-accordion-toggle');
         if (!toggle) return;
-        toggle.setAttribute('aria-expanded', 'false');
         toggle.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          const isOpen = acc.classList.contains('open');
+          const wasOpen = acc.classList.contains('open');
           mobileAccordions.forEach((a) => {
             a.classList.remove('open');
             a.querySelector('.mobile-accordion-toggle')?.setAttribute('aria-expanded', 'false');
           });
-          if (!isOpen) {
+          if (!wasOpen) {
             acc.classList.add('open');
             toggle.setAttribute('aria-expanded', 'true');
           }
         });
+      });
+
+      // Close drawer if viewport grows to desktop width
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 980) closeMobileDrawer();
+      });
+    }
+
+    /* ---- Search modal open/close (results logic lives in your search script) ---- */
+    const searchModal = document.getElementById('globalSearchModal');
+    const searchClose = document.getElementById('modalSearchClose');
+    if (searchClose && searchModal) {
+      searchClose.addEventListener('click', () => searchModal.classList.remove('active'));
+    }
+    if (searchModal) {
+      searchModal.addEventListener('click', (e) => {
+        if (e.target === searchModal) searchModal.classList.remove('active');
       });
     }
 
@@ -639,7 +597,7 @@
       if (e.key === 'Escape') {
         closeAllDropdowns();
         closeMobileDrawer();
-        document.getElementById('globalSearchModal')?.classList.remove('active');
+        searchModal?.classList.remove('active');
       }
     });
   }

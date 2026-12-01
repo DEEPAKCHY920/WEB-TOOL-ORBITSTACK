@@ -603,10 +603,28 @@
 }
 
 @media (max-width: 520px) {
+  .navbar {
+    gap: 8px;
+    height: 68px;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
   .nav-actions .btn-login {
     display: none;
   }
   .nav-logo-img {
-    height: 32px;
+    height: 28px;
+    width: auto;
+    max-width: 128px;
+  }
+  .icon-btn,
+  .nav-toggle-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .mobile-drawer-content {
+    width: min(320px, 88vw);
+    padding: 20px 16px;
   }
 }

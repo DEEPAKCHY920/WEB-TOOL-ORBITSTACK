@@ -43,6 +43,8 @@
 .error-hero-copy {
   position: relative;
   z-index: 2;
+  min-width: 0;
+  max-width: 100%;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -52,6 +54,8 @@
 .error-badge {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 8px;
   background: var(--primary-light);
   color: var(--primary);
@@ -63,6 +67,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 14px;
+  max-width: 100%;
 }
 
 .error-badge-dot {
@@ -156,6 +161,8 @@
 .error-illustration-wrap {
   position: relative;
   z-index: 2;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -366,7 +373,10 @@
     width: 100%;
   }
   .error-browser-card {
-    max-width: 310px;
+    max-width: min(310px, 100%);
+  }
+  .error-browser-body {
+    padding: 22px 14px 20px;
   }
   .error-tools-grid {
     grid-template-columns: 1fr;
