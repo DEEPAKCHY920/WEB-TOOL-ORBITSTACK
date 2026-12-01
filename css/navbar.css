@@ -177,6 +177,17 @@
   pointer-events: auto;
 }
 
+.nav-dropdown.nav-dropdown--wide {
+  width: 540px;
+  max-width: calc(100vw - 32px);
+}
+
+.nav-dropdown--wide .dropdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+
 .nav-dropdown.dropdown-align-right {
   left: auto;
   right: 0;
@@ -525,7 +536,7 @@
 }
 
 .mobile-nav-item.open .mobile-accordion-content {
-  max-height: 420px;
+  max-height: 560px;
   opacity: 1;
   margin-top: 4px;
   margin-bottom: 8px;

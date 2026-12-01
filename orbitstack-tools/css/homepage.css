@@ -589,7 +589,7 @@
 }
 
 .faq-item.active .faq-answer {
-  max-height: 220px;
+  max-height: 420px;
   padding: 0 22px 18px;
 }
 

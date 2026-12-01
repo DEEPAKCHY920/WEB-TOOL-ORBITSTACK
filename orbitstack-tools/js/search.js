@@ -19,13 +19,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Resolve URL accurately whether user is at root (index.html), inside /tools/, or on clean Vercel URL
   function resolveToolUrl(tool) {
-    if (!tool || !tool.url) return '#';
+    if (!tool || !tool.url) return '/';
     const path = window.location.pathname;
+    if (window.location.protocol !== 'file:' && tool.route && !path.includes('/orbitstack-tools/')) {
+      return tool.route;
+    }
     if (path.includes('/tools/')) {
       return tool.url.replace(/^tools\//, '');
-    }
-    if (window.location.protocol !== 'file:' && !path.endsWith('.html') && path !== '/' && tool.route) {
-      return tool.route;
     }
     return tool.url;
   }

@@ -301,33 +301,55 @@
       }
     });
 
-    // --- ACTIVE ROUTE HIGHLIGHT ---
-    const pathClean = window.location.pathname.replace(/\/$/, '') || '/';
-    const currentFile = pathClean.split('/').pop() || 'index.html';
-    const currentSlug = currentFile.replace(/\.html$/i, '') || 'index';
-    const currentFullSlug = currentSlug + window.location.search;
+    // --- ACTIVE ROUTE HIGHLIGHT (Pathname-Based, Page Navigation Only) ---
+    const rawPath = (window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    let normalizedPath = rawPath.replace(/\.html$/i, '') || '/';
+    if (normalizedPath === '/index') normalizedPath = '/';
 
-    if (currentSlug !== 'index') {
-      document.querySelectorAll('.nav-menu .nav-link.active, .nav-menu .dropdown-item.active, .mobile-nav-list .active').forEach((el) => {
-        el.classList.remove('active');
-      });
-    }
+    // Support clean root alias rewrites (e.g. /merge-pdf -> /tools/merge-pdf)
+    const IMAGE_SLUGS = new Set([
+      'image-compressor', 'image-resizer', 'image-cropper', 'image-editor',
+      'image-converter', 'jpg-to-png', 'png-to-jpg', 'image-to-webp', 'webp-to-jpg'
+    ]);
+    const PDF_SLUGS = new Set([
+      'image-to-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'merge-pdf',
+      'compress-pdf', 'split-pdf', 'rotate-pdf', 'word-to-pdf'
+    ]);
 
-    document.querySelectorAll('.dropdown-item, .nav-menu > .nav-item > a.nav-link, .mobile-nav-link, .mobile-sub-link').forEach((link) => {
+    const slug = normalizedPath.split('/').pop() || '';
+    const canonicalNavPath = (IMAGE_SLUGS.has(slug) || PDF_SLUGS.has(slug) || slug === 'all-tools')
+      ? `/tools/${slug}`
+      : normalizedPath;
+    const currentCategory = new URLSearchParams(window.location.search).get('category') || '';
+
+    document.querySelectorAll('.nav-menu .active, .mobile-nav-list .active').forEach((el) => {
+      el.classList.remove('active');
+      el.removeAttribute('aria-current');
+    });
+
+    document.querySelectorAll('.dropdown-item, .dropdown-footer-link, .nav-menu > .nav-item > a.nav-link, .mobile-nav-link, .mobile-sub-link').forEach((link) => {
       const rawHref = link.getAttribute('href');
-      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http')) return;
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http') || rawHref.startsWith('mailto:')) return;
 
-      const [hrefPath, hrefQuery] = rawHref.split('#')[0].split('?');
-      const hrefFile = (hrefPath || '').split('/').pop() || 'index.html';
-      const hrefSlug = hrefFile.replace(/\.html$/i, '') || 'index';
-      const hrefFull = hrefSlug + (hrefQuery ? '?' + hrefQuery : '');
+      const [hrefPathRaw, hrefQuery] = rawHref.split('#')[0].split('?');
+      let hrefNorm = (hrefPathRaw || '/').replace(/\/+$/, '') || '/';
+      hrefNorm = hrefNorm.replace(/\.html$/i, '') || '/';
+      if (hrefNorm === '/index') hrefNorm = '/';
 
-      const isMatch = hrefQuery
-        ? hrefFull === currentFullSlug
-        : (hrefSlug === currentSlug && !rawHref.includes('#'));
+      let isMatch = false;
+      if (hrefQuery) {
+        const qCat = new URLSearchParams(hrefQuery).get('category');
+        isMatch = (hrefNorm === canonicalNavPath && qCat && qCat === currentCategory);
+      } else if (hrefNorm === '/tools/all-tools') {
+        isMatch = (canonicalNavPath === '/tools/all-tools' && !currentCategory);
+      } else {
+        isMatch = (hrefNorm === canonicalNavPath);
+      }
 
       if (isMatch) {
         link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+
         const parentDropdown = link.closest('.nav-item.has-dropdown');
         if (parentDropdown) {
           parentDropdown.querySelector('.nav-dropdown-trigger')?.classList.add('active');
