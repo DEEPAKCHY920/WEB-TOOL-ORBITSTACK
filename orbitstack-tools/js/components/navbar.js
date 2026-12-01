@@ -272,8 +272,8 @@
                 <a href="${hrefFor('all-tools', 'category=pdf')}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">All PDF Tools &rarr;</a>
               </div>
             </li>
-            <li><a href="${hrefFor('about')}" class="mobile-nav-link">About</a></li>
-            <li><a href="${hrefFor('contact')}" class="mobile-nav-link">Contact</a></li>
+            <li><a href="${hrefFor('pages/about')}" class="mobile-nav-link">About</a></li>
+            <li><a href="${hrefFor('pages/contact')}" class="mobile-nav-link">Contact</a></li>
           </ul>
           <a href="${hrefFor('all-tools')}" class="btn-primary" style="margin-top: 24px; width: 100%; justify-content: center;">
             <span>Explore All Tools &rarr;</span>
