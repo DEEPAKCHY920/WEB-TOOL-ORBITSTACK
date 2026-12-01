@@ -588,7 +588,13 @@ input, select, textarea {
 }
 
 .preview-empty-hint {
-  padding: 30px;
+  grid-column: 1 / -1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
   text-align: center;
   color: var(--text-light);
   border: 1px dashed var(--border-color);

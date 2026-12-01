@@ -354,10 +354,9 @@
     <!-- Category Filter Pills -->
     <div class="category-filter-row" id="directoryCategoryTabs" style="margin-bottom: 30px;">
       <button type="button" class="cat-pill active" data-category="all">All Tools</button>
-      <button type="button" class="cat-pill" data-category="pdf">PDF Tools</button>
       <button type="button" class="cat-pill" data-category="image">Image Tools</button>
-      <button type="button" class="cat-pill" data-category="productivity">Productivity Tools</button>
-      <button type="button" class="cat-pill" data-category="coming-soon">Coming Soon</button>
+      <button type="button" class="cat-pill" data-category="pdf">PDF Tools</button>
+      <button type="button" class="cat-pill" data-category="developer">Developer &amp; Productivity</button>
     </div>
 
     <!-- Tools Grid Container -->
@@ -503,26 +502,10 @@
       function renderGrid() {
         if (!grid || typeof OrbitstackToolsRegistry === 'undefined') return;
 
-        if (currentCategory === 'coming-soon' || currentCategory === 'developer') {
-          grid.innerHTML = `
-            <div class="tool-card" style="grid-column: 1 / -1; text-align: center; padding: 52px 24px;">
-              <div style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;">COMING SOON</div>
-              <h3 class="tool-card-title" style="font-size: 1.4rem; margin-bottom: 8px;">More Tools Coming Soon</h3>
-              <p class="tool-card-desc" style="max-width: 520px; margin: 0 auto 20px;">We are building new browser-based utilities. Meanwhile, explore our full PDF, Image, and Productivity suite.</p>
-              <button type="button" class="btn-outline-sm" onclick="document.querySelector('[data-category=\\'all\\']').click();">Browse Available Tools</button>
-            </div>
-          `;
-          return;
-        }
-
         let tools = OrbitstackToolsRegistry.getAll();
 
         if (currentCategory !== 'all') {
-          if (currentCategory === 'productivity' || currentCategory === 'text') {
-            tools = tools.filter(t => t.category === 'text' || t.category === 'productivity');
-          } else {
-            tools = tools.filter(t => t.category === currentCategory);
-          }
+          tools = OrbitstackToolsRegistry.getByCategory(currentCategory);
         }
 
         if (searchQuery.trim()) {
@@ -544,8 +527,12 @@
           return;
         }
 
-        grid.innerHTML = tools.map(tool => `
-          <div class="tool-card" id="card-${tool.id}">
+        grid.innerHTML = tools.map(tool => {
+          const href = (window.location.protocol !== 'file:' && !window.location.pathname.includes('/orbitstack-tools/') && tool.route)
+            ? tool.route
+            : tool.url.replace(/^tools\//, '');
+          return `
+          <a href="${href}" class="tool-card tool-card-clickable" id="card-${tool.id}">
             <div class="tool-card-top">
               <div class="tool-card-icon ${tool.iconColor}">
                 ${tool.iconSvg}
@@ -555,13 +542,13 @@
             <h3 class="tool-card-title">${tool.name}</h3>
             <p class="tool-card-desc">${tool.description}</p>
             <div class="tool-card-footer">
-              <a href="${tool.url.replace(/^tools\//, '')}" class="tool-card-link">
+              <span class="tool-card-link">
                 <span>Launch Tool</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              </a>
+              </span>
             </div>
-          </div>
-        `).join('');
+          </a>
+        `;}).join('');
       }
 
       // Category filter buttons

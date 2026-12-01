@@ -1,60 +1,38 @@
 /**
  * Orbitstack Tools - Homepage Controller
+ * Renders complete clickable tool cards, popular tools, category filtering, search shortcuts, and FAQ accordions.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const toolsGrid = document.getElementById('toolsGrid');
+  const popularGrid = document.getElementById('popularToolsGrid');
+  const toolsCountLabel = document.getElementById('toolsFilterCount');
   const catPills = document.querySelectorAll('.cat-pill');
-  const faqItems = document.querySelectorAll('.faq-item');
+  const searchChips = document.querySelectorAll('[data-search-term]');
+  const heroSearchInput = document.getElementById('heroSearchInput');
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 
-  let activeCategory = 'all';
-
-  // Render initial tools
-  if (toolsGrid && window.OrbitstackCatalog) {
-    renderTools(window.OrbitstackCatalog.getAll());
+  function getToolHref(tool) {
+    if (window.location.protocol !== 'file:' && !window.location.pathname.includes('/orbitstack-tools/') && tool.route) {
+      return tool.route;
+    }
+    return tool.url;
   }
 
-  // Category Pills Filter
-  catPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      catPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-
-      activeCategory = pill.dataset.category || 'all';
-
-      if (activeCategory === 'all') {
-        renderTools(window.OrbitstackCatalog.getAll());
-      } else if (activeCategory === 'coming-soon' || activeCategory === 'developer') {
-        if (toolsGrid) {
-          toolsGrid.innerHTML = `
-            <div class="tool-card" style="grid-column: 1 / -1; text-align: center; padding: 52px 24px;">
-              <div style="display: inline-flex; padding: 6px 14px; border-radius: 999px; background: var(--primary-light); color: var(--primary); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;">COMING SOON</div>
-              <h3 class="tool-card-title" style="font-size: 1.4rem; margin-bottom: 8px;">Coming Soon</h3>
-              <p class="tool-card-desc" style="max-width: 520px; margin: 0 auto;">New online utilities are coming soon. Try our PDF and Image tools above!</p>
-            </div>
-          `;
-        }
-      } else {
-        renderTools(window.OrbitstackCatalog.getByCategory(activeCategory));
-      }
-    });
-  });
-
-  // Render Tool Cards
-  function renderTools(tools) {
-    if (!toolsGrid) return;
+  function renderCards(container, tools, actionLabel = 'Use Tool') {
+    if (!container) return;
 
     if (!tools || tools.length === 0) {
-      toolsGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-muted); background: #FFFFFF; border-radius: var(--radius-lg); border: 1px dashed var(--border-color);">
-          <p>No tools available in this category yet. Check back soon!</p>
+      container.innerHTML = `
+        <div class="tool-card tool-card-empty">
+          <p>No utilities match this category right now.</p>
         </div>
       `;
       return;
     }
 
-    toolsGrid.innerHTML = tools.map(tool => `
-      <div class="tool-card">
+    container.innerHTML = tools.map((tool) => `
+      <a href="${getToolHref(tool)}" class="tool-card tool-card-clickable" data-tool-id="${tool.id}">
         <div class="tool-card-top">
           <div class="tool-card-icon ${tool.iconColor}">
             ${tool.iconSvg}
@@ -66,24 +44,86 @@ document.addEventListener('DOMContentLoaded', () => {
         <p class="tool-card-desc">${tool.description}</p>
 
         <div class="tool-card-footer">
-          <a href="${tool.url}" class="tool-card-link">
-            <span>Launch Tool</span>
+          <span class="tool-card-link">
+            <span>${actionLabel}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-          </a>
+          </span>
         </div>
-      </div>
+      </a>
     `).join('');
   }
 
-  // FAQ Accordion
-  faqItems.forEach(item => {
-    const q = item.querySelector('.faq-question');
-    if (q) {
-      q.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        faqItems.forEach(i => i.classList.remove('active'));
-        if (!isOpen) item.classList.add('active');
-      });
+  function applyCategoryFilter(category) {
+    if (!window.OrbitstackCatalog) return;
+    const tools = window.OrbitstackCatalog.getByCategory(category || 'all');
+
+    catPills.forEach((p) => {
+      const isActive = (p.dataset.category || 'all') === (category || 'all');
+      p.classList.toggle('active', isActive);
+      p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (toolsCountLabel) {
+      toolsCountLabel.textContent = `Showing ${tools.length} tool${tools.length === 1 ? '' : 's'}`;
     }
+
+    renderCards(toolsGrid, tools, 'Use Tool');
+  }
+
+  // Initial render from tools-data.js
+  if (window.OrbitstackCatalog) {
+    if (popularGrid) {
+      renderCards(popularGrid, window.OrbitstackCatalog.getPopular(), 'Open Tool');
+    }
+    const urlCat = new URLSearchParams(window.location.search).get('category') || 'all';
+    applyCategoryFilter(urlCat);
+  }
+
+  // Category Pills Filter (no page reload)
+  catPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      applyCategoryFilter(pill.dataset.category || 'all');
+    });
+  });
+
+  // Ecosystem cards & quick-filter triggers
+  document.querySelectorAll('[data-select-category]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-select-category') || 'all';
+      applyCategoryFilter(cat);
+      document.getElementById('tools-directory')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Hero Popular Search Chips
+  searchChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const term = chip.getAttribute('data-search-term') || '';
+      if (heroSearchInput) {
+        heroSearchInput.value = term;
+        heroSearchInput.focus();
+        heroSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+
+  // Accessible FAQ Accordion
+  function syncFaqAria(item, open) {
+    const qBtn = item.querySelector('.faq-question');
+    const ans = item.querySelector('.faq-answer');
+    item.classList.toggle('active', open);
+    if (qBtn) qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (ans) ans.setAttribute('aria-hidden', open ? 'false' : 'true');
+  }
+
+  faqItems.forEach((item) => {
+    const q = item.querySelector('.faq-question');
+    if (!q) return;
+    syncFaqAria(item, item.classList.contains('active'));
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+      faqItems.forEach((i) => syncFaqAria(i, false));
+      if (!isOpen) syncFaqAria(item, true);
+    });
   });
 });

@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.hero-search-wrapper')) {
+      if (!e.target.closest('.hero-search-wrapper') && !e.target.closest('.popular-search-chip')) {
         suggestionsDropdown.classList.remove('open');
       }
     });

@@ -155,6 +155,7 @@
               <li><a href="${base}about.html"><span>About Us</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${base}contact.html"><span>Contact Us</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${t}all-tools.html"><span>Our Products</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${t}developer-tools.html"><span>Developer Tools</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="https://orbitstack.in/" target="_blank" rel="noopener noreferrer"><span>About the Developer</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${base}index.html#how-it-works"><span>Resources</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${base}index.html#faqs"><span>FAQ</span><span class="chevron">&rsaquo;</span></a></li>

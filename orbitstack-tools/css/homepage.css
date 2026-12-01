@@ -610,3 +610,314 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   HOMEPAGE REDESIGN ADDITIONS (SaaS MULTI-TOOL DIRECTORY & ECOSYSTEM)
+   ========================================================================== */
+
+.hero-popular-searches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -10px auto 26px;
+}
+
+.popular-search-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.popular-search-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-body);
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.popular-search-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.section-surface-alt {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-lavender-tint {
+  background: linear-gradient(180deg, rgba(103, 56, 232, 0.04) 0%, rgba(139, 92, 246, 0.06) 100%);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .section-lavender-tint {
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, rgba(21, 25, 46, 0.45) 100%);
+}
+
+/* Directory Header & Toolbar */
+.directory-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.directory-toolbar .category-filter-row {
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
+
+.directory-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.tools-filter-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.view-all-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.view-all-inline-link:hover {
+  text-decoration: underline;
+}
+
+/* 4-Column Directory Grid on Wide Desktop */
+.tools-grid.tools-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tool-card.tool-card-clickable {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tool-card.tool-card-clickable:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.tool-card-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-muted);
+}
+
+/* Dark Mode Tool Card Icon Badges */
+[data-theme="dark"] .tool-card-icon.purple { background: rgba(139, 92, 246, 0.16); color: #C4B5FD; }
+[data-theme="dark"] .tool-card-icon.blue { background: rgba(59, 130, 246, 0.16); color: #93C5FD; }
+[data-theme="dark"] .tool-card-icon.emerald { background: rgba(16, 185, 129, 0.16); color: #6EE7B7; }
+[data-theme="dark"] .tool-card-icon.amber { background: rgba(245, 158, 11, 0.16); color: #FCD34D; }
+[data-theme="dark"] .tool-card-icon.rose { background: rgba(244, 63, 94, 0.16); color: #FDA4AF; }
+[data-theme="dark"] .tool-card-icon.indigo { background: rgba(99, 102, 241, 0.16); color: #A5B4FC; }
+[data-theme="dark"] .step-icon-wrap { background: var(--primary-light); color: var(--primary); }
+
+/* 3-Column Ecosystem Showcase Grid */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ecosystem-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+
+.ecosystem-card:hover {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.ecosystem-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ecosystem-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-gradient);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ecosystem-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ecosystem-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.ecosystem-card p {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.ecosystem-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.ecosystem-quick-links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.ecosystem-quick-links a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.ecosystem-explore-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* 3x2 Why Choose Orbitstack Grid */
+.features-grid.features-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* SEO Editorial Platform Overview */
+.seo-overview-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 40px 38px;
+  box-shadow: var(--shadow-sm);
+}
+
+.seo-overview-card h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.seo-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin-top: 22px;
+}
+
+.seo-overview-block h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text-main);
+}
+
+.seo-overview-block p {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-body);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1180px) {
+  .tools-grid.tools-grid-4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .ecosystem-grid,
+  .features-grid.features-grid-3,
+  .seo-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tools-grid.tools-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ecosystem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .directory-toolbar {
+    padding: 14px;
+  }
+  .directory-toolbar-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .tools-grid.tools-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .features-grid.features-grid-3,
+  .seo-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .seo-overview-card {
+    padding: 28px 20px;
+  }
+}

@@ -194,6 +194,17 @@
 .nav-dropdown.nav-dropdown--wide {
   width: 540px;
   max-width: calc(100vw - 32px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.98);
+  transform-origin: top center;
+}
+
+.nav-item.has-dropdown:not(.dropdown-open):hover > .nav-dropdown.nav-dropdown--wide {
+  transform: translateX(-50%) translateY(8px) scale(0.98);
+}
+
+.nav-item.dropdown-open > .nav-dropdown.nav-dropdown--wide {
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .nav-dropdown--wide .dropdown-grid {
@@ -202,10 +213,12 @@
   gap: 4px;
 }
 
-.nav-dropdown.dropdown-align-right {
+.nav-dropdown.dropdown-align-right,
+.nav-dropdown.nav-dropdown--wide.dropdown-align-right {
   left: auto;
   right: 0;
   transform-origin: top right;
+  transform: translateY(0) scale(1);
 }
 
 .dropdown-header-label {
