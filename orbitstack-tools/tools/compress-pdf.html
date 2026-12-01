@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compress PDF - Reduce PDF File Size Online Free | Orbitstack Tools</title>
+  
+  <meta name="description" content="Compress PDF files online while maintaining optimal visual clarity. Reduce PDF file size 100% free, securely, and in your browser.">
+  <meta name="keywords" content="Compress PDF, Reduce PDF Size, Shrink PDF, Free PDF Compressor, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/compress-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compress PDF - Reduce PDF File Size Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Compress PDF files locally in your browser with Low, Medium, and High compression presets. Fast, free, and 100% private.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/compress-pdf">
+  <meta property="og:image" content="../assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/base/global.css">
+  <link rel="stylesheet" href="/css/components/navbar.css">
+  <link rel="stylesheet" href="/css/pages/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Compress PDF",
+    "url": "https://tools.orbitstack.in/compress-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Reduce PDF file size online for free inside your browser using Low, Medium, or High compression modes.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/css/components/footer.css">
+  <script src="/js/core/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="/js/components/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Compress PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <h1 class="tool-page-title">Compress <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PDF Files</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Shrink PDF file sizes dramatically while preserving document readability and text sharpness.</p>
+    </section>
+
+    <!-- WORKSPACE CARD -->
+    <section class="tool-workspace-card">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="pdfDropzone" role="button" tabindex="0" aria-label="Upload PDF file to compress">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <h3>Select PDF to Compress</h3>
+        <p>Drop your PDF file here or browse from your device (up to 100 MB, 100% client-side)</p>
+        <button type="button" class="btn-upload-action" id="choosePdfBtn">Choose PDF File</button>
+      </div>
+
+      <!-- Compression Options Workspace -->
+      <div id="compressWorkspace" style="display: none; margin-top: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 id="pdfDocTitle" style="font-size: 1.15rem; color: var(--text-main);">Document.pdf</h3>
+            <p id="pdfDocMeta" style="font-size: 0.85rem; color: var(--text-muted);">Original size: 0 KB</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Change File</button>
+            <button type="button" class="btn-outline-sm" id="resetWorkspaceBtn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">Reset</button>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 24px;">
+          <h4 style="font-size: 1rem; color: var(--text-main); margin-bottom: 14px;">Select Compression Level</h4>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; margin-bottom: 14px;">
+            <label style="border: 1px solid var(--border-color); background: var(--bg-card); padding: 16px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main);">
+                <input type="radio" name="compressLevel" value="light"> Low Compression
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-body);">Lossless object-stream cleanup preserving selectable text and crisp vectors.</div>
+            </label>
+
+            <label style="border: 1px solid var(--primary); background: var(--primary-light); padding: 16px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary);">
+                <input type="radio" name="compressLevel" value="balanced" checked> Medium Compression (Recommended)
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-body);">Strong file size reduction with clear visual quality for sharing.</div>
+            </label>
+
+            <label style="border: 1px solid var(--border-color); background: var(--bg-card); padding: 16px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 6px;">
+              <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main);">
+                <input type="radio" name="compressLevel" value="high"> High Compression
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text-body);">Maximum compression optimized for web uploads and email attachments.</div>
+            </label>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="compressPdfBtn" style="height: 48px; padding: 0 32px; font-size: 1rem;">
+          <span>Compress PDF Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div id="compressStatusBox" class="merge-status-box" style="display: none; margin-top: 18px;" aria-live="polite">
+          <div class="merge-status-head">
+            <span id="compressStatusText">Preparing PDF...</span>
+            <span id="compressStatusStep"></span>
+          </div>
+          <div class="merge-progress-track">
+            <div id="compressProgressFill" class="merge-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="compressSuccessCard" style="display: none; text-align: center; padding: 40px 20px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--success-light); color: var(--success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 8px;" id="compressSuccessHeading">PDF Compressed Successfully!</h2>
+        <p id="compressNote" style="color: var(--text-muted); font-size: 0.92rem; max-width: 580px; margin: 0 auto 14px; display: none;"></p>
+        
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+          <div style="background: var(--bg-subtle); padding: 14px 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Original</div>
+            <div id="statOriginalSize" style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">0 KB</div>
+          </div>
+          <div style="font-size: 1.5rem; color: var(--primary);">&rarr;</div>
+          <div style="background: var(--success-light); padding: 14px 20px; border-radius: var(--radius-md); border: 1px solid rgba(22, 163, 74, 0.2);">
+            <div style="font-size: 0.8rem; color: var(--success); font-weight: 600;">Output Size</div>
+            <div id="statCompressedSize" style="font-size: 1.1rem; font-weight: 700; color: var(--success);">0 KB</div>
+          </div>
+          <div style="background: var(--primary-light); padding: 14px 20px; border-radius: var(--radius-md); border: 1px solid var(--primary-glow);">
+            <div style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Reduction</div>
+            <div id="statSavingsPercent" style="font-size: 1.1rem; font-weight: 700; color: var(--primary);">0%</div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 24px;">
+          <button type="button" class="btn-primary" id="downloadCompressedPdfBtn" style="height: 48px; padding: 0 32px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download Compressed PDF</span>
+          </button>
+          <button type="button" class="btn-outline-sm" id="compressAnotherBtn" style="height: 48px; padding: 0 24px;">Compress Another</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Compress PDF Files Online</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload PDF:</strong> Drag and drop your document or browse your computer.</li>
+          <li><strong>Choose level:</strong> Select Low (lossless cleanup), Medium (balanced), or High compression.</li>
+          <li><strong>Compress:</strong> Orbitstack optimizes PDF streams and page imagery directly in browser memory.</li>
+          <li><strong>Download:</strong> Review the actual size reduction and download your PDF immediately.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Safe, Zero-Upload Client Compression</h3>
+        <p>Your documents never leave your browser. If a PDF is already heavily compressed (such as scanned files or text-only PDFs), Orbitstack will tell you honestly instead of bloating the file.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>What is the difference between Low, Medium, and High compression?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Low Compression performs lossless object-stream optimization while keeping selectable text and vector graphics untouched. Medium and High Compression re-encode pages at optimized resolution and JPEG quality for maximum size savings on image-heavy PDFs.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Why could my PDF sometimes not compress smaller?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Lightweight text-only PDFs or files already compressed by modern exporters may already be near their minimum byte size. When that happens, Orbitstack tells you clearly and avoids producing a larger file.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Are uploaded PDFs sent to any server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">No. All PDF inspection, rendering, and optimization happens 100% locally in your web browser.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="/js/tools/pdf-core.js"></script>
+  <script src="/js/tools/compress-pdf.js"></script>
+  <script src="/js/core/tools-data.js"></script>
+  <script src="/js/components/search.js"></script>
+  <script src="/js/components/footer.js"></script>
+</body>
+</html>
