@@ -20,7 +20,96 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack Tools use login or session tracking cookies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Orbitstack Tools does not require user accounts and does not rely on login session cookies or backend tracking cookies to operate its image, PDF, developer, or document tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What browser storage technology does Orbitstack Tools use instead of cookies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Tools uses lightweight browser localStorage exclusively on your device to save interface preferences, specifically your Dark/Light theme choice and recent tool shortcuts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does localStorage upload any personal files or browsing history to Orbitstack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, localStorage entries reside strictly inside your browser on your local device and are not used by tool scripts to transmit personal documents, text inputs, or files to Orbitstack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if you disable or clear localStorage in your browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every tool on Orbitstack Tools continues to function normally if you clear site data; only your selected Dark/Light theme preference resets to your system default and recent shortcut history clears."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Could third-party advertising cookies ever be added in the future?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As stated in the Cookie Policy, if third-party advertising slots are configured by the publisher in the future, applicable consent notices will be presented before non-essential cookies are set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do external CDN assets set Orbitstack tracking cookies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Public CDNs deliver static open-source CSS, fonts, and JavaScript libraries needed to execute conversions locally and are not used by Orbitstack to run login or file-tracking sessions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I inspect or delete Orbitstack localStorage items manually?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open your browser Settings > Privacy and Security > Site Data (or Developer Tools > Application > Local Storage) for tools.orbitstack.in and delete stored entries anytime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack store the files I drop into tools inside browser IndexedDB or cookies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, dropped files are read transiently in JavaScript memory (ArrayBuffer/Blob URLs), which are explicitly revoked when files are removed or when you leave or refresh the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are theme preferences shared across incognito or private browsing windows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, private/incognito sessions isolate localStorage cleanly and wipe preferences automatically when the private browser window closes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I direct questions about cookies or browser storage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Questions regarding this Cookie Policy or browser data practices can be emailed to contact@orbitstack.in."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -53,12 +142,113 @@
         <p style="margin-top: 12px;">If third-party advertising slots are configured by the publisher in the future, applicable consent notices will be presented before non-essential cookies are set.</p>
       </article>
     
+
+    <section class="orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Direct answers grounded in Orbitstack Tools platform features and published policies.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>Does Orbitstack Tools use login or session tracking cookies?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>No, Orbitstack Tools does not require user accounts and does not rely on login session cookies or backend tracking cookies to operate its image, PDF, developer, or document tools.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>What browser storage technology does Orbitstack Tools use instead of cookies?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Orbitstack Tools uses lightweight browser localStorage exclusively on your device to save interface preferences, specifically your Dark/Light theme choice and recent tool shortcuts.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Does localStorage upload any personal files or browsing history to Orbitstack?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>No, localStorage entries reside strictly inside your browser on your local device and are not used by tool scripts to transmit personal documents, text inputs, or files to Orbitstack.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>What happens if you disable or clear localStorage in your browser?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Every tool on Orbitstack Tools continues to function normally if you clear site data; only your selected Dark/Light theme preference resets to your system default and recent shortcut history clears.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Could third-party advertising cookies ever be added in the future?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>As stated in the Cookie Policy, if third-party advertising slots are configured by the publisher in the future, applicable consent notices will be presented before non-essential cookies are set.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Do external CDN assets set Orbitstack tracking cookies?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Public CDNs deliver static open-source CSS, fonts, and JavaScript libraries needed to execute conversions locally and are not used by Orbitstack to run login or file-tracking sessions.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>How can I inspect or delete Orbitstack localStorage items manually?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Open your browser Settings &gt; Privacy and Security &gt; Site Data (or Developer Tools &gt; Application &gt; Local Storage) for tools.orbitstack.in and delete stored entries anytime.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Does Orbitstack store the files I drop into tools inside browser IndexedDB or cookies?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, dropped files are read transiently in JavaScript memory (ArrayBuffer/Blob URLs), which are explicitly revoked when files are removed or when you leave or refresh the page.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Are theme preferences shared across incognito or private browsing windows?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>No, private/incognito sessions isolate localStorage cleanly and wipe preferences automatically when the private browser window closes.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Where can I direct questions about cookies or browser storage?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Questions regarding this Cookie Policy or browser data practices can be emailed to contact@orbitstack.in.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
 
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

@@ -569,15 +569,8 @@ document.addEventListener('DOMContentLoaded', () => {
     releaseUploadedMemory();
   });
 
-  // FAQ Accordion on Merge PDF page
-  const faqItems = document.querySelectorAll('.tool-faq-section .faq-item');
-  faqItems.forEach((item) => {
-    const btn = item.querySelector('.faq-question');
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const isOpen = item.classList.contains('active');
-      faqItems.forEach(other => other.classList.remove('active'));
-      if (!isOpen) item.classList.add('active');
-    });
-  });
+  // FAQ Accordion handled by shared js/faq.js
+  if (window.OrbitstackFaq && typeof window.OrbitstackFaq.init === 'function') {
+    window.OrbitstackFaq.init(document);
+  }
 });

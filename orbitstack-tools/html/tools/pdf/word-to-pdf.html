@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Word to PDF Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Word to PDF converts Microsoft Word (.docx) files into multi-page PDFs locally inside your browser using Mammoth.js, html2canvas, and jsPDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Word formats are supported by Word to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Word to PDF supports standard OpenXML .docx documents up to 50 MB from Microsoft Word, Google Docs exports, and LibreOffice Writer. Legacy binary .doc (Word 97-2003) files must be saved as .docx first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Word headings, lists, tables, and embedded images preserved in PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, headings, bold/italic styles, bulleted and numbered lists, tables, and inline images render into the live preview before converting to PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What layout options can I configure before exporting the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can pick Page Size (such as A4 or US Letter), Page Margins, and a custom Output Filename after inspecting the live document preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are private resumes, invoices, or Word contracts uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Mammoth DOCX parsing, HTML layout preview, and jsPDF generation run completely inside local browser memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the honest visual limitations of browser-based Word to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Complex Microsoft Word headers, footers, floating shapes, SmartArt, macros, and desktop-only fonts are simplified into clean standard flow layout rather than pixel-identical desktop Word rendering."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert DOCX to plain text or clean HTML instead of PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Orbitstack Document Tools also includes dedicated Word to TXT (/tools/document/word-to-txt) and Word to HTML (/tools/document/word-to-html) converters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did uploading a .doc file fail with a legacy format message?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Binary .doc files use Microsoft's legacy OLE2 compound container rather than OpenXML ZIP structure, so client-side JavaScript cannot decode them reliably without first saving as .docx."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I inspect the converted PDF before starting another conversion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After clicking Convert to PDF, review final page count and file size in the success card, click Download PDF, or choose Convert Another Document."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Word to PDF support multi-page Word files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, long Word documents automatically paginate cleanly across multiple PDF pages sized to your chosen A4 or Letter setting."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -217,28 +306,103 @@
       </div>
     </section>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Which Word document formats are supported?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Word to PDF Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Standard OpenXML <code>.docx</code> files from Microsoft Word, Google Docs exports, and LibreOffice Writer are fully supported locally. Legacy binary <code>.doc</code> files must first be saved as <code>.docx</code>.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Word to PDF converts Microsoft Word (.docx) files into multi-page PDFs locally inside your browser using Mammoth.js, html2canvas, and jsPDF.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are formatting, headings, tables, and images preserved?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Which Word formats are supported by Word to PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Headings, bold/italic styles, bulleted and numbered lists, tables, and embedded images are preserved cleanly. Complex Word headers/footers or floating shapes may be simplified for clean browser rendering.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Word to PDF supports standard OpenXML .docx documents up to 50 MB from Microsoft Word, Google Docs exports, and LibreOffice Writer. Legacy binary .doc (Word 97-2003) files must be saved as .docx first.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are my documents ever uploaded to a server?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Are Word headings, lists, tables, and embedded images preserved in PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Never. All DOCX parsing, preview layout, and PDF generation run 100% locally inside your browser.</div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, headings, bold/italic styles, bulleted and numbered lists, tables, and inline images render into the live preview before converting to PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>What layout options can I configure before exporting the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>You can pick Page Size (such as A4 or US Letter), Page Margins, and a custom Output Filename after inspecting the live document preview.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Are private resumes, invoices, or Word contracts uploaded to a server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, Mammoth DOCX parsing, HTML layout preview, and jsPDF generation run completely inside local browser memory.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>What are the honest visual limitations of browser-based Word to PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Complex Microsoft Word headers, footers, floating shapes, SmartArt, macros, and desktop-only fonts are simplified into clean standard flow layout rather than pixel-identical desktop Word rendering.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I convert DOCX to plain text or clean HTML instead of PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, Orbitstack Document Tools also includes dedicated Word to TXT (/tools/document/word-to-txt) and Word to HTML (/tools/document/word-to-html) converters.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Why did uploading a .doc file fail with a legacy format message?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Binary .doc files use Microsoft's legacy OLE2 compound container rather than OpenXML ZIP structure, so client-side JavaScript cannot decode them reliably without first saving as .docx.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>How do I inspect the converted PDF before starting another conversion?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>After clicking Convert to PDF, review final page count and file size in the success card, click Download PDF, or choose Convert Another Document.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Does Word to PDF support multi-page Word files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, long Word documents automatically paginate cleanly across multiple PDF pages sized to your chosen A4 or Letter setting.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -253,6 +417,7 @@
   <script src="../../../js/tools/pdf/word-to-pdf.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

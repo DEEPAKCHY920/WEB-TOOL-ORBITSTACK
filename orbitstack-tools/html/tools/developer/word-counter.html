@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
   <script type="application/ld+json">
   {
@@ -48,6 +49,94 @@
       "url": "https://orbitstack.in/"
     }
   }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Word Counter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Word Counter is a live browser-based text analysis and case-conversion utility that counts words, characters, sentences, and paragraphs while estimating reading time as you type."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I count words and characters using this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste or type your essay, article, social post, or notes into the main text box; all statistics—word count, characters, reading time, and structure metrics—update instantly without pressing Submit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What text case conversions are built into Word Counter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The bottom toolbar lets you transform your text with one click into UPPERCASE, lowercase, Title Case, Sentence case, or a clean URL slug (slug-url), then copy the transformed result."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the slug-url button work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicking slug-url lowercases your text, removes punctuation, and replaces spaces with hyphens so headlines or product names turn cleanly into SEO-friendly URL slugs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is reading time calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Reading time estimates how long an average reader takes to read your word count based on standard adult words-per-minute reading speeds, updating live as you edit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the essays, drafts, or confidential notes I paste uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, every keystroke, metric calculation, and case transformation executes inside your browser tab in JavaScript memory with zero network transmission."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare two versions of text or remove duplicate lines in Orbitstack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for comparing two text revisions side by side use Text Diff Checker (/tools/document/text-diff-checker), and for deduplicating lists use Remove Duplicate Lines (/tools/document/remove-duplicate-lines)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Word Counter work directly on Word (.docx) files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Word Counter accepts pasted plain text directly in the editor. To extract text or inspect word counts from an uploaded .docx file, use Word to TXT or Document Metadata Viewer under Document Tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I copy or clear the text after converting its case?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use Copy Text to copy the current editor contents to your clipboard or Clear to wipe the textarea cleanly and start a fresh count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Word Counter free and usable offline after loading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Word Counter is 100% free with no word limits enforced by the app, and because no server requests run while editing, it continues working smoothly once loaded."
+      }
+    }
+  ]
+}
   </script>
   <script src="../../../js/routes.js"></script>
 </head>
@@ -134,6 +223,106 @@
         </div>
       </div>
     </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Word Counter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Word Counter is a live browser-based text analysis and case-conversion utility that counts words, characters, sentences, and paragraphs while estimating reading time as you type.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I count words and characters using this tool?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Paste or type your essay, article, social post, or notes into the main text box; all statistics—word count, characters, reading time, and structure metrics—update instantly without pressing Submit.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>What text case conversions are built into Word Counter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>The bottom toolbar lets you transform your text with one click into UPPERCASE, lowercase, Title Case, Sentence case, or a clean URL slug (slug-url), then copy the transformed result.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How does the slug-url button work?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Clicking slug-url lowercases your text, removes punctuation, and replaces spaces with hyphens so headlines or product names turn cleanly into SEO-friendly URL slugs.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>How is reading time calculated?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Reading time estimates how long an average reader takes to read your word count based on standard adult words-per-minute reading speeds, updating live as you edit.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are the essays, drafts, or confidential notes I paste uploaded anywhere?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, every keystroke, metric calculation, and case transformation executes inside your browser tab in JavaScript memory with zero network transmission.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I compare two versions of text or remove duplicate lines in Orbitstack?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, for comparing two text revisions side by side use Text Diff Checker (/tools/document/text-diff-checker), and for deduplicating lists use Remove Duplicate Lines (/tools/document/remove-duplicate-lines).</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Does Word Counter work directly on Word (.docx) files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Word Counter accepts pasted plain text directly in the editor. To extract text or inspect word counts from an uploaded .docx file, use Word to TXT or Document Metadata Viewer under Document Tools.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I copy or clear the text after converting its case?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, use Copy Text to copy the current editor contents to your clipboard or Clear to wipe the textarea cleanly and start a fresh count.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Is Word Counter free and usable offline after loading?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, Word Counter is 100% free with no word limits enforced by the app, and because no server requests run while editing, it continues working smoothly once loaded.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
@@ -141,6 +330,7 @@
   <script src="../../../js/tools/developer/word-counter.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

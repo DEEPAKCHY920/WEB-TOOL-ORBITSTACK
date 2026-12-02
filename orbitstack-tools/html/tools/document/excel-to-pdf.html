@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel to PDF Converter - Convert XLSX Sheets to PDF | Orbitstack Tools</title>
+
+  <meta name="description" content="Convert Microsoft Excel (.xlsx, .xls) worksheets into clean, formatted multi-page PDF tables directly inside your browser with paper size &amp; orientation controls.">
+  <meta name="keywords" content="Excel to PDF, XLSX to PDF, Spreadsheet to PDF, Convert Excel Online, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/excel-to-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Excel to PDF Converter - Convert XLSX Sheets to PDF | Orbitstack Tools">
+  <meta property="og:description" content="Preview worksheets and export crisp multi-page PDF tables locally with zero uploads.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/excel-to-pdf">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Excel to PDF Converter",
+    "url": "https://tools.orbitstack.in/tools/document/excel-to-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Convert Excel (.xlsx, .xls) worksheets into crisp vector PDF tables directly inside your browser.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Excel to PDF Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Excel to PDF converts Excel spreadsheets (.xlsx, .xls, and .xlsm) into clean, multi-page vector PDF tables using SheetJS, jsPDF, and jsPDF-AutoTable inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert an Excel workbook to PDF online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload your .xlsx or .xls file (up to 50 MB), choose All Worksheets or a specific tab, select A4 or US Letter paper and Landscape or Portrait orientation, preview the table, and click Convert to PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Excel to PDF render selectable vector text instead of blurry screenshots?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, jsPDF-AutoTable draws crisp vector cell borders, bold header rows, wrapped text, and tabular data so numbers and labels remain razor-sharp and copyable in any PDF viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export every worksheet in a multi-tab Excel workbook into one PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, leaving the Worksheets dropdown on All Worksheets exports each non-empty sheet sequentially with its sheet name heading across the generated PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Excel formats are accepted by Excel to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The converter supports OpenXML .xlsx and .xlsm files as well as legacy binary .xls workbooks parsed locally via SheetJS up to 50 MB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What orientation works best for wide spreadsheets with many columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Landscape orientation is selected by default because wide spreadsheets with 6 or more columns fit cleaner with wider text wrapping on A4 or US Letter pages."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are financial or payroll spreadsheets uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, workbook parsing, HTML table previewing, and jsPDF table generation execute strictly in your browser memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are Excel charts, conditional background colors, and VBA macros rendered in the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, client-side SheetJS community parsing extracts evaluated cell values cleanly as structured tables, so embedded Excel charts, sparklines, and macros are not rendered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a blank Excel sheet produce an alert on export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sheets containing zero non-empty cells are skipped cleanly; if all chosen tabs are empty, an alert prompts you to select a sheet containing cell data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I inspect worksheet data before creating the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the Worksheet Data Preview shows up to the first 100 rows alongside exact row and column counts before downloading."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Excel to PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8"/><path d="M16 8l-8 8"/></svg>
+        </div>
+        <h1 class="tool-page-title">Excel to <span class="gradient-text">PDF Converter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Convert `.xlsx` and `.xls` spreadsheets into crisp, readable vector PDF tables directly inside your browser.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="xlsxFileInput" accept=".xlsx,.xls,.xlsm" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-honesty-banner">
+        <strong>Vector Data Table Export:</strong> Parses evaluated spreadsheet values cleanly using SheetJS and renders selectable multi-page vector PDF tables via jsPDF-AutoTable. Embedded Excel charts and macro formatting are not rendered.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload Excel file">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop your Excel (.xlsx / .xls) workbook here</h3>
+        <p>Select single sheets or export all worksheets to a formatted multi-page PDF</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select Excel File</button>
+      </div>
+
+      <div id="workbookSection" style="display: none;">
+        <div class="doc-file-bar">
+          <div class="doc-file-bar-info">
+            <span class="doc-file-badge">XLSX</span>
+            <div style="min-width: 0;">
+              <div class="doc-file-title" id="fileNameLabel">workbook.xlsx</div>
+              <div class="doc-file-meta" id="fileMetaLabel">0 sheets</div>
+            </div>
+          </div>
+          <div class="doc-controls-group">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Upload Another</button>
+          </div>
+        </div>
+
+        <div class="doc-controls-bar">
+          <div class="doc-controls-group">
+            <div class="doc-inline-field">
+              <label for="sheetSelect">Worksheets</label>
+              <select id="sheetSelect" class="field-select"></select>
+            </div>
+            <div class="doc-inline-field">
+              <label for="paperSizeSelect">Paper</label>
+              <select id="paperSizeSelect" class="field-select">
+                <option value="a4" selected>A4</option>
+                <option value="letter">US Letter</option>
+              </select>
+            </div>
+            <div class="doc-inline-field">
+              <label for="orientationSelect">Orientation</label>
+              <select id="orientationSelect" class="field-select">
+                <option value="landscape" selected>Landscape</option>
+                <option value="portrait">Portrait</option>
+              </select>
+            </div>
+          </div>
+          <div class="doc-controls-group">
+            <button type="button" class="btn-primary" id="exportPdfBtn">Convert to PDF</button>
+          </div>
+        </div>
+
+        <div class="doc-pane-card">
+          <div class="doc-pane-head">
+            <h3>Worksheet Data Preview</h3>
+            <span class="doc-file-meta" id="previewStatsLabel">0 rows</span>
+          </div>
+          <div class="doc-table-scroll" id="previewTableWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Convert Excel to PDF</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload Workbook:</strong> Drop your `.xlsx` or `.xls` spreadsheet into the workspace.</li>
+          <li><strong>Configure Layout:</strong> Choose one worksheet or all sheets, paper size, and Landscape/Portrait orientation.</li>
+          <li><strong>Download PDF:</strong> Export selectable multi-page PDF tables instantly.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Financial Data Stays Private</h3>
+        <p>Budgets, invoices, and payroll sheets remain strictly inside your browser memory with zero third-party server processing.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Excel to PDF Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Excel to PDF converts Excel spreadsheets (.xlsx, .xls, and .xlsm) into clean, multi-page vector PDF tables using SheetJS, jsPDF, and jsPDF-AutoTable inside your browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I convert an Excel workbook to PDF online?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Upload your .xlsx or .xls file (up to 50 MB), choose All Worksheets or a specific tab, select A4 or US Letter paper and Landscape or Portrait orientation, preview the table, and click Convert to PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Does Excel to PDF render selectable vector text instead of blurry screenshots?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, jsPDF-AutoTable draws crisp vector cell borders, bold header rows, wrapped text, and tabular data so numbers and labels remain razor-sharp and copyable in any PDF viewer.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Can I export every worksheet in a multi-tab Excel workbook into one PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Yes, leaving the Worksheets dropdown on All Worksheets exports each non-empty sheet sequentially with its sheet name heading across the generated PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Which Excel formats are accepted by Excel to PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>The converter supports OpenXML .xlsx and .xlsm files as well as legacy binary .xls workbooks parsed locally via SheetJS up to 50 MB.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>What orientation works best for wide spreadsheets with many columns?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Landscape orientation is selected by default because wide spreadsheets with 6 or more columns fit cleaner with wider text wrapping on A4 or US Letter pages.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Are financial or payroll spreadsheets uploaded to a server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, workbook parsing, HTML table previewing, and jsPDF table generation execute strictly in your browser memory.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are Excel charts, conditional background colors, and VBA macros rendered in the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, client-side SheetJS community parsing extracts evaluated cell values cleanly as structured tables, so embedded Excel charts, sparklines, and macros are not rendered.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Why does a blank Excel sheet produce an alert on export?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Sheets containing zero non-empty cells are skipped cleanly; if all chosen tabs are empty, an alert prompts you to select a sheet containing cell data.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Can I inspect worksheet data before creating the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, the Worksheet Data Preview shows up to the first 100 rows alongside exact row and column counts before downloading.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/excel-to-pdf.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

@@ -59,7 +59,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Image to PDF Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Image to PDF converts JPG, JPEG, PNG, and WEBP images into a clean multi-page PDF inside your browser with full page layout, margin, orientation, and ordering controls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image formats can I combine into one PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tool accepts mixed batches of JPG, JPEG, PNG, and WEBP images—up to 50 files and 50 MB per image—and turns every image into a PDF page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reorder or rotate images before creating the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, drag and drop image cards into any sequence and rotate sideways photos cleanly before clicking Convert to PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which page sizes, orientations, and fit options are available?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose Page Size (such as A4, Letter, or Match Image), Portrait or Landscape orientation, Image Fit (Contain vs Cover), Page Margin, and Image Quality."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I save or verify my generated PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once built, click Download PDF Again or use Preview in New Tab to inspect every page directly in your browser's PDF viewer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are photos uploaded to Orbitstack servers to build the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, all image decoding, Canvas orientation adjustments, and pdf-lib/jsPDF assembly run 100% locally in browser memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Image to PDF stretch photos when placing them on A4 or Letter pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Contain fit maintains original image aspect ratio cleanly within chosen margins without distortion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add extra photos after uploading my first selection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, click + Add More to append additional JPG, PNG, or WEBP files (up to 50 images total) or Clear All to restart."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize the downloaded PDF filename?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, type your desired Output Filename before converting so the saved .pdf downloads ready for sharing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Image to PDF and Add Pages to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Image to PDF builds a new PDF strictly from images, whereas Add Pages to PDF lets you mix new images and blank pages into an existing multi-page PDF."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -241,28 +330,103 @@
       </ol>
     </article>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Which image formats are supported by Image to PDF?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Image to PDF Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">You can upload JPG, JPEG, PNG, and WEBP images—up to 50 files per PDF document, processed entirely inside your browser.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Image to PDF converts JPG, JPEG, PNG, and WEBP images into a clean multi-page PDF inside your browser with full page layout, margin, orientation, and ordering controls.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>How do I reorder or rotate images before creating the PDF?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Which image formats can I combine into one PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Drag any image thumbnail card to reorder pages, or use the quick move buttons on each card. Each card shows its live page number.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>The tool accepts mixed batches of JPG, JPEG, PNG, and WEBP images—up to 50 files and 50 MB per image—and turns every image into a PDF page.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are my images uploaded to any external server?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can I reorder or rotate images before creating the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. Image decoding, canvas rendering, and PDF generation via jsPDF run 100% locally on your device.</div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, drag and drop image cards into any sequence and rotate sideways photos cleanly before clicking Convert to PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Which page sizes, orientations, and fit options are available?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Choose Page Size (such as A4, Letter, or Match Image), Portrait or Landscape orientation, Image Fit (Contain vs Cover), Page Margin, and Image Quality.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>How can I save or verify my generated PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Once built, click Download PDF Again or use Preview in New Tab to inspect every page directly in your browser's PDF viewer.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are photos uploaded to Orbitstack servers to build the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, all image decoding, Canvas orientation adjustments, and pdf-lib/jsPDF assembly run 100% locally in browser memory.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Does Image to PDF stretch photos when placing them on A4 or Letter pages?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, Contain fit maintains original image aspect ratio cleanly within chosen margins without distortion.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Can I add extra photos after uploading my first selection?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Yes, click + Add More to append additional JPG, PNG, or WEBP files (up to 50 images total) or Clear All to restart.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I customize the downloaded PDF filename?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, type your desired Output Filename before converting so the saved .pdf downloads ready for sharing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>What is the difference between Image to PDF and Add Pages to PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Image to PDF builds a new PDF strictly from images, whereas Add Pages to PDF lets you mix new images and blank pages into an existing multi-page PDF.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -295,6 +459,7 @@
   <script src="../../../js/tools/pdf/image-to-pdf.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

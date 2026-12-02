@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare Word Documents (.docx) Online Free | Orbitstack Tools</title>
+
+  <meta name="description" content="Compare two Microsoft Word (.docx) documents side-by-side in your browser to highlight text additions, deletions, and edits privately with zero uploads.">
+  <meta name="keywords" content="Compare Word Documents, DOCX Diff, Word Document Comparison, Compare DOCX Online, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/compare-word-documents">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compare Word Documents (.docx) Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Upload two .docx files and inspect every added or removed line and word directly inside your browser.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/compare-word-documents">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Compare Word Documents",
+    "url": "https://tools.orbitstack.in/tools/document/compare-word-documents",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Compare text revisions across two Word (.docx) documents strictly inside your browser.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Compare Word Documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Compare Word Documents compares two Microsoft Word (.docx) files locally in your browser using JSZip, Mammoth.js, and jsdiff to highlight textual additions and removals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two versions of a Word document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload the Original Document (.docx) into pane A and the Revised Document (.docx) into pane B; once both load, Orbitstack automatically computes and highlights differences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I view differences line-by-line or word-by-word?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, switch Diff Granularity between Line-by-Line for paragraph/line shifts and Word-by-Word for inline word edits, and optionally toggle Ignore case."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if Track Changes was turned off when someone edited the Word file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because Compare Word Documents extracts full raw text from both .docx files via Mammoth.js and diffs them directly, it reveals textual edits even when Track Changes was never enabled."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Compare Word Documents track purely visual font, margin, or color changes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, comparisons operate cleanly at the extracted text level (with an honest notice on the page); spacing or styling tweaks that do not change words are not highlighted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export or copy the Word comparison results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use Copy Diff to copy the comparison text or Download Report (.txt) to save a formatted plain-text patch summary naming both compared files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are confidential legal agreements or resumes uploaded to compare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Mammoth text extraction and jsdiff calculations execute entirely in your browser tab without server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Word formats and file sizes are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both panes accept OpenXML .docx documents up to 50 MB each and reject legacy binary .doc files or empty/corrupted uploads cleanly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What statistics appear above the comparison diff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Color-coded badges report exact counts of added (+), removed (-), and unchanged lines or words."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare two plain texts without creating .docx files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Orbitstack Text Diff Checker (/tools/document/text-diff-checker) to paste strings or upload .txt/.md/.json files directly."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Compare Word Documents</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg>
+        </div>
+        <h1 class="tool-page-title">Compare Word <span class="gradient-text">Documents</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Upload original and revised `.docx` files to compare textual changes line-by-line or word-by-word in private.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="docAInput" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" style="display: none;">
+      <input type="file" id="docBInput" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-honesty-banner">
+        <strong>Text-Level Comparison:</strong> Extracts document text from both <code>.docx</code> files using Mammoth.js and computes highlighted diffs cleanly. Visual layout/font changes without text edits are not tracked client-side.
+      </div>
+
+      <div class="doc-split-grid">
+        <div class="doc-pane-card">
+          <div class="doc-pane-head">
+            <h3>Original Document (A)</h3>
+            <span class="doc-file-meta" id="docAMeta">No file loaded</span>
+          </div>
+          <div class="tool-dropzone" id="dropzoneA" tabindex="0" role="button" style="padding: 26px 16px;">
+            <p style="margin-bottom: 10px; font-weight: 600; color: var(--text-main);">Drop Original .DOCX</p>
+            <button type="button" class="btn-upload-action" id="chooseABtn">Select Original DOCX</button>
+          </div>
+        </div>
+
+        <div class="doc-pane-card">
+          <div class="doc-pane-head">
+            <h3>Revised Document (B)</h3>
+            <span class="doc-file-meta" id="docBMeta">No file loaded</span>
+          </div>
+          <div class="tool-dropzone" id="dropzoneB" tabindex="0" role="button" style="padding: 26px 16px;">
+            <p style="margin-bottom: 10px; font-weight: 600; color: var(--text-main);">Drop Revised .DOCX</p>
+            <button type="button" class="btn-upload-action" id="chooseBBtn">Select Revised DOCX</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="doc-controls-bar">
+        <div class="doc-controls-group">
+          <div class="doc-inline-field">
+            <label for="compareModeSelect">Diff Granularity</label>
+            <select id="compareModeSelect" class="field-select">
+              <option value="lines" selected>Line-by-Line</option>
+              <option value="words">Word-by-Word</option>
+            </select>
+          </div>
+          <label class="doc-inline-field" style="cursor: pointer;">
+            <input type="checkbox" id="ignoreCaseCheck">
+            <span>Ignore case</span>
+          </label>
+        </div>
+        <div class="doc-controls-group">
+          <button type="button" class="btn-outline-sm" id="copyReportBtn">Copy Diff</button>
+          <button type="button" class="btn-outline-sm" id="downloadReportBtn">Download Report (.txt)</button>
+          <button type="button" class="btn-primary" id="compareDocsBtn">Compare Documents</button>
+        </div>
+      </div>
+
+      <div id="compareResultWrap" style="display: none;">
+        <div class="doc-diff-stats">
+          <span class="diff-stat-pill is-added" id="statAdded">+0 added</span>
+          <span class="diff-stat-pill is-removed" id="statRemoved">-0 removed</span>
+          <span class="diff-stat-pill" id="statUnchanged">0 unchanged</span>
+        </div>
+        <div class="doc-diff-viewer" id="docDiffViewer"></div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Compare Two Word Files</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Load Original &amp; Revised DOCX:</strong> Upload Document A and Document B above.</li>
+          <li><strong>Select Granularity:</strong> Inspect paragraph/line shifts or exact word-level edits.</li>
+          <li><strong>Export Patch Notes:</strong> Download a plain-text diff summary for legal, academic, or editorial review.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Confidential Contract Review</h3>
+        <p>Unlike cloud document-diff sites, Orbitstack never transmits NDAs, agreements, or drafts over the network.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Compare Word Documents?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Compare Word Documents compares two Microsoft Word (.docx) files locally in your browser using JSZip, Mammoth.js, and jsdiff to highlight textual additions and removals.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I compare two versions of a Word document?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Upload the Original Document (.docx) into pane A and the Revised Document (.docx) into pane B; once both load, Orbitstack automatically computes and highlights differences.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can I view differences line-by-line or word-by-word?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, switch Diff Granularity between Line-by-Line for paragraph/line shifts and Word-by-Word for inline word edits, and optionally toggle Ignore case.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>What if Track Changes was turned off when someone edited the Word file?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Because Compare Word Documents extracts full raw text from both .docx files via Mammoth.js and diffs them directly, it reveals textual edits even when Track Changes was never enabled.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Does Compare Word Documents track purely visual font, margin, or color changes?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, comparisons operate cleanly at the extracted text level (with an honest notice on the page); spacing or styling tweaks that do not change words are not highlighted.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Can I export or copy the Word comparison results?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, use Copy Diff to copy the comparison text or Download Report (.txt) to save a formatted plain-text patch summary naming both compared files.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Are confidential legal agreements or resumes uploaded to compare?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, Mammoth text extraction and jsdiff calculations execute entirely in your browser tab without server uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Which Word formats and file sizes are supported?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Both panes accept OpenXML .docx documents up to 50 MB each and reject legacy binary .doc files or empty/corrupted uploads cleanly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>What statistics appear above the comparison diff?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Color-coded badges report exact counts of added (+), removed (-), and unchanged lines or words.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>How do I compare two plain texts without creating .docx files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Use Orbitstack Text Diff Checker (/tools/document/text-diff-checker) to paste strings or upload .txt/.md/.json files directly.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/7.0.0/diff.min.js"></script>
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/compare-word-documents.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

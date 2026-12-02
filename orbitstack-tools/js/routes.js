@@ -49,12 +49,31 @@
     { id: 'split-pdf', route: '/tools/split-pdf', file: '/html/tools/pdf/split-pdf.html', category: 'pdf' },
     { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/html/tools/pdf/rotate-pdf.html', category: 'pdf' },
     { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/html/tools/pdf/word-to-pdf.html', category: 'pdf' },
+    { id: 'add-pages-to-pdf', route: '/tools/pdf/add-pages-to-pdf', file: '/html/tools/pdf/add-pages-to-pdf.html', category: 'pdf' },
 
     // Developer & Productivity Tools
     { id: 'developer-tools', route: '/tools/developer-tools', file: '/html/tools/developer/developer-tools.html', category: 'developer' },
     { id: 'json-formatter', route: '/tools/json-formatter', file: '/html/tools/developer/json-formatter.html', category: 'developer' },
     { id: 'qr-code-generator', route: '/tools/qr-code-generator', file: '/html/tools/developer/qr-code-generator.html', category: 'developer' },
-    { id: 'word-counter', route: '/tools/word-counter', file: '/html/tools/developer/word-counter.html', category: 'developer' }
+    { id: 'word-counter', route: '/tools/word-counter', file: '/html/tools/developer/word-counter.html', category: 'developer' },
+
+    // Document Tools Category & Utilities (15)
+    { id: 'document-tools', route: '/document-tools', file: '/html/pages/document-tools.html', category: 'category' },
+    { id: 'merge-word-documents', route: '/tools/document/merge-word-documents', file: '/html/tools/document/merge-word-documents.html', category: 'document' },
+    { id: 'word-to-txt', route: '/tools/document/word-to-txt', file: '/html/tools/document/word-to-txt.html', category: 'document' },
+    { id: 'word-to-html', route: '/tools/document/word-to-html', file: '/html/tools/document/word-to-html.html', category: 'document' },
+    { id: 'excel-to-pdf', route: '/tools/document/excel-to-pdf', file: '/html/tools/document/excel-to-pdf.html', category: 'document' },
+    { id: 'csv-to-excel', route: '/tools/document/csv-to-excel', file: '/html/tools/document/csv-to-excel.html', category: 'document' },
+    { id: 'merge-excel-files', route: '/tools/document/merge-excel-files', file: '/html/tools/document/merge-excel-files.html', category: 'document' },
+    { id: 'powerpoint-to-pdf', route: '/tools/document/powerpoint-to-pdf', file: '/html/tools/document/powerpoint-to-pdf.html', category: 'document' },
+    { id: 'powerpoint-to-images', route: '/tools/document/powerpoint-to-images', file: '/html/tools/document/powerpoint-to-images.html', category: 'document' },
+    { id: 'merge-powerpoint', route: '/tools/document/merge-powerpoint', file: '/html/tools/document/merge-powerpoint.html', category: 'document' },
+    { id: 'text-diff-checker', route: '/tools/document/text-diff-checker', file: '/html/tools/document/text-diff-checker.html', category: 'document' },
+    { id: 'remove-duplicate-lines', route: '/tools/document/remove-duplicate-lines', file: '/html/tools/document/remove-duplicate-lines.html', category: 'document' },
+    { id: 'markdown-editor', route: '/tools/document/markdown-editor', file: '/html/tools/document/markdown-editor.html', category: 'document' },
+    { id: 'extract-images-from-word', route: '/tools/document/extract-images-from-word', file: '/html/tools/document/extract-images-from-word.html', category: 'document' },
+    { id: 'compare-word-documents', route: '/tools/document/compare-word-documents', file: '/html/tools/document/compare-word-documents.html', category: 'document' },
+    { id: 'document-metadata-viewer', route: '/tools/document/document-metadata-viewer', file: '/html/tools/document/document-metadata-viewer.html', category: 'document' }
   ];
 
   const byId = {};
@@ -70,7 +89,7 @@
     byAnyPath[legacyNoHtmlPrefix] = entry;
     byAnyPath[legacyNoHtmlPrefix.replace(/\.html$/i, '')] = entry;
 
-    if (entry.category === 'image' || entry.category === 'pdf' || entry.category === 'developer') {
+    if (entry.category === 'image' || entry.category === 'pdf' || entry.category === 'developer' || entry.category === 'document') {
       byAnyPath[`/tools/${entry.category}/${entry.id}`] = entry;
       byAnyPath[`/tools/${entry.category}/${entry.id}.html`] = entry;
     }
@@ -97,6 +116,11 @@
   }
   if (byId['json-formatter']) {
     byAnyPath['/json-validator'] = byId['json-formatter'];
+  }
+  if (byId['document-tools']) {
+    byId['pages/document-tools'] = byId['document-tools'];
+    byAnyPath['/tools/document-tools'] = byId['document-tools'];
+    byAnyPath['/document-tools.html'] = byId['document-tools'];
   }
 
   function isSubfolderHosted() {
@@ -145,7 +169,7 @@
 
     const physical = (entry ? entry.file : targetRoute).replace(/^\//, '');
     const p = (typeof window !== 'undefined' ? window.location.pathname : '/').replace(/\\/g, '/');
-    if (p.includes('/html/pages/legal/') || /\/html\/tools\/(image|pdf|developer)\//.test(p)) {
+    if (p.includes('/html/pages/legal/') || /\/html\/tools\/(image|pdf|developer|document)\//.test(p)) {
       return `../../../${physical}${q}`;
     }
     if (p.includes('/html/pages/')) {

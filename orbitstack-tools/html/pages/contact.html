@@ -20,7 +20,96 @@
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/navbar.css">
   <link rel="stylesheet" href="../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../css/faq.css">
   <link rel="stylesheet" href="../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I contact the Orbitstack Tools team?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can contact Orbitstack Tools directly via email at contact@orbitstack.in. That inbox handles general questions, bug reports, accessibility notes, privacy inquiries, and copyright notices directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a broken tool or conversion error?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Email contact@orbitstack.in with the exact tool name or URL, your operating system and browser (such as Chrome or Safari), the file type you uploaded, and the exact error alert shown on screen so the issue can be investigated accurately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can users suggest new tools or features for Orbitstack Tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, feature requests and new browser utility suggestions are welcome via contact@orbitstack.in. Briefly outline the file formats involved, the output you need, and any workflow pain points you are trying to solve."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What information should I include in a technical support request?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include four helpful details: (1) the page URL of the tool, (2) your browser and device type, (3) file extension and approximate byte size, and (4) the visible error message or unexpected output behavior—avoid sending confidential documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I attach confidential or sensitive files to support emails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, never email private contracts, identity documents, passwords, or sensitive spreadsheets unless necessary. Because Orbitstack tools run locally in your browser, describing the file structure or creating a sanitized dummy test file is safer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Orbitstack handle partnership or business enquiries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Business, developer, or collaboration inquiries can be sent directly to contact@orbitstack.in or reviewed alongside developer information on https://orbitstack.in/."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Contact page promise a fixed support response time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Tools does not publish a guaranteed SLA or fixed response timeframe on its Contact page, as support is handled directly by developer Deepak Choudhary via contact@orbitstack.in alongside platform maintenance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a web contact form or third-party ticketing portal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Orbitstack Tools intentionally uses a direct mailto link to contact@orbitstack.in rather than an embedded third-party tracking form, keeping contact simple without extra scripts or cookies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Orbitstack handle privacy when you send an email inquiry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you email contact@orbitstack.in, your message is handled purely for replying to and resolving your inquiry, bug report, accessibility question, or copyright notice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I find self-service troubleshooting before writing an email?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visit the Orbitstack Help Center (/help) first for immediate answers on 50 MB and 100 MB file limits, JPG transparency backgrounds, encrypted PDF restrictions, and .docx versus legacy .doc conversion steps."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../js/routes.js"></script>
 </head>
 <body>
@@ -59,12 +148,113 @@
         </div>
       </section>
     
+
+    <section class="orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Direct answers grounded in Orbitstack Tools platform features and published policies.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>How can I contact the Orbitstack Tools team?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>You can contact Orbitstack Tools directly via email at contact@orbitstack.in. That inbox handles general questions, bug reports, accessibility notes, privacy inquiries, and copyright notices directly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I report a broken tool or conversion error?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Email contact@orbitstack.in with the exact tool name or URL, your operating system and browser (such as Chrome or Safari), the file type you uploaded, and the exact error alert shown on screen so the issue can be investigated accurately.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can users suggest new tools or features for Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, feature requests and new browser utility suggestions are welcome via contact@orbitstack.in. Briefly outline the file formats involved, the output you need, and any workflow pain points you are trying to solve.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>What information should I include in a technical support request?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Include four helpful details: (1) the page URL of the tool, (2) your browser and device type, (3) file extension and approximate byte size, and (4) the visible error message or unexpected output behavior—avoid sending confidential documents.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Should I attach confidential or sensitive files to support emails?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, never email private contracts, identity documents, passwords, or sensitive spreadsheets unless necessary. Because Orbitstack tools run locally in your browser, describing the file structure or creating a sanitized dummy test file is safer.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>How does Orbitstack handle partnership or business enquiries?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Business, developer, or collaboration inquiries can be sent directly to contact@orbitstack.in or reviewed alongside developer information on https://orbitstack.in/.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Does the Contact page promise a fixed support response time?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Orbitstack Tools does not publish a guaranteed SLA or fixed response timeframe on its Contact page, as support is handled directly by developer Deepak Choudhary via contact@orbitstack.in alongside platform maintenance.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Is there a web contact form or third-party ticketing portal?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, Orbitstack Tools intentionally uses a direct mailto link to contact@orbitstack.in rather than an embedded third-party tracking form, keeping contact simple without extra scripts or cookies.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>How does Orbitstack handle privacy when you send an email inquiry?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>When you email contact@orbitstack.in, your message is handled purely for replying to and resolving your inquiry, bug report, accessibility question, or copyright notice.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Where can I find self-service troubleshooting before writing an email?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Visit the Orbitstack Help Center (/help) first for immediate answers on 50 MB and 100 MB file limits, JPG transparency backgrounds, encrypted PDF restrictions, and .docx versus legacy .doc conversion steps.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
 
   <script src="../../js/tools-data.js"></script>
   <script src="../../js/search.js"></script>
+  <script src="../../js/faq.js"></script>
   <script src="../../js/footer.js"></script>
 </body>
 </html>

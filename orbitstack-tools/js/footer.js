@@ -32,6 +32,7 @@
   ].forEach((id) => {
     FALLBACK_ROUTES[id] = `/tools/${id}`;
   });
+  FALLBACK_ROUTES['add-pages-to-pdf'] = '/tools/pdf/add-pages-to-pdf';
 
   function routeHref(idOrRoute, query = '') {
     const r = window.OrbitstackRoutes;
@@ -154,6 +155,7 @@
               <li><a href="${routeHref('jpg-to-pdf')}"><span>JPG to PDF</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('rotate-pdf')}"><span>Rotate PDF</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('word-to-pdf')}"><span>Word to PDF</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('add-pages-to-pdf')}"><span>Add Pages to PDF</span><span class="chevron">&rsaquo;</span></a></li>
             </ul>
           </div>
 
@@ -169,13 +171,14 @@
               <svg class="footer-col-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <ul class="footer-nav-list">
+              <li><a href="${routeHref('document-tools')}"><span>Document Tools</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('merge-word-documents')}"><span>Merge Word Docs</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('excel-to-pdf')}"><span>Excel to PDF</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('powerpoint-to-pdf')}"><span>PowerPoint to PDF</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('markdown-editor')}"><span>Markdown Editor</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('developer-tools')}"><span>Developer Tools</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('about')}"><span>About Us</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('contact')}"><span>Contact Us</span><span class="chevron">&rsaquo;</span></a></li>
-              <li><a href="${routeHref('all-tools')}"><span>Our Products</span><span class="chevron">&rsaquo;</span></a></li>
-              <li><a href="${routeHref('developer-tools')}"><span>Developer Tools</span><span class="chevron">&rsaquo;</span></a></li>
-              <li><a href="https://orbitstack.in/" target="_blank" rel="noopener noreferrer"><span>About the Developer</span><span class="chevron">&rsaquo;</span></a></li>
-              <li><a href="${routeHref('all-tools', 'category=developer')}"><span>Productivity Suite</span><span class="chevron">&rsaquo;</span></a></li>
-              <li><a href="${routeHref('json-formatter')}"><span>JSON Formatter</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('help')}"><span>Help Center</span><span class="chevron">&rsaquo;</span></a></li>
             </ul>
           </div>

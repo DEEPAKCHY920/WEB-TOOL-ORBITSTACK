@@ -59,7 +59,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack JPG to PDF Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack JPG to PDF is a fast browser converter tailored for combining .jpg and .jpeg photographs, receipts, and camera scans into a structured multi-page PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JPG to PDF accept both .jpg and .jpeg file extensions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, both .jpg and .jpeg extensions are accepted seamlessly up to 50 files per batch and 50 MB per file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I adjust page size, margins, orientation, and image quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, configure Page Size, Portrait or Landscape orientation, Image Fit, Page Margin, Image Quality slider, and custom Output Filename before exporting."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I fix sideways phone photos before generating the PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each uploaded JPG preview card lets you rotate or reorder items via drag-and-drop so every receipt or scan faces upright in sequence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are personal ID scans or receipts sent online in JPG to PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, JPG bytes are processed entirely on your own device in JavaScript with zero server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I preview the generated PDF before keeping it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the result panel provides both Download PDF Again and Preview in New Tab to review layout and margins instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add more JPGs to the queue after starting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use + Add More to queue extra JPG/JPEG files up to the 50-file workspace limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if some of my scans are PNG or WEBP instead of JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use Orbitstack Image to PDF (/tools/image-to-pdf) if your batch mixes JPG with PNG or WEBP files cleanly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JPG to PDF re-compress images if I lower Image Quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adjusting the Image Quality setting lets you balance crystal-clear scan legibility against smaller overall PDF megabytes for email attachments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JPG to PDF work on Android and iOS mobile browsers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, select camera photos straight from your mobile gallery and save the merged PDF directly to your phone's storage."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -241,28 +330,103 @@
       </ol>
     </article>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Does this tool accept both .jpg and .jpeg extensions?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack JPG to PDF Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Both <code>.jpg</code> and <code>.jpeg</code> files are supported, up to 50 photos per PDF. If you need PNG or WEBP support, try our <a href="/tools/image-to-pdf">Image to PDF</a> tool.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack JPG to PDF is a fast browser converter tailored for combining .jpg and .jpeg photographs, receipts, and camera scans into a structured multi-page PDF.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>How do I reorder or rotate images before creating the PDF?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Does JPG to PDF accept both .jpg and .jpeg file extensions?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Drag any image thumbnail card to reorder pages, or use the quick move buttons on each card. Each card shows its live page number.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Yes, both .jpg and .jpeg extensions are accepted seamlessly up to 50 files per batch and 50 MB per file.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are my images uploaded to any external server?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can I adjust page size, margins, orientation, and image quality?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. Image decoding, canvas rendering, and PDF generation via jsPDF run 100% locally on your device.</div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, configure Page Size, Portrait or Landscape orientation, Image Fit, Page Margin, Image Quality slider, and custom Output Filename before exporting.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How do I fix sideways phone photos before generating the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Each uploaded JPG preview card lets you rotate or reorder items via drag-and-drop so every receipt or scan faces upright in sequence.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Are personal ID scans or receipts sent online in JPG to PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, JPG bytes are processed entirely on your own device in JavaScript with zero server uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Can I preview the generated PDF before keeping it?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, the result panel provides both Download PDF Again and Preview in New Tab to review layout and margins instantly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I add more JPGs to the queue after starting?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, use + Add More to queue extra JPG/JPEG files up to the 50-file workspace limit.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>What if some of my scans are PNG or WEBP instead of JPG?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Use Orbitstack Image to PDF (/tools/image-to-pdf) if your batch mixes JPG with PNG or WEBP files cleanly.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Does JPG to PDF re-compress images if I lower Image Quality?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Adjusting the Image Quality setting lets you balance crystal-clear scan legibility against smaller overall PDF megabytes for email attachments.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Does JPG to PDF work on Android and iOS mobile browsers?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, select camera photos straight from your mobile gallery and save the merged PDF directly to your phone's storage.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -295,6 +459,7 @@
   <script src="../../../js/tools/pdf/image-to-pdf.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

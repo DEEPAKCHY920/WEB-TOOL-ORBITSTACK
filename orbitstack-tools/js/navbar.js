@@ -41,6 +41,17 @@
   ].forEach((id) => {
     FALLBACK_ROUTES[id] = '/tools/' + id;
   });
+  FALLBACK_ROUTES['all-tools'] = '/tools/all-tools';
+  FALLBACK_ROUTES['document-tools'] = '/document-tools';
+  FALLBACK_ROUTES['add-pages-to-pdf'] = '/tools/pdf/add-pages-to-pdf';
+  [
+    'merge-word-documents', 'word-to-txt', 'word-to-html', 'excel-to-pdf', 'csv-to-excel',
+    'merge-excel-files', 'powerpoint-to-pdf', 'powerpoint-to-images', 'merge-powerpoint',
+    'text-diff-checker', 'remove-duplicate-lines', 'markdown-editor',
+    'extract-images-from-word', 'compare-word-documents', 'document-metadata-viewer'
+  ].forEach((id) => {
+    FALLBACK_ROUTES[id] = '/tools/document/' + id;
+  });
 
   function routesLib() {
     return window.OrbitstackRoutes || null;
@@ -89,14 +100,16 @@
     p = p.replace(/^\/pages\/(?:categories\/)?all-tools$/, '/tools/all-tools');
     p = p.replace(/^\/pages\/legal\/([^/]+)$/, '/$1');
     p = p.replace(/^\/pages\/(about|contact|help)$/, '/$1');
-    p = p.replace(/^\/tools\/(image|pdf|developer)\/([^/]+)$/, '/tools/$2');
+    if (p !== '/tools/pdf/add-pages-to-pdf' && !p.startsWith('/tools/document/')) {
+      p = p.replace(/^\/tools\/(image|pdf|developer|document)\/([^/]+)$/, '/tools/$2');
+    }
     return p;
   }
 
   function logoSrc() {
     if (isLocalSubfolder()) {
       const p = (window.location.pathname || '/').replace(/\\/g, '/');
-      if (p.includes('/html/pages/legal/') || /\/html\/tools\/(image|pdf|developer)\//.test(p)) {
+      if (p.includes('/html/pages/legal/') || /\/html\/tools\/(image|pdf|developer|document)\//.test(p)) {
         return '../../../assets/logo/logo.svg';
       }
       if (p.includes('/html/pages/')) return '../../assets/logo/logo.svg';
@@ -146,7 +159,36 @@
     { id: 'rotate-pdf', title: 'Rotate PDF', desc: 'Fix page orientation permanently',
       icon: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
     { id: 'word-to-pdf', title: 'Word to PDF', desc: 'Convert DOCX documents to PDF',
-      icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' }
+      icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+    { id: 'add-pages-to-pdf', title: 'Add Pages to PDF', desc: 'Insert images, blank or PDF pages', isNew: true,
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>' }
+  ];
+
+  const DOCUMENT_TOOLS = [
+    { id: 'merge-word-documents', title: 'Merge Word Docs', desc: 'Combine DOCX files cleanly', isNew: true,
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>' },
+    { id: 'word-to-txt', title: 'Word to TXT', desc: 'Extract plain text from DOCX',
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/>' },
+    { id: 'word-to-html', title: 'Word to HTML', desc: 'Convert DOCX to clean HTML',
+      icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+    { id: 'excel-to-pdf', title: 'Excel to PDF', desc: 'Convert XLSX sheets to PDF', popular: true,
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8"/><path d="M16 8l-8 8"/>' },
+    { id: 'csv-to-excel', title: 'CSV to Excel', desc: 'Convert CSV into XLSX format',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/>' },
+    { id: 'merge-excel-files', title: 'Merge Excel Files', desc: 'Combine XLSX workbooks cleanly',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/>' },
+    { id: 'powerpoint-to-pdf', title: 'PowerPoint to PDF', desc: 'Export PPTX decks to PDF',
+      icon: '<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/>' },
+    { id: 'powerpoint-to-images', title: 'PPT to Images', desc: 'Export PPTX slides as PNG/JPG',
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>' },
+    { id: 'merge-powerpoint', title: 'Merge PowerPoint', desc: 'Combine multiple PPTX decks',
+      icon: '<rect x="2" y="4" width="20" height="14" rx="2"/><line x1="12" y1="8" x2="12" y2="14"/>' },
+    { id: 'markdown-editor', title: 'Markdown Editor', desc: 'Live MD preview + HTML/PDF', popular: true,
+      icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' },
+    { id: 'text-diff-checker', title: 'Text Diff Checker', desc: 'Compare texts side-by-side',
+      icon: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>' },
+    { id: 'document-metadata-viewer', title: 'Metadata Viewer', desc: 'Inspect DOCX, XLSX, PPTX & PDF',
+      icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/>' }
   ];
 
   const ARROW_SVG = '<svg class="arrow" viewBox="0 0 24 24" fill="none"><polyline points="6 9 12 15 18 9"/></svg>';
@@ -158,7 +200,7 @@
           <div class="dropdown-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${t.icon}</svg></div>
           <div class="dropdown-item-text"><span class="dropdown-item-title">${t.title}</span><span class="dropdown-item-desc">${t.desc}</span></div>
         </div>
-        ${t.popular ? '<span class="dropdown-badge badge-popular">Popular</span>' : ''}
+        ${t.popular ? '<span class="dropdown-badge badge-popular">Popular</span>' : (t.isNew ? '<span class="dropdown-badge badge-new">New</span>' : '')}
       </a>`;
   }
 
@@ -172,7 +214,7 @@
           <div class="dropdown-header-label">${headerLabel}</div>
           <div class="dropdown-grid">${tools.map(dropdownItemMarkup).join('')}</div>
           <div class="dropdown-footer-action">
-            <a href="${hrefFor('all-tools', 'category=' + category)}" class="dropdown-footer-link" role="menuitem">
+            <a href="${category === 'document' ? hrefFor('document-tools') : hrefFor('all-tools', 'category=' + category)}" class="dropdown-footer-link" role="menuitem">
               <span>${footerText}</span><span>&rarr;</span>
             </a>
           </div>
@@ -194,6 +236,7 @@
             <li class="nav-item"><a href="${hrefFor('all-tools')}" class="nav-link">All Tools</a></li>
             ${dropdownMarkup('imageTools', 'Image Tools', 'Image Processing Utilities', IMAGE_TOOLS, 'image', 'Explore All Image Tools')}
             ${dropdownMarkup('pdfTools', 'PDF Tools', 'PDF Document Suite', PDF_TOOLS, 'pdf', 'Explore All PDF Tools')}
+            ${dropdownMarkup('documentTools', 'Document Tools', 'Word, Excel, PPT &amp; Text Tools', DOCUMENT_TOOLS, 'document', 'Explore All 15 Document Tools')}
             <li class="nav-item"><a href="${hrefFor('developer-tools')}" class="nav-link">Developer Tools</a></li>
             <li class="nav-item"><a href="${hrefFor('about')}" class="nav-link">About</a></li>
             <li class="nav-item"><a href="${hrefFor('contact')}" class="nav-link">Contact</a></li>
@@ -230,7 +273,7 @@
         </button>
         <div class="mobile-accordion-content">
           ${tools.map((t) => `<a href="${hrefFor(t.id)}" class="mobile-sub-link">${t.title}</a>`).join('')}
-          <a href="${hrefFor('all-tools', 'category=' + category)}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">${footerText} &rarr;</a>
+          <a href="${category === 'document' ? hrefFor('document-tools') : hrefFor('all-tools', 'category=' + category)}" class="mobile-sub-link" style="color: var(--primary); font-weight: 600;">${footerText} &rarr;</a>
         </div>
       </li>`;
   }
@@ -251,6 +294,7 @@
             <li><a href="${hrefFor('all-tools')}" class="mobile-nav-link">All Tools</a></li>
             ${mobileAccordionMarkup('Image Tools', IMAGE_TOOLS, 'image', 'All Image Tools')}
             ${mobileAccordionMarkup('PDF Tools', PDF_TOOLS, 'pdf', 'All PDF Tools')}
+            ${mobileAccordionMarkup('Document Tools', DOCUMENT_TOOLS, 'document', 'All 15 Document Tools')}
             <li><a href="${hrefFor('developer-tools')}" class="mobile-nav-link">Developer Tools</a></li>
             <li><a href="${hrefFor('about')}" class="mobile-nav-link">About</a></li>
             <li><a href="${hrefFor('contact')}" class="mobile-nav-link">Contact</a></li>

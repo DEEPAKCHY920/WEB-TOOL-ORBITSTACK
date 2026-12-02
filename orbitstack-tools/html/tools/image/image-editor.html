@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What can you do with Orbitstack Image Editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Image Editor is a browser-based photo workspace featuring real-time Brightness, Contrast, Saturation, Blur, and filter adjustments alongside 90-degree rotation, horizontal/vertical flips, interactive cropping, Undo/Redo, and export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I edit and export an image in Image Editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload a JPG, JPEG, PNG, or WEBP file (up to 50 MB), tweak sliders or apply crop and orientation tools, inspect the live Canvas preview, select your output format, and click Export Edited Image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Image Editor include Undo, Redo, and Reset All?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Undo and Redo buttons let you step cleanly backward or forward through edits, while Reset All restores the photo back to its original uploaded state."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Crop mode inside Image Editor work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Crop to activate the selection rectangle on the image canvas, adjust your framing, then click Apply Crop to commit the cut or Cancel Crop to return without cropping."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which export formats can I save from Image Editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can export finished edits as PNG, JPG, or WEBP files directly to your browser downloads folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are edits processed non-destructively while previewing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, original decoded image data stays intact in browser memory while sliders and transforms render live on the display canvas until you export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are edited photos ever sent to an external backend server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Canvas filter rendering, cropping, and encoding run completely inside your browser tab without server uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rotate or mirror a photo alongside brightness adjustments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, -90°, +90°, Flip H, and Flip V buttons combine cleanly with color sliders and filters in the same editing session."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Image Editor work offline or on mobile screens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, controls reflow cleanly for touchscreens, and once the page loads no backend server connection is needed during editing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What features are outside the scope of this lightweight Image Editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multi-layer PSD editing, vector brush paths, and AI object removal are not included; Image Editor focuses on fast single-layer adjustments, transforms, cropping, and clean exports up to 50 MB."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -217,21 +306,103 @@
       </div>
     </section>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Can I undo or reset edits before downloading?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What can you do with Orbitstack Image Editor?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Orbitstack tracks an Undo/Redo history stack across brightness, contrast, saturation, blur, rotation, flip, and crop operations, alongside a 1-click Reset All button.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Image Editor is a browser-based photo workspace featuring real-time Brightness, Contrast, Saturation, Blur, and filter adjustments alongside 90-degree rotation, horizontal/vertical flips, interactive cropping, Undo/Redo, and export.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Which output formats can I export from Image Editor?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I edit and export an image in Image Editor?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">You can export directly as PNG, JPG, or WEBP with customizable quality—100% locally in your browser.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Upload a JPG, JPEG, PNG, or WEBP file (up to 50 MB), tweak sliders or apply crop and orientation tools, inspect the live Canvas preview, select your output format, and click Export Edited Image.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Does Image Editor include Undo, Redo, and Reset All?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, Undo and Redo buttons let you step cleanly backward or forward through edits, while Reset All restores the photo back to its original uploaded state.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How does the Crop mode inside Image Editor work?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Click Crop to activate the selection rectangle on the image canvas, adjust your framing, then click Apply Crop to commit the cut or Cancel Crop to return without cropping.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Which export formats can I save from Image Editor?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>You can export finished edits as PNG, JPG, or WEBP files directly to your browser downloads folder.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are edits processed non-destructively while previewing?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, original decoded image data stays intact in browser memory while sliders and transforms render live on the display canvas until you export.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Are edited photos ever sent to an external backend server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, Canvas filter rendering, cropping, and encoding run completely inside your browser tab without server uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Can I rotate or mirror a photo alongside brightness adjustments?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Yes, -90°, +90°, Flip H, and Flip V buttons combine cleanly with color sliders and filters in the same editing session.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Does Image Editor work offline or on mobile screens?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, controls reflow cleanly for touchscreens, and once the page loads no backend server connection is needed during editing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>What features are outside the scope of this lightweight Image Editor?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Multi-layer PSD editing, vector brush paths, and AI object removal are not included; Image Editor focuses on fast single-layer adjustments, transforms, cropping, and clean exports up to 50 MB.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -243,6 +414,7 @@
   <script src="../../../js/tools/image/image-editor.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

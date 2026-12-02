@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Metadata Viewer - Inspect DOCX, XLSX, PPTX &amp; PDF Info | Orbitstack Tools</title>
+
+  <meta name="description" content="Inspect embedded document properties, author, creator software, creation timestamps, word/page/slide counts for DOCX, XLSX, PPTX, PDF, and text files offline.">
+  <meta name="keywords" content="Document Metadata Viewer, DOCX Metadata, PDF Metadata Inspector, XLSX Properties, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/document-metadata-viewer">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Document Metadata Viewer - Inspect DOCX, XLSX, PPTX &amp; PDF Info | Orbitstack Tools">
+  <meta property="og:description" content="View real internal document metadata properties offline inside your browser without uploading files.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/document-metadata-viewer">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Document Metadata Viewer",
+    "url": "https://tools.orbitstack.in/tools/document/document-metadata-viewer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Inspect real internal document properties for DOCX, XLSX, PPTX, PDF, TXT, MD, and CSV locally.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Document Metadata Viewer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Document Metadata Viewer inspects real internal properties, author names, creator software, timestamps, page/word/slide counts, and text metrics across DOCX, XLSX, PPTX, PDF, TXT, MD, and CSV files offline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it extract metadata from Word, Excel, and PowerPoint files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using JSZip and DOMParser, the viewer reads internal docProps/core.xml and docProps/app.xml parts inside .docx, .xlsx, and .pptx archives alongside media and archive entry counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which PDF metadata fields can Document Metadata Viewer inspect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Powered by pdf-lib (with ignoreEncryption: true for metadata reads), it extracts Title, Author, Subject, Keywords, Creator, Producer, Creation Date, Modification Date, Page Count, first page dimensions in points, and encryption status."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some metadata fields labeled Unavailable (not present in file)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many apps omit optional fields like Author, Keywords, or Company when generating documents; Orbitstack strictly reports real stored properties and never fabricates missing metadata."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What metrics are shown when inspecting TXT, MD, or CSV files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For plain-text files, the viewer reports UTF-8 BOM presence, line count, word count, character count, and line ending format (CRLF Windows vs LF Unix)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the inspected document properties as JSON?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, click Copy JSON to copy the structured metadata report or Download JSON to save a .json file containing all discovered properties and nulls for absent fields."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Document Metadata Viewer edit or strip metadata from files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, the viewer performs strictly read-only inspection without modifying or overwriting your source file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are sensitive documents uploaded when viewing metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, archive XML parsing, pdf-lib dictionary inspection, and text counting run 100% locally in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which file formats and size limits apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Supports .docx, .xlsx, .pptx, .pdf, .txt, .md, and .csv files; Office archives enforce the 50 MB check and invalid/empty files display clear error alerts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why check metadata before sharing a PDF or DOCX publicly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hidden document properties often contain internal author usernames, company names, or revision counts you may want to verify before distributing files externally."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Document Metadata Viewer</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </div>
+        <h1 class="tool-page-title">Document <span class="gradient-text">Metadata Viewer</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Inspect embedded properties, author names, creator software, timestamps, and structure across DOCX, XLSX, PPTX, PDF, and plain text files.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="metaFileInput" accept=".docx,.xlsx,.pptx,.pdf,.txt,.md,.csv" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-honesty-banner">
+        <strong>Accurate Inspection:</strong> Only real properties stored inside your file are displayed. Missing fields are clearly labeled as <em>Unavailable (not present in file)</em> rather than guessed.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload document file to inspect metadata">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop DOCX, XLSX, PPTX, PDF, TXT, MD, or CSV</h3>
+        <p>Reads OpenXML docProps XML, PDF document dictionaries, and text file metrics privately</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select Document File</button>
+      </div>
+
+      <div id="metaResultsWrap" style="display: none;">
+        <div class="doc-file-bar">
+          <div class="doc-file-bar-info">
+            <span class="doc-file-badge" id="metaFormatBadge">DOC</span>
+            <div style="min-width: 0;">
+              <div class="doc-file-title" id="metaFileName">file.docx</div>
+              <div class="doc-file-meta" id="metaFileSummary">0 KB</div>
+            </div>
+          </div>
+          <div class="doc-controls-group">
+            <button type="button" class="btn-outline-sm" id="copyJsonBtn">Copy JSON</button>
+            <button type="button" class="btn-outline-sm" id="downloadJsonBtn">Download JSON</button>
+            <button type="button" class="btn-primary" id="inspectAnotherBtn">Inspect Another</button>
+          </div>
+        </div>
+
+        <div class="doc-table-scroll">
+          <table class="doc-data-table" id="metaTable">
+            <thead>
+              <tr>
+                <th style="width: 32%;">Property</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="metaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>Supported Metadata Sources</h3>
+        <ol class="guide-steps-list">
+          <li><strong>DOCX / XLSX / PPTX:</strong> Parses internal <code>docProps/core.xml</code> and <code>docProps/app.xml</code> archives.</li>
+          <li><strong>PDF:</strong> Inspects PDF info dictionary (Title, Author, Creator, Producer, CreationDate, ModDate, Page count).</li>
+          <li><strong>TXT / MD / CSV:</strong> Reports exact byte size, line count, word count, character count, and UTF-8 BOM status.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Why Check Document Metadata?</h3>
+        <p>Before publishing PDFs or sharing Word/Excel files externally, inspect hidden author names, company properties, revision counts, and creating software locally.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Document Metadata Viewer?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Document Metadata Viewer inspects real internal properties, author names, creator software, timestamps, page/word/slide counts, and text metrics across DOCX, XLSX, PPTX, PDF, TXT, MD, and CSV files offline.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How does it extract metadata from Word, Excel, and PowerPoint files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Using JSZip and DOMParser, the viewer reads internal docProps/core.xml and docProps/app.xml parts inside .docx, .xlsx, and .pptx archives alongside media and archive entry counts.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Which PDF metadata fields can Document Metadata Viewer inspect?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Powered by pdf-lib (with ignoreEncryption: true for metadata reads), it extracts Title, Author, Subject, Keywords, Creator, Producer, Creation Date, Modification Date, Page Count, first page dimensions in points, and encryption status.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Why are some metadata fields labeled Unavailable (not present in file)?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Many apps omit optional fields like Author, Keywords, or Company when generating documents; Orbitstack strictly reports real stored properties and never fabricates missing metadata.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What metrics are shown when inspecting TXT, MD, or CSV files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>For plain-text files, the viewer reports UTF-8 BOM presence, line count, word count, character count, and line ending format (CRLF Windows vs LF Unix).</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Can I export the inspected document properties as JSON?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, click Copy JSON to copy the structured metadata report or Download JSON to save a .json file containing all discovered properties and nulls for absent fields.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Does Document Metadata Viewer edit or strip metadata from files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, the viewer performs strictly read-only inspection without modifying or overwriting your source file.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are sensitive documents uploaded when viewing metadata?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, archive XML parsing, pdf-lib dictionary inspection, and text counting run 100% locally in your browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Which file formats and size limits apply?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Supports .docx, .xlsx, .pptx, .pdf, .txt, .md, and .csv files; Office archives enforce the 50 MB check and invalid/empty files display clear error alerts.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Why check metadata before sharing a PDF or DOCX publicly?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Hidden document properties often contain internal author usernames, company names, or revision counts you may want to verify before distributing files externally.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/document-metadata-viewer.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Rotate PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Rotate PDF permanently fixes upside-down or sideways PDF pages by updating native PDF page rotation metadata client-side with pdf-lib and PDF.js previews."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I rotate individual pages instead of rotating the entire PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can preview every page thumbnail and apply per-page rotations or use the global 90° Left, 90° Right, 180° Flip, and Reset Angles controls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will rotating a PDF degrade text sharpness or image resolution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, pdf-lib adjusts the lossless PDF page rotation property without re-encoding or rasterizing embedded text, fonts, or graphics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I save the permanently rotated PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adjust your page angles visually on the thumbnails, click Save Rotated PDF, and click Download Rotated PDF so any PDF viewer opens pages upright permanently."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum PDF size allowed in Rotate PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rotate PDF accepts unencrypted PDFs up to 100 MB inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are scanned forms or tax documents uploaded to rotate them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, PDF.js thumbnail rendering and pdf-lib rotation happen 100% inside local browser memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I undo or reset page rotation angles before downloading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, click Reset Angles anytime to restore all pages back to their original orientation before saving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did some PDF viewers show my rotated file correctly while Windows Preview looked cached?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rotate PDF saves true PDF /Rotate metadata inside the exported file; ensure you open the newly downloaded rotated PDF rather than the unmodified original."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reorder or delete pages in Rotate PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rotate PDF focuses purely on permanent rotation; to reorder, delete, or add pages to a PDF, use Add Pages to PDF or Split PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I upload a password-locked PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Encrypted PDFs are blocked cleanly with an alert; unlock the PDF before rotating pages permanently."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -187,28 +276,103 @@
       </div>
     </section>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Can I rotate individual pages instead of the whole PDF?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Rotate PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Each rendered page card includes dedicated Left (-90°), Right (+90°), and 180° buttons alongside a live orientation badge so you can fix sideways scans individually or bulk-rotate all pages.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Rotate PDF permanently fixes upside-down or sideways PDF pages by updating native PDF page rotation metadata client-side with pdf-lib and PDF.js previews.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Will rotating a PDF degrade text or image resolution?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Can I rotate individual pages instead of rotating the entire PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. Rotation writes clean page matrix angles natively in <code>pdf-lib</code> without rasterizing pages, keeping fonts, links, and vector illustrations sharp.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Yes, you can preview every page thumbnail and apply per-page rotations or use the global 90° Left, 90° Right, 180° Flip, and Reset Angles controls.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are my PDF documents kept private?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Will rotating a PDF degrade text sharpness or image resolution?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Preview rendering and PDF modification happen strictly inside your browser with zero file uploads.</div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>No, pdf-lib adjusts the lossless PDF page rotation property without re-encoding or rasterizing embedded text, fonts, or graphics.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How do I save the permanently rotated PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Adjust your page angles visually on the thumbnails, click Save Rotated PDF, and click Download Rotated PDF so any PDF viewer opens pages upright permanently.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What is the maximum PDF size allowed in Rotate PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Rotate PDF accepts unencrypted PDFs up to 100 MB inside your browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are scanned forms or tax documents uploaded to rotate them?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, PDF.js thumbnail rendering and pdf-lib rotation happen 100% inside local browser memory.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I undo or reset page rotation angles before downloading?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, click Reset Angles anytime to restore all pages back to their original orientation before saving.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Why did some PDF viewers show my rotated file correctly while Windows Preview looked cached?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Rotate PDF saves true PDF /Rotate metadata inside the exported file; ensure you open the newly downloaded rotated PDF rather than the unmodified original.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I reorder or delete pages in Rotate PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Rotate PDF focuses purely on permanent rotation; to reorder, delete, or add pages to a PDF, use Add Pages to PDF or Split PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>What happens if I upload a password-locked PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Encrypted PDFs are blocked cleanly with an alert; unlock the PDF before rotating pages permanently.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -222,6 +386,7 @@
   <script src="../../../js/tools/pdf/rotate-pdf.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

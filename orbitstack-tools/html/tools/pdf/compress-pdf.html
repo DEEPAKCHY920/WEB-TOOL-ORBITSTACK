@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Compress PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Compress PDF is a client-side PDF optimization tool that shrinks PDF file weight using Low, Medium, or High compression levels directly inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Low, Medium, and High compression modes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Low Compression applies structural PDF object stream cleanup to preserve sharp text; Medium and High Compression rasterize and re-encode page content at tuned DPI/JPEG quality settings for steeper file-size reductions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might Low Compression keep text crisp while High Compression shrinks scanned PDFs more?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Low Compression keeps vector text untouched via pdf-lib object cleanup, whereas scanned or image-heavy PDFs benefit most from Medium or High page recompression via PDF.js + jsPDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why could an already compact PDF fail to shrink noticeably?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDFs exported with modern vector subset fonts and already-compressed JPEG images leave little redundant data; choosing a stronger preset or removing unnecessary pages helps reduce size further."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum PDF file size supported by Compress PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Compress PDF accepts single unencrypted PDF files up to 100 MB directly inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are confidential contracts or scans uploaded to compress them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, all PDF reading, compression, and download link creation run strictly inside local browser memory without external uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does High Compression turn selectable PDF text into flattened images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Raster-based High Compression optimizes pages cleanly as compressed page images inside a PDF, which significantly shrinks scan-heavy documents while reducing text selectability."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compress password-protected PDFs here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, password-encrypted PDFs must be unlocked first because client-side PDF processors reject encrypted files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare original and compressed file sizes before downloading?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once compression completes, the summary card displays original byte size, final compressed size, and percentage saved alongside Download Compressed PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Compress PDF work on mobile phones and tablets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, mobile browsers support small-to-medium PDF compression locally, though very high page counts at High DPI perform faster on desktop devices with more memory."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -217,28 +306,103 @@
       </div>
     </section>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>What is the difference between Low, Medium, and High compression?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Compress PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Low Compression performs lossless object-stream optimization while keeping selectable text and vector graphics untouched. Medium and High Compression re-encode pages at optimized resolution and JPEG quality for maximum size savings on image-heavy PDFs.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Compress PDF is a client-side PDF optimization tool that shrinks PDF file weight using Low, Medium, or High compression levels directly inside your browser.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Why could my PDF sometimes not compress smaller?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>What is the difference between Low, Medium, and High compression modes?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Lightweight text-only PDFs or files already compressed by modern exporters may already be near their minimum byte size. When that happens, Orbitstack tells you clearly and avoids producing a larger file.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Low Compression applies structural PDF object stream cleanup to preserve sharp text; Medium and High Compression rasterize and re-encode page content at tuned DPI/JPEG quality settings for steeper file-size reductions.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are uploaded PDFs sent to any server?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Why might Low Compression keep text crisp while High Compression shrinks scanned PDFs more?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. All PDF inspection, rendering, and optimization happens 100% locally in your web browser.</div>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Low Compression keeps vector text untouched via pdf-lib object cleanup, whereas scanned or image-heavy PDFs benefit most from Medium or High page recompression via PDF.js + jsPDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Why could an already compact PDF fail to shrink noticeably?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>PDFs exported with modern vector subset fonts and already-compressed JPEG images leave little redundant data; choosing a stronger preset or removing unnecessary pages helps reduce size further.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What is the maximum PDF file size supported by Compress PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Compress PDF accepts single unencrypted PDF files up to 100 MB directly inside your browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are confidential contracts or scans uploaded to compress them?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, all PDF reading, compression, and download link creation run strictly inside local browser memory without external uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Does High Compression turn selectable PDF text into flattened images?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Raster-based High Compression optimizes pages cleanly as compressed page images inside a PDF, which significantly shrinks scan-heavy documents while reducing text selectability.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Can I compress password-protected PDFs here?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, password-encrypted PDFs must be unlocked first because client-side PDF processors reject encrypted files.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>How do I compare original and compressed file sizes before downloading?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Once compression completes, the summary card displays original byte size, final compressed size, and percentage saved alongside Download Compressed PDF.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Does Compress PDF work on mobile phones and tablets?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, mobile browsers support small-to-medium PDF compression locally, though very high page counts at High DPI perform faster on desktop devices with more memory.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -252,6 +416,7 @@
   <script src="../../../js/tools/pdf/compress-pdf.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

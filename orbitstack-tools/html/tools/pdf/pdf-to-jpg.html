@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack PDF to JPG Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack PDF to JPG renders every page of an uploaded PDF locally using Mozilla PDF.js and exports crisp individual JPEG (.jpg) images or a single batch ZIP archive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a PDF into JPG images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Upload any unencrypted PDF (up to 100 MB), wait for client-side page thumbnails to render, pick your preferred image quality, and download individual pages or click Download All as ZIP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I choose JPG quality before downloading converted pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, quality options let you choose cleaner higher-detail JPEGs for charts and small text or smaller JPGs for quick sharing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I download all converted PDF pages at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Click Download All as ZIP to package every converted page image into a single .zip archive generated locally with JSZip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are multi-page PDF documents rendered privately?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, PDF.js parses the PDF document and paints each page onto HTML5 Canvas strictly inside your browser with zero uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum PDF file size accepted by PDF to JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PDF to JPG accepts single unencrypted PDFs up to 100 MB directly in browser memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does PDF to JPG reject password-protected PDFs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Encrypted PDFs require decryption credentials before page streams can be rendered; unlock the PDF first before uploading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download just one specific page from a long PDF instead of all pages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, each rendered page card displays its own individual download action alongside the batch ZIP button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does converting a vector PDF to JPG keep text editable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, JPG is a raster pixel image format, so exported pages become flat pictures ready for social posts, galleries, or slide decks rather than selectable text."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does PDF to JPG work on mobile phones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, responsive page grids work cleanly on smartphones; for 100+ page documents, desktop browsers handle batch Canvas rasterization faster."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -157,28 +246,103 @@
       </ol>
     </article>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Can I choose image quality before downloading JPGs?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack PDF to JPG Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Adjust both render DPI (Standard 72 DPI, High 150 DPI, Ultra HD 300 DPI) and JPEG compression quality directly in the toolbar, and the pages re-render immediately.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack PDF to JPG renders every page of an uploaded PDF locally using Mozilla PDF.js and exports crisp individual JPEG (.jpg) images or a single batch ZIP archive.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I convert a PDF into JPG images?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Upload any unencrypted PDF (up to 100 MB), wait for client-side page thumbnails to render, pick your preferred image quality, and download individual pages or click Download All as ZIP.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can I choose JPG quality before downloading converted pages?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, quality options let you choose cleaner higher-detail JPEGs for charts and small text or smaller JPGs for quick sharing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
           <span>How do I download all converted PDF pages at once?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Click <strong>Download All as ZIP</strong> to bundle every converted JPG image cleanly into a single ZIP archive.</div>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Click Download All as ZIP to package every converted page image into a single .zip archive generated locally with JSZip.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
-          <span>Are my PDF pages rendered privately?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Are multi-page PDF documents rendered privately?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">Yes. Orbitstack renders PDF pages onto local HTML5 canvases in your browser via PDF.js without sending files to any server.</div>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Yes, PDF.js parses the PDF document and paints each page onto HTML5 Canvas strictly inside your browser with zero uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>What is the maximum PDF file size accepted by PDF to JPG?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>PDF to JPG accepts single unencrypted PDFs up to 100 MB directly in browser memory.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Why does PDF to JPG reject password-protected PDFs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Encrypted PDFs require decryption credentials before page streams can be rendered; unlock the PDF first before uploading.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Can I download just one specific page from a long PDF instead of all pages?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Yes, each rendered page card displays its own individual download action alongside the batch ZIP button.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Does converting a vector PDF to JPG keep text editable?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>No, JPG is a raster pixel image format, so exported pages become flat pictures ready for social posts, galleries, or slide decks rather than selectable text.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Does PDF to JPG work on mobile phones?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, responsive page grids work cleanly on smartphones; for 100+ page documents, desktop browsers handle batch Canvas rasterization faster.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -191,6 +355,7 @@
   <script src="../../../js/tools/pdf/pdf-to-jpg.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

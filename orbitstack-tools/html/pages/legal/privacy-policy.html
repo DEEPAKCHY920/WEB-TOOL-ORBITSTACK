@@ -20,7 +20,96 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does Orbitstack Tools process uploaded files under its Privacy Policy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Core image, PDF, developer, and document tools on Orbitstack Tools process selected files locally inside your browser using JavaScript, HTML5 Canvas, and Web APIs. Tool scripts do not upload your documents or photos to an Orbitstack backend server or database."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack Tools store my personal documents or converted outputs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Orbitstack Tools does not operate a server-side file storage bucket or database to retain uploaded files. Files exist only in temporary local browser memory during your active session and are discarded when you clear or close the tab."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What data does Orbitstack Tools save in my browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Tools saves only lightweight interface preferences in local browser storage (localStorage), specifically your Dark or Light theme selection and recent tool shortcuts, which stay solely on your own device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I clear preferences saved by Orbitstack Tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can clear stored theme and recent tool preferences anytime through your browser's site data or localStorage clearing controls without affecting your saved output downloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do Orbitstack pages load scripts from third-party CDNs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pages load open-source client libraries—such as jsPDF, pdf-lib, PDF.js, JSZip, SortableJS, Mammoth, SheetJS, and Google Fonts—from public CDNs so file conversions run locally on your CPU without server round-trips."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do hosting providers or CDNs log basic web request metadata?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, as stated in the Privacy Policy, standard web host and public CDN access logs may record IP addresses and user-agent headers according to each infrastructure provider's policies when delivering static HTML, CSS, JS, and font assets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to submit my name or email address to use any tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No personal registration, account creation, or email submission is required to access or use any tool on Orbitstack Tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are third-party analytics or ad tracking cookies active across file processing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Core file utilities operate client-side without login cookies or server-side document tracking. Only your local theme and tool-shortcut preferences are retained in browser localStorage unless future consent-gated services are introduced."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I remove sensitive metadata from documents before sharing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Before distributing external documents, you can inspect stored properties locally with the Document Metadata Viewer to verify whether author, company, or revision properties exist inside a DOCX, XLSX, PPTX, or PDF file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who should I contact with privacy questions about Orbitstack Tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Direct all privacy questions, data handling inquiries, or policy clarifications via email to contact@orbitstack.in as listed in Section 4 of the Privacy Policy."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -58,12 +147,113 @@
         <p>For privacy inquiries, contact <a href="mailto:contact@orbitstack.in" style="color: var(--primary); font-weight: 600;">contact@orbitstack.in</a>.</p>
       </article>
     
+
+    <section class="orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Direct answers grounded in Orbitstack Tools platform features and published policies.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>How does Orbitstack Tools process uploaded files under its Privacy Policy?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Core image, PDF, developer, and document tools on Orbitstack Tools process selected files locally inside your browser using JavaScript, HTML5 Canvas, and Web APIs. Tool scripts do not upload your documents or photos to an Orbitstack backend server or database.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>Does Orbitstack Tools store my personal documents or converted outputs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>No, Orbitstack Tools does not operate a server-side file storage bucket or database to retain uploaded files. Files exist only in temporary local browser memory during your active session and are discarded when you clear or close the tab.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>What data does Orbitstack Tools save in my browser?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Orbitstack Tools saves only lightweight interface preferences in local browser storage (localStorage), specifically your Dark or Light theme selection and recent tool shortcuts, which stay solely on your own device.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How can I clear preferences saved by Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>You can clear stored theme and recent tool preferences anytime through your browser's site data or localStorage clearing controls without affecting your saved output downloads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Why do Orbitstack pages load scripts from third-party CDNs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Pages load open-source client libraries—such as jsPDF, pdf-lib, PDF.js, JSZip, SortableJS, Mammoth, SheetJS, and Google Fonts—from public CDNs so file conversions run locally on your CPU without server round-trips.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Do hosting providers or CDNs log basic web request metadata?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, as stated in the Privacy Policy, standard web host and public CDN access logs may record IP addresses and user-agent headers according to each infrastructure provider's policies when delivering static HTML, CSS, JS, and font assets.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Do I need to submit my name or email address to use any tool?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No personal registration, account creation, or email submission is required to access or use any tool on Orbitstack Tools.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are third-party analytics or ad tracking cookies active across file processing?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Core file utilities operate client-side without login cookies or server-side document tracking. Only your local theme and tool-shortcut preferences are retained in browser localStorage unless future consent-gated services are introduced.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>How can I remove sensitive metadata from documents before sharing?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Before distributing external documents, you can inspect stored properties locally with the Document Metadata Viewer to verify whether author, company, or revision properties exist inside a DOCX, XLSX, PPTX, or PDF file.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Who should I contact with privacy questions about Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Direct all privacy questions, data handling inquiries, or policy clarifications via email to contact@orbitstack.in as listed in Section 4 of the Privacy Policy.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
 
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

@@ -20,7 +20,96 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack JSON Formatter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack JSON Formatter is a browser-based utility for beautifying, minifying, and validating JSON payloads with configurable indentation (such as 2 or 4 spaces) and immediate syntax feedback."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I format or validate JSON online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your raw JSON string into the editor, select your preferred Tab Size (2 spaces or 4 spaces), and click Beautify JSON to pretty-print it or Validate to check whether the syntax conforms strictly to JSON rules."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Minify (Compact) do to a JSON object?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Clicking Minify removes all unnecessary spaces, tabs, and line breaks while keeping every key, array, number, boolean, and string intact so your payload takes minimal bytes for API calls or config strings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JSON Formatter tell me when JSON syntax is invalid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, clicking Validate, Beautify, or Minify parses the input using standard JSON.parse; if trailing commas, unquoted keys, or unmatched brackets exist, an immediate alert reports the syntax error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my API keys, tokens, or private JSON payloads stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, JSON parsing, formatting, and minification execute solely inside your browser tab's JavaScript memory with zero network uploads or server logging."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize indentation spacing in the formatted output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, use the Tab Size selector above the textarea to choose 2 spaces or 4 spaces before clicking Beautify JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does strict JSON validation reject single quotes or trailing commas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official JSON specification (RFC 8259) requires double-quoted property names and strings and disallows trailing commas or comments, unlike relaxed JavaScript object literals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does JSON Formatter preserve exact floating-point numbers and Unicode strings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, standard valid JSON strings and numbers supported by JavaScript's JSON parser serialize cleanly while escaping special characters accurately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use JSON Formatter on mobile browsers and tablets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the responsive textarea and action buttons adapt smoothly to mobile screens so you can validate or copy JSON payloads on phones as well as desktops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the practical limits of browser-based JSON formatting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Very large multi-megabyte JSON files may temporarily slow browser textarea rendering depending on your device's RAM, so formatting massive logs in smaller chunks works best."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -85,6 +174,106 @@
         </div>
       </div>
     </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack JSON Formatter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack JSON Formatter is a browser-based utility for beautifying, minifying, and validating JSON payloads with configurable indentation (such as 2 or 4 spaces) and immediate syntax feedback.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I format or validate JSON online?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Paste your raw JSON string into the editor, select your preferred Tab Size (2 spaces or 4 spaces), and click Beautify JSON to pretty-print it or Validate to check whether the syntax conforms strictly to JSON rules.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>What does Minify (Compact) do to a JSON object?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Clicking Minify removes all unnecessary spaces, tabs, and line breaks while keeping every key, array, number, boolean, and string intact so your payload takes minimal bytes for API calls or config strings.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Does JSON Formatter tell me when JSON syntax is invalid?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Yes, clicking Validate, Beautify, or Minify parses the input using standard JSON.parse; if trailing commas, unquoted keys, or unmatched brackets exist, an immediate alert reports the syntax error.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Are my API keys, tokens, or private JSON payloads stored anywhere?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, JSON parsing, formatting, and minification execute solely inside your browser tab's JavaScript memory with zero network uploads or server logging.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Can I customize indentation spacing in the formatted output?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, use the Tab Size selector above the textarea to choose 2 spaces or 4 spaces before clicking Beautify JSON.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Why does strict JSON validation reject single quotes or trailing commas?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>The official JSON specification (RFC 8259) requires double-quoted property names and strings and disallows trailing commas or comments, unlike relaxed JavaScript object literals.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Does JSON Formatter preserve exact floating-point numbers and Unicode strings?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Yes, standard valid JSON strings and numbers supported by JavaScript's JSON parser serialize cleanly while escaping special characters accurately.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I use JSON Formatter on mobile browsers and tablets?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, the responsive textarea and action buttons adapt smoothly to mobile screens so you can validate or copy JSON payloads on phones as well as desktops.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>What are the practical limits of browser-based JSON formatting?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Very large multi-megabyte JSON files may temporarily slow browser textarea rendering depending on your device's RAM, so formatting massive logs in smaller chunks works best.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
@@ -92,6 +281,7 @@
   <script src="../../../js/tools/developer/json-formatter.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

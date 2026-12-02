@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
   <script type="application/ld+json">
   {
@@ -48,6 +49,94 @@
       "url": "https://orbitstack.in/"
     }
   }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack QR Code Generator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack QR Code Generator is a free client-side utility powered by qrcodejs that converts website URLs, plain text, Wi-Fi strings, or contact text into crisp downloadable PNG QR codes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I create and download a custom QR code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your Website URL or Text, select the desired pixel Resolution, pick foreground and background hex colors, preview the generated matrix live, and click Download QR Code (PNG) to save the image."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I customize QR code colors without breaking scanning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can pick custom Foreground and Background colors. For reliable camera scanning on all phones, always keep strong contrast with a darker foreground and a lighter background."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which image format and resolutions are supported for download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The generator renders crisp high-resolution QR graphics and downloads cleanly as standard PNG files suitable for websites, flyers, packaging, or digital menus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do QR codes created with Orbitstack expire or redirect through a tracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, the generator encodes your exact text or URL directly into a static QR code with zero URL shorteners, scan limits, or expiration dates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my QR content or private link sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, QR matrix calculation and PNG rendering occur strictly inside your browser using JavaScript and Canvas without sending your URLs or text to external servers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I generate QR codes for email addresses, phone numbers, or Wi-Fi text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you can paste mailto: addresses, tel: phone URIs, or standard WIFI: network payload strings into the input box and download the resulting QR code immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why might a QR code with lots of text look dense?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "QR codes store every character inside square modules; longer URLs or paragraphs increase module density, so choosing a higher Resolution setting helps keep modules sharp for printing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does QR Code Generator work on mobile phones and tablets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the split layout stacks cleanly on narrow viewports so you can generate and save PNG QR codes directly onto Android or iOS devices."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export QR codes as SVG or EPS vector files here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This generator focuses specifically on quick PNG downloads at selectable pixel resolutions; SVG or vector EPS outputs are not currently exported directly."
+      }
+    }
+  ]
+}
   </script>
   <script src="../../../js/routes.js"></script>
 </head>
@@ -134,6 +223,106 @@
         <li><strong>Download:</strong> Click "Download QR Code" to save a clean PNG image ready for print, packaging, or digital sharing.</li>
       </ol>
     </article>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack QR Code Generator?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack QR Code Generator is a free client-side utility powered by qrcodejs that converts website URLs, plain text, Wi-Fi strings, or contact text into crisp downloadable PNG QR codes.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I create and download a custom QR code?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Enter your Website URL or Text, select the desired pixel Resolution, pick foreground and background hex colors, preview the generated matrix live, and click Download QR Code (PNG) to save the image.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Can I customize QR code colors without breaking scanning?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, you can pick custom Foreground and Background colors. For reliable camera scanning on all phones, always keep strong contrast with a darker foreground and a lighter background.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Which image format and resolutions are supported for download?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>The generator renders crisp high-resolution QR graphics and downloads cleanly as standard PNG files suitable for websites, flyers, packaging, or digital menus.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Do QR codes created with Orbitstack expire or redirect through a tracker?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>No, the generator encodes your exact text or URL directly into a static QR code with zero URL shorteners, scan limits, or expiration dates.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Is my QR content or private link sent to a server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, QR matrix calculation and PNG rendering occur strictly inside your browser using JavaScript and Canvas without sending your URLs or text to external servers.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I generate QR codes for email addresses, phone numbers, or Wi-Fi text?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, you can paste mailto: addresses, tel: phone URIs, or standard WIFI: network payload strings into the input box and download the resulting QR code immediately.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Why might a QR code with lots of text look dense?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>QR codes store every character inside square modules; longer URLs or paragraphs increase module density, so choosing a higher Resolution setting helps keep modules sharp for printing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Does QR Code Generator work on mobile phones and tablets?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, the split layout stacks cleanly on narrow viewports so you can generate and save PNG QR codes directly onto Android or iOS devices.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Can I export QR codes as SVG or EPS vector files here?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>This generator focuses specifically on quick PNG downloads at selectable pixel resolutions; SVG or vector EPS outputs are not currently exported directly.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
@@ -142,6 +331,7 @@
   <script src="../../../js/tools/developer/qr-generator.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

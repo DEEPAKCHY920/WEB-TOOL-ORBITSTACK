@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove Duplicate Lines - Clean Text Lists Online Free | Orbitstack Tools</title>
+
+  <meta name="description" content="Remove duplicate lines from text, logs, emails, or CSV lists instantly in your browser while optionally trimming spaces, sorting, and removing blank lines.">
+  <meta name="keywords" content="Remove Duplicate Lines, Deduplicate Text, Unique Lines Tool, Clean Text List, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/remove-duplicate-lines">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Remove Duplicate Lines - Clean Text Lists Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Deduplicate lists, logs, and text lines offline in your browser with order preservation and sorting options.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/remove-duplicate-lines">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Remove Duplicate Lines",
+    "url": "https://tools.orbitstack.in/tools/document/remove-duplicate-lines",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Deduplicate text lines, email lists, and log entries privately inside your browser.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Remove Duplicate Lines?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Remove Duplicate Lines is a fast browser utility that cleans repeated entries from text lists, emails, URLs, logs, or CSV rows while reporting exact line counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I remove duplicate lines while keeping the original order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste your lines or click Load File (.txt, .csv, .log, .md), leave Sort set to Keep original order, and copy or download the unique output generated live on the right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What deduplication rules can I toggle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can independently toggle Case-sensitive matching, Trim leading/trailing spaces before comparing, Remove blank lines, and Sort (Keep original order, A to Z, or Z to A)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Case-sensitive affect entries like Apple vs apple?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When Case-sensitive is checked, Apple@example.com and apple@example.com stay distinct; unchecking Case-sensitive treats them as duplicates and keeps only the first entry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why should I enable Trim leading/trailing spaces?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lists copied from spreadsheets or logs often hide trailing spaces; trimming spaces ensures 'item ' and 'item' are recognized accurately as the same duplicate entry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are email lists or sensitive log files sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, Set-based line deduplication runs locally inside your browser memory in milliseconds with zero server communication."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What metrics are shown after deduplicating a list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Live counter cards above the editors display Original Lines, Unique Lines, and Duplicates Removed immediately on every edit or toggle change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the cleaned list as a file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, click Copy to copy unique lines to your clipboard or Download .TXT to save a clean UTF-8 text file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Remove Duplicate Lines support Windows (CRLF) and Unix (LF) line breaks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, both \r\n and \n line endings are normalized before comparing lines so mixed files deduplicate accurately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many lines can Remove Duplicate Lines handle?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Native JavaScript Set lookup processes tens of thousands of text lines smoothly in milliseconds, bounded only by your browser's textarea memory."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Remove Duplicate Lines</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <h1 class="tool-page-title">Remove Duplicate <span class="gradient-text">Lines</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Clean up repeated entries from text lists, URLs, emails, and logs while preserving original order or sorting.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="txtFileInput" accept=".txt,.csv,.log,.md,text/plain" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-controls-bar">
+        <div class="doc-controls-group">
+          <label class="doc-inline-field" style="cursor: pointer;">
+            <input type="checkbox" id="caseSensitiveCheck" checked>
+            <span>Case-sensitive</span>
+          </label>
+          <label class="doc-inline-field" style="cursor: pointer;">
+            <input type="checkbox" id="trimLinesCheck" checked>
+            <span>Trim leading/trailing spaces</span>
+          </label>
+          <label class="doc-inline-field" style="cursor: pointer;">
+            <input type="checkbox" id="removeEmptyCheck" checked>
+            <span>Remove blank lines</span>
+          </label>
+          <div class="doc-inline-field">
+            <label for="sortOrderSelect">Sort</label>
+            <select id="sortOrderSelect" class="field-select">
+              <option value="none" selected>Keep original order</option>
+              <option value="asc">Sort A &rarr; Z</option>
+              <option value="desc">Sort Z &rarr; A</option>
+            </select>
+          </div>
+        </div>
+        <div class="doc-controls-group">
+          <button type="button" class="btn-outline-sm" id="uploadFileBtn">Load File</button>
+          <button type="button" class="btn-outline-sm" id="sampleBtn">Load Sample</button>
+          <button type="button" class="btn-primary" id="dedupeBtn">Remove Duplicates</button>
+        </div>
+      </div>
+
+      <div class="doc-stats-strip">
+        <div class="word-stat-card">
+          <div class="word-stat-label">Original Lines</div>
+          <div class="word-stat-value" id="statOriginal">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">Unique Lines</div>
+          <div class="word-stat-value" id="statUnique">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">Duplicates Removed</div>
+          <div class="word-stat-value" id="statRemoved">0</div>
+        </div>
+      </div>
+
+      <div class="doc-split-grid">
+        <div class="doc-pane-card">
+          <div class="doc-pane-head">
+            <h3>Input Lines</h3>
+            <button type="button" class="btn-outline-sm" id="clearInputBtn">Clear</button>
+          </div>
+          <textarea id="inputTextArea" class="doc-editor-textarea" placeholder="Paste lines here (one item per line)..."></textarea>
+        </div>
+        <div class="doc-pane-card">
+          <div class="doc-pane-head">
+            <h3>Cleaned Unique Output</h3>
+            <div class="doc-controls-group">
+              <button type="button" class="btn-outline-sm" id="copyOutputBtn">Copy</button>
+              <button type="button" class="btn-outline-sm" id="downloadOutputBtn">Download .TXT</button>
+            </div>
+          </div>
+          <textarea id="outputTextArea" class="doc-editor-textarea" readonly placeholder="Unique lines will appear here..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Remove Duplicate Lines</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Paste or Upload:</strong> Paste your list into the left editor or upload a `.txt`/`.csv` file.</li>
+          <li><strong>Choose Rules:</strong> Toggle case sensitivity, whitespace trimming, blank line removal, and optional sorting.</li>
+          <li><strong>Copy or Download:</strong> Copy the cleaned unique lines or save them as a `.txt` file.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Fast, Offline Processing</h3>
+        <p>Handles tens of thousands of lines in milliseconds directly inside browser memory with zero data collection.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Remove Duplicate Lines?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Remove Duplicate Lines is a fast browser utility that cleans repeated entries from text lists, emails, URLs, logs, or CSV rows while reporting exact line counts.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I remove duplicate lines while keeping the original order?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Paste your lines or click Load File (.txt, .csv, .log, .md), leave Sort set to Keep original order, and copy or download the unique output generated live on the right.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>What deduplication rules can I toggle?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>You can independently toggle Case-sensitive matching, Trim leading/trailing spaces before comparing, Remove blank lines, and Sort (Keep original order, A to Z, or Z to A).</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>How does Case-sensitive affect entries like Apple vs apple?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>When Case-sensitive is checked, Apple@example.com and apple@example.com stay distinct; unchecking Case-sensitive treats them as duplicates and keeps only the first entry.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Why should I enable Trim leading/trailing spaces?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Lists copied from spreadsheets or logs often hide trailing spaces; trimming spaces ensures 'item ' and 'item' are recognized accurately as the same duplicate entry.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Are email lists or sensitive log files sent to a server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, Set-based line deduplication runs locally inside your browser memory in milliseconds with zero server communication.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>What metrics are shown after deduplicating a list?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Live counter cards above the editors display Original Lines, Unique Lines, and Duplicates Removed immediately on every edit or toggle change.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Can I download the cleaned list as a file?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>Yes, click Copy to copy unique lines to your clipboard or Download .TXT to save a clean UTF-8 text file.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Does Remove Duplicate Lines support Windows (CRLF) and Unix (LF) line breaks?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, both 
+ and 
+ line endings are normalized before comparing lines so mixed files deduplicate accurately.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>How many lines can Remove Duplicate Lines handle?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Native JavaScript Set lookup processes tens of thousands of text lines smoothly in milliseconds, bounded only by your browser's textarea memory.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/remove-duplicate-lines.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

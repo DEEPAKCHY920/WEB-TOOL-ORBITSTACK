@@ -38,109 +38,134 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="../css/navbar.css">
   <link rel="stylesheet" href="../css/homepage.css">
+  <link rel="stylesheet" href="../css/faq.css">
   <link rel="stylesheet" href="../css/footer.css">
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "Orbitstack Tools",
-        "url": "https://tools.orbitstack.in/",
-        "description": "Online image tools, PDF tools, and browser-based developer utilities for compression, resizing, cropping, format conversion, merging, splitting, and rotation.",
-        "creator": {
-          "@type": "Person",
-          "name": "Deepak Choudhary",
-          "url": "https://orbitstack.in/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Orbitstack",
-          "url": "https://orbitstack.in/"
-        }
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/",
+      "description": "Online image tools, PDF tools, and browser-based developer utilities for compression, resizing, cropping, format conversion, merging, splitting, and rotation.",
+      "creator": {
+        "@type": "Person",
+        "name": "Deepak Choudhary",
+        "url": "https://orbitstack.in/"
       },
-      {
-        "@type": "SoftwareApplication",
-        "name": "Orbitstack Tools",
-        "url": "https://tools.orbitstack.in/",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "creator": {
-          "@type": "Person",
-          "name": "Deepak Choudhary",
-          "url": "https://orbitstack.in/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is Orbitstack Tools?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Orbitstack Tools is an online digital tools platform designed to make everyday tasks simpler by bringing practical image processing, PDF management, and browser-based developer and productivity utilities together in one place."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What types of tools are available?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Orbitstack Tools provides 9 image tools, 8 PDF utilities, JSON Formatter, QR Code Generator, Word Counter, and a browser-based Developer Tools suite."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use Orbitstack for free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. All currently published image, PDF, developer, and productivity tools on Orbitstack Tools operate directly in your web browser without subscriptions, paywalls, or mandatory user registration."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install software?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Orbitstack tools work directly inside modern desktop and mobile web browsers without installing desktop applications."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use Orbitstack on mobile?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The website is responsive across desktop, tablet, and mobile screen sizes, allowing you to use supported utilities in mobile web browsers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are my uploaded files stored?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. For our browser-based tools, selected image and PDF files are processed locally inside your browser using HTML5 Canvas, File API, and client-side JavaScript rather than uploaded to or stored on an Orbitstack file server."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I contact Orbitstack?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "You can contact Orbitstack through the Contact page (/contact) or by sending an email to contact@orbitstack.in."
-            }
-          }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "Orbitstack",
+        "url": "https://orbitstack.in/"
       }
-    ]
-  }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Person",
+        "name": "Deepak Choudhary",
+        "url": "https://orbitstack.in/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Orbitstack Tools and what does the platform offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orbitstack Tools is a browser-based utility suite offering 37 free online tools for image optimization, PDF management, Office document processing, and developer productivity. You can compress images, merge or split PDFs, convert DOCX, XLSX, and PPTX files, edit Markdown, format JSON, and generate QR codes in one workspace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which tool categories are available on Orbitstack Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orbitstack Tools organizes its 37 utilities into four main suites: 9 Image Tools, 9 PDF Tools, 15 Document Tools, and 4 Developer and Productivity utilities. You can filter every category directly from the homepage directory or visit the dedicated Document Tools and All Tools directory pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use the online utilities on the Orbitstack Tools homepage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select any tool from the search bar, category tabs, or tool cards to launch its dedicated page. Upload a supported file or paste text, adjust available options such as quality, dimensions, page order, or format, run the operation, and save the processed output directly to your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which file formats and operations are supported across Orbitstack Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orbitstack Tools handles raster images (JPG, JPEG, PNG, WEBP), PDF files, OpenXML Office documents (.docx, .xlsx, .pptx), delimited text and code (.csv, .txt, .md, JSON, HTML, CSS, JavaScript), and QR PNG graphics. Operations include compression, resizing, cropping, format conversion, merging, splitting, diff checking, and metadata inspection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are uploaded files stored on Orbitstack servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, uploaded files are processed locally inside your browser using JavaScript, HTML5 Canvas, and Web APIs rather than transmitted to an Orbitstack backend file server. Your source files remain in local browser memory until you close or refresh the tab, though static libraries load from public CDNs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Orbitstack Tools free and does it require registration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All 37 published tools on Orbitstack Tools are free to use with no paywalls, watermarks, or user account registration. You can open any utility immediately and download processed outputs directly to your computer or mobile phone without signing in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Orbitstack Tools work on mobile phones and tablets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, every page uses a responsive layout designed for mobile, tablet, and desktop screens. You can upload files, toggle controls, and download outputs on modern iOS and Android browsers, subject to your device's available RAM when handling large multi-page PDFs or high-resolution images."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which web browsers are compatible with Orbitstack Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Orbitstack Tools works in modern versions of Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari, and Chromium-based mobile browsers. Client-side PDF rendering, Canvas image encoding, and OpenXML parsing require up-to-date HTML5, Blob, and ES6 JavaScript browser support."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I download processed files from Orbitstack Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Once processing finishes, click the Download button on the result card to save your output directly through your browser. Batch utilities also generate single ZIP archives using JSZip so multiple converted images or extracted document assets download together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What file size and batch limits apply on Orbitstack Tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Practical client-side limits protect browser stability: image utilities support up to 50 files at 50 MB each, single-PDF utilities like Compress PDF and Split PDF accept up to 100 MB, and Office Document Tools enforce a 50 MB per-file limit with legacy .doc and .ppt formats excluded."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <script src="../js/routes.js"></script>
 </head>
@@ -180,7 +205,7 @@
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="Search 21 tools: Compress, Merge PDF, JSON, QR..." autocomplete="off">
+            <input type="text" id="heroSearchInput" class="hero-search-input" placeholder="Search 37 tools: Compress, Merge Word, Excel to PDF, Markdown, JSON..." autocomplete="off">
             <button type="button" class="hero-search-btn" id="heroSearchBtn">Search</button>
           </div>
 
@@ -230,13 +255,14 @@
         <!-- Interactive Category Filter Toolbar -->
         <div class="directory-toolbar">
           <div class="category-filter-row" role="group" aria-label="Filter tools by category">
-            <button type="button" class="cat-pill active" data-category="all" aria-pressed="true">All Tools (21)</button>
+            <button type="button" class="cat-pill active" data-category="all" aria-pressed="true">All Tools (37)</button>
             <button type="button" class="cat-pill" data-category="image" aria-pressed="false">Image Tools (9)</button>
-            <button type="button" class="cat-pill" data-category="pdf" aria-pressed="false">PDF Tools (8)</button>
+            <button type="button" class="cat-pill" data-category="pdf" aria-pressed="false">PDF Tools (9)</button>
+            <button type="button" class="cat-pill" data-category="document" aria-pressed="false">Document Tools (15)</button>
             <button type="button" class="cat-pill" data-category="developer" aria-pressed="false">Developer &amp; Productivity (4)</button>
           </div>
           <div class="directory-toolbar-meta">
-            <span class="tools-filter-count" id="toolsFilterCount">Showing 21 tools</span>
+            <span class="tools-filter-count" id="toolsFilterCount">Showing 37 tools</span>
             <a href="/tools/all-tools" class="view-all-inline-link">View All Tools &rarr;</a>
           </div>
         </div>
@@ -264,8 +290,8 @@
       <div class="site-container">
         <div class="section-title-wrap">
           <span class="section-badge">Orbitstack Ecosystem</span>
-          <h2 class="section-title">Three Core Utility Suites</h2>
-          <p class="section-desc">Organized around your daily web workflows across images, PDF documents, and developer productivity.</p>
+          <h2 class="section-title">Four Core Utility Suites</h2>
+          <p class="section-desc">Organized around your daily web workflows across images, PDF files, Office documents, and developer productivity.</p>
         </div>
 
         <div class="ecosystem-grid">
@@ -315,7 +341,30 @@
             </a>
           </article>
 
-          <!-- Suite 3: Developer & Productivity Tools -->
+          <!-- Suite 3: Document Tools -->
+          <article class="ecosystem-card">
+            <div>
+              <div class="ecosystem-card-head">
+                <div class="ecosystem-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>Document Tools</h3>
+              </div>
+              <p>Convert Word, Excel, CSV, PowerPoint, and Markdown files cleanly, inspect metadata, compare texts, and extract DOCX images locally.</p>
+              <div class="ecosystem-quick-links">
+                <a href="/tools/document/merge-word-documents">Merge Word Docs</a>
+                <a href="/tools/document/excel-to-pdf">Excel to PDF</a>
+                <a href="/tools/document/powerpoint-to-pdf">PPTX to PDF</a>
+                <a href="/tools/document/markdown-editor">Markdown Editor</a>
+              </div>
+            </div>
+            <a href="/document-tools" class="ecosystem-explore-link">
+              <span>Explore 15 Document Tools</span>
+              <span>&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Suite 4: Developer & Productivity Tools -->
           <article class="ecosystem-card">
             <div>
               <div class="ecosystem-card-head">
@@ -478,84 +527,105 @@
     </section>
 
     <!-- 13. HOMEPAGE FAQ SECTION -->
-    <section class="section-block section-surface-alt" id="faqs">
+    <section class="section-block section-surface-alt" id="faqs" aria-labelledby="home-faqs-heading">
       <div class="site-container">
         <div class="section-title-wrap">
           <span class="section-badge">Frequently Asked Questions</span>
-          <h2 class="section-title">Got Questions About Orbitstack Tools?</h2>
-          <p class="section-desc">Clear answers about how our browser utilities work, supported file formats, and privacy practices.</p>
+          <h2 class="section-title" id="home-faqs-heading">Got Questions About Orbitstack Tools?</h2>
+          <p class="section-desc">Clear answers about how our 37 browser utilities work, supported file formats, limits, and privacy practices.</p>
         </div>
 
         <div class="faq-list">
-          <div class="faq-item active">
-            <button type="button" class="faq-question" aria-expanded="true">
-              <span>What is Orbitstack Tools?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              Orbitstack Tools is an online digital tools platform designed to make everyday tasks simpler by bringing practical image processing, PDF management, and browser-based developer and productivity utilities together in one place. Learn more on our <a href="/about" style="color: var(--primary); font-weight: 600;">About page</a> or view <a href="https://orbitstack.in/" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 600;">About the Developer</a>.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>What types of tools are available?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              Orbitstack Tools offers 9 Image Tools (Image Compressor, Image Resizer, Image Cropper, Image Editor, Image Converter, JPG to PNG, PNG to JPG, Image to WEBP, WEBP to JPG), 8 PDF Tools (Image to PDF, JPG to PDF, PDF to JPG, Merge PDF, Compress PDF, Split PDF, Rotate PDF, Word to PDF), plus JSON Formatter, Developer Tools, QR Code Generator, and Word Counter.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Can I use Orbitstack for free?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              Yes. Currently published tools on Orbitstack Tools run in the browser without subscription fees, paywalls, or mandatory user registration. Standard browser memory and practical per-tool batch limits apply (most file tools support up to 50 files and 50 MB per file).
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Do I need to install software?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              No. You can access and run supported tools directly inside modern web browsers on desktop or mobile devices without installing separate desktop applications.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Can I use Orbitstack on mobile?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              Yes. The platform is built with responsive layouts across mobile, tablet, and desktop screen sizes so you can use supported utilities through compatible mobile web browsers.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Are my uploaded files stored?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              No. Our image, PDF, and productivity tools execute client-side inside your web browser rather than uploading your files to an Orbitstack backend file server. Open-source static scripts and fonts load from public CDNs; see our <a href="/privacy-policy" style="color: var(--primary); font-weight: 600;">Privacy Policy</a> for full details.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>How do I contact Orbitstack?</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-answer">
-              You can contact our team via the <a href="/contact" style="color: var(--primary); font-weight: 600;">Contact page</a> or send an email to <a href="mailto:contact@orbitstack.in" style="color: var(--primary); font-weight: 600;">contact@orbitstack.in</a>.
-            </div>
-          </div>
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="home-faq-q-1" aria-expanded="true" aria-controls="home-faq-a-1">
+          <span>What is Orbitstack Tools and what does the platform offer?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-1" role="region" aria-labelledby="home-faq-q-1" aria-hidden="false">
+          <p>Orbitstack Tools is a browser-based utility suite offering 37 free online tools for image optimization, PDF management, Office document processing, and developer productivity. You can compress images, merge or split PDFs, convert DOCX, XLSX, and PPTX files, edit Markdown, format JSON, and generate QR codes in one workspace.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-2" aria-expanded="false" aria-controls="home-faq-a-2">
+          <span>Which tool categories are available on Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-2" role="region" aria-labelledby="home-faq-q-2" aria-hidden="true">
+          <p>Orbitstack Tools organizes its 37 utilities into four main suites: 9 Image Tools, 9 PDF Tools, 15 Document Tools, and 4 Developer and Productivity utilities. You can filter every category directly from the homepage directory or visit the dedicated Document Tools and All Tools directory pages.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-3" aria-expanded="false" aria-controls="home-faq-a-3">
+          <span>How do I use the online utilities on the Orbitstack Tools homepage?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-3" role="region" aria-labelledby="home-faq-q-3" aria-hidden="true">
+          <p>Select any tool from the search bar, category tabs, or tool cards to launch its dedicated page. Upload a supported file or paste text, adjust available options such as quality, dimensions, page order, or format, run the operation, and save the processed output directly to your device.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-4" aria-expanded="false" aria-controls="home-faq-a-4">
+          <span>Which file formats and operations are supported across Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-4" role="region" aria-labelledby="home-faq-q-4" aria-hidden="true">
+          <p>Orbitstack Tools handles raster images (JPG, JPEG, PNG, WEBP), PDF files, OpenXML Office documents (.docx, .xlsx, .pptx), delimited text and code (.csv, .txt, .md, JSON, HTML, CSS, JavaScript), and QR PNG graphics. Operations include compression, resizing, cropping, format conversion, merging, splitting, diff checking, and metadata inspection.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-5" aria-expanded="false" aria-controls="home-faq-a-5">
+          <span>Are uploaded files stored on Orbitstack servers?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-5" role="region" aria-labelledby="home-faq-q-5" aria-hidden="true">
+          <p>No, uploaded files are processed locally inside your browser using JavaScript, HTML5 Canvas, and Web APIs rather than transmitted to an Orbitstack backend file server. Your source files remain in local browser memory until you close or refresh the tab, though static libraries load from public CDNs.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-6" aria-expanded="false" aria-controls="home-faq-a-6">
+          <span>Is Orbitstack Tools free and does it require registration?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-6" role="region" aria-labelledby="home-faq-q-6" aria-hidden="true">
+          <p>All 37 published tools on Orbitstack Tools are free to use with no paywalls, watermarks, or user account registration. You can open any utility immediately and download processed outputs directly to your computer or mobile phone without signing in.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-7" aria-expanded="false" aria-controls="home-faq-a-7">
+          <span>Does Orbitstack Tools work on mobile phones and tablets?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-7" role="region" aria-labelledby="home-faq-q-7" aria-hidden="true">
+          <p>Yes, every page uses a responsive layout designed for mobile, tablet, and desktop screens. You can upload files, toggle controls, and download outputs on modern iOS and Android browsers, subject to your device's available RAM when handling large multi-page PDFs or high-resolution images.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-8" aria-expanded="false" aria-controls="home-faq-a-8">
+          <span>Which web browsers are compatible with Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-8" role="region" aria-labelledby="home-faq-q-8" aria-hidden="true">
+          <p>Orbitstack Tools works in modern versions of Google Chrome, Microsoft Edge, Mozilla Firefox, Apple Safari, and Chromium-based mobile browsers. Client-side PDF rendering, Canvas image encoding, and OpenXML parsing require up-to-date HTML5, Blob, and ES6 JavaScript browser support.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-9" aria-expanded="false" aria-controls="home-faq-a-9">
+          <span>How do I download processed files from Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-9" role="region" aria-labelledby="home-faq-q-9" aria-hidden="true">
+          <p>Once processing finishes, click the Download button on the result card to save your output directly through your browser. Batch utilities also generate single ZIP archives using JSZip so multiple converted images or extracted document assets download together.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="home-faq-q-10" aria-expanded="false" aria-controls="home-faq-a-10">
+          <span>What file size and batch limits apply on Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="home-faq-a-10" role="region" aria-labelledby="home-faq-q-10" aria-hidden="true">
+          <p>Practical client-side limits protect browser stability: image utilities support up to 50 files at 50 MB each, single-PDF utilities like Compress PDF and Split PDF accept up to 100 MB, and Office Document Tools enforce a 50 MB per-file limit with legacy .doc and .ppt formats excluded.</p>
+        </div>
+      </div>
         </div>
       </div>
     </section>
@@ -568,6 +638,7 @@
   <script src="../js/tools-data.js"></script>
   <script src="../js/search.js"></script>
   <script src="../js/app.js"></script>
+  <script src="../js/faq.js"></script>
   <script src="../js/footer.js"></script>
 </body>
 </html>

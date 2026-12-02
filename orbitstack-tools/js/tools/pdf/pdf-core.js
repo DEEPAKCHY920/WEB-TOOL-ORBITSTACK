@@ -258,17 +258,28 @@
   }
 
   function initFaqAccordion(selector = '.tool-faq-section .faq-item') {
-    const items = document.querySelectorAll(selector);
-    items.forEach((item) => {
-      const btn = item.querySelector('.faq-question');
-      if (!btn || btn.dataset.faqBound) return;
-      btn.dataset.faqBound = 'true';
-      btn.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        items.forEach((other) => other.classList.remove('active'));
-        if (!isOpen) item.classList.add('active');
+    const runFallback = () => {
+      if (global.OrbitstackFaq && typeof global.OrbitstackFaq.init === 'function') {
+        global.OrbitstackFaq.init(document);
+        return;
+      }
+      const items = document.querySelectorAll(selector);
+      items.forEach((item) => {
+        const btn = item.querySelector('.faq-question');
+        if (!btn || btn.dataset.faqBound) return;
+        btn.dataset.faqBound = 'true';
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('active');
+          items.forEach((other) => other.classList.remove('active'));
+          if (!isOpen) item.classList.add('active');
+        });
       });
-    });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', runFallback, { once: true });
+    } else {
+      runFallback();
+    }
   }
 
   if (typeof global.addEventListener === 'function') {

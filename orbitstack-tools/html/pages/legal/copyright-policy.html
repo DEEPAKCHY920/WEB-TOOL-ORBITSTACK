@@ -20,7 +20,96 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/navbar.css">
   <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who owns the Orbitstack Tools design, branding, and original codebase?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Orbitstack name, logo, UI design assets, custom tool scripts, and site branding belong to Orbitstack (https://orbitstack.in/), maintained by Deepak Choudhary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What licenses apply to the open-source libraries used on Orbitstack Tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Third-party client-side libraries loaded by Orbitstack Tools—including PDF.js, pdf-lib, jsPDF, JSZip, SortableJS, Mammoth, SheetJS, Marked, DOMPurify, jsdiff, and PptxGenJS—retain their respective open-source licenses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is responsible for copyright compliance of files processed in Orbitstack Tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Users remain fully responsible for ensuring they own the copyright or hold valid permission to compress, edit, convert, extract images from, or merge any images, PDFs, or Office documents inside their browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack Tools host or distribute user-uploaded files publicly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, because tools process files strictly inside your local browser without uploading them to a backend storage repository, user files are never hosted, indexed, or redistributed by Orbitstack."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Orbitstack Tools for commercial or client projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, you may freely process your own authorized personal or commercial assets using Orbitstack Tools; you simply may not copy, resell, or redistribute Orbitstack's website branding or proprietary site assets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack add watermarks claiming ownership over my converted files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, downloaded images, PDFs, Word documents, Excel spreadsheets, PowerPoint decks, and QR codes contain zero Orbitstack watermarks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I include if I believe content on Orbitstack Tools infringes a copyright?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Send a written copyright notice to contact@orbitstack.in identifying the copyrighted work, the exact Orbitstack page URL involved, your contact details, and a good-faith statement of unauthorized use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I submit takedown requests or licensing inquiries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All copyright notices, DMCA-style takedown requests, and open-source attribution inquiries should be emailed directly to contact@orbitstack.in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are sample text or sample CSV payloads on tool pages safe to test with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, built-in sample snippets (such as dummy CSV rows, Markdown examples, and text diff examples) are synthetic demonstrations created solely for testing tool features."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does extracting images from a DOCX file grant copyright rights to those images?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, extracting original embedded media with Extract Images from Word simply retrieves assets already stored in the file; you must still respect the original image creator's license or copyright."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -53,12 +142,113 @@
         <p style="margin-top: 12px;">Users remain fully responsible for ensuring they hold the rights or permissions to convert, compress, or modify any images or PDF documents processed in their browser. For copyright notices or inquiries, email <a href="mailto:contact@orbitstack.in" style="color: var(--primary); font-weight: 600;">contact@orbitstack.in</a>.</p>
       </article>
     
+
+    <section class="orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Direct answers grounded in Orbitstack Tools platform features and published policies.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>Who owns the Orbitstack Tools design, branding, and original codebase?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>The Orbitstack name, logo, UI design assets, custom tool scripts, and site branding belong to Orbitstack (https://orbitstack.in/), maintained by Deepak Choudhary.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>What licenses apply to the open-source libraries used on Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Third-party client-side libraries loaded by Orbitstack Tools—including PDF.js, pdf-lib, jsPDF, JSZip, SortableJS, Mammoth, SheetJS, Marked, DOMPurify, jsdiff, and PptxGenJS—retain their respective open-source licenses.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Who is responsible for copyright compliance of files processed in Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Users remain fully responsible for ensuring they own the copyright or hold valid permission to compress, edit, convert, extract images from, or merge any images, PDFs, or Office documents inside their browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Does Orbitstack Tools host or distribute user-uploaded files publicly?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>No, because tools process files strictly inside your local browser without uploading them to a backend storage repository, user files are never hosted, indexed, or redistributed by Orbitstack.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Can I use Orbitstack Tools for commercial or client projects?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Yes, you may freely process your own authorized personal or commercial assets using Orbitstack Tools; you simply may not copy, resell, or redistribute Orbitstack's website branding or proprietary site assets.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Does Orbitstack add watermarks claiming ownership over my converted files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, downloaded images, PDFs, Word documents, Excel spreadsheets, PowerPoint decks, and QR codes contain zero Orbitstack watermarks.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>What should I include if I believe content on Orbitstack Tools infringes a copyright?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Send a written copyright notice to contact@orbitstack.in identifying the copyrighted work, the exact Orbitstack page URL involved, your contact details, and a good-faith statement of unauthorized use.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Where do I submit takedown requests or licensing inquiries?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>All copyright notices, DMCA-style takedown requests, and open-source attribution inquiries should be emailed directly to contact@orbitstack.in.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Are sample text or sample CSV payloads on tool pages safe to test with?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, built-in sample snippets (such as dummy CSV rows, Markdown examples, and text diff examples) are synthetic demonstrations created solely for testing tool features.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Does extracting images from a DOCX file grant copyright rights to those images?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>No, extracting original embedded media with Extract Images from Word simply retrieves assets already stored in the file; you must still respect the original image creator's license or copyright.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer" id="contact"></footer>
 
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

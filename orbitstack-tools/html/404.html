@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="/css/navbar.css">
   <link rel="stylesheet" href="/css/homepage.css">
   <link rel="stylesheet" href="/css/404.css">
+  <link rel="stylesheet" href="/css/faq.css">
   <link rel="stylesheet" href="/css/footer.css">
 
   <script src="/js/routes.js"></script>
@@ -138,6 +139,106 @@
 
       <div class="error-tools-grid" id="suggestedToolsGrid"></div>
     </section>
+
+    <section class="orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Navigation &amp; URL Recovery FAQs</h2>
+        <p class="orbit-faq-subtitle">Helpful answers for finding moved pages, browsing categories, or reporting broken links on Orbitstack Tools.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>Why am I seeing the 404 Page Not Found screen on Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>This page appears when a requested URL has a typo, includes a retired legacy folder path, or points to a tool route that does not exist on Orbitstack Tools.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How can I quickly find the tool I was looking for from the 404 page?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Type keywords like Image, PDF, Merge, Word, Excel, PowerPoint, or JSON directly into the search bar on this page to jump straight to matching live tools, or click any card under Maybe You Were Looking For.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>Did Orbitstack Tools move old HTML page URLs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Yes, Orbitstack migrated legacy /pages/... and .html paths to clean production routes such as /about, /contact, /document-tools, /tools/all-tools, /tools/image-compressor, and /tools/document/word-to-txt.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Where can I browse all 37 working utilities at once?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Click Explore All Tools in the navigation bar or visit /tools/all-tools to view and filter every active Image, PDF, Document, and Developer utility in one place.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What is the correct URL format for Document Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>The Document Tools directory is located at /document-tools, and each of the 15 document tools lives under /tools/document/&lt;tool-name&gt;, such as /tools/document/merge-word-documents or /tools/document/excel-to-pdf.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Why might a link ending in .html lead to a broken local or bookmarked path?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Old bookmarks ending in .html or pointing to /pages/categories/ may be outdated. Removing .html or searching the tool name in the top navbar search modal routes you to the current canonical URL.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Can I return to the previous page safely from the 404 screen?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Yes, if you navigated here from another page on Orbitstack Tools, clicking Go Back returns to your previous page via browser history, or falls back cleanly to the homepage.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are 404 error pages indexed by search engines?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, this 404 error page uses a noindex, follow robots meta directive so search engines do not index broken or mistyped URLs while continuing to follow valid links.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Where can I find troubleshooting help if a live tool failed to load?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Visit the Help Center (/help) for supported format rules and browser requirements, or use the top search modal (Ctrl+K) to verify the tool's live route.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>How do I report a broken internal link on Orbitstack Tools?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Email contact@orbitstack.in with the broken URL shown in the 404 card preview and the page where you clicked it so the link or redirect rule can be repaired.</p>
+        </div>
+      </div>
+      </div>
+    </section>
   </main>
 
   <!-- SHARED FOOTER -->
@@ -146,6 +247,7 @@
   <!-- CORE SCRIPTS -->
   <script src="/js/tools-data.js"></script>
   <script src="/js/search.js"></script>
+  <script src="/js/faq.js"></script>
   <script src="/js/footer.js"></script>
   <script>
     (function () {

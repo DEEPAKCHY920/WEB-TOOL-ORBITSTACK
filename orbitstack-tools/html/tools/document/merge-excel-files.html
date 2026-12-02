@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge Excel Files (.xlsx) Online Free - Combine Workbooks | Orbitstack Tools</title>
+
+  <meta name="description" content="Merge multiple Microsoft Excel (.xlsx, .xls) workbooks into one workbook offline. Pick worksheets, rename tabs, or combine sheets vertically.">
+  <meta name="keywords" content="Merge Excel Files, Combine XLSX Workbooks, Join Excel Sheets Online, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/merge-excel-files">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merge Excel Files (.xlsx) Online Free - Combine Workbooks | Orbitstack Tools">
+  <meta property="og:description" content="Combine worksheets from multiple Excel files into a single clean .xlsx workbook directly inside your browser.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/merge-excel-files">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Merge Excel Files",
+    "url": "https://tools.orbitstack.in/tools/document/merge-excel-files",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Combine multiple Excel (.xlsx/.xls) spreadsheets into one workbook locally with zero uploads.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Merge Excel Files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Merge Excel Files combines multiple Microsoft Excel (.xlsx, .xls, and .xlsm) workbooks into one organized .xlsx file using SheetJS locally inside your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between separate worksheet tabs and master sheet append modes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Keep as separate worksheet tabs preserves each selected sheet as its own tab in the output workbook, whereas Combine selected sheets into one master tab stacks all rows vertically into a tab named Combined_Data."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does master tab append mode handle repeated header rows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When combining sheets vertically, Orbitstack keeps the first sheet's header row at row 1 and automatically skips identical leading header rows detected on subsequent sheets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I exclude specific tabs or rename tabs before merging workbooks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, every discovered worksheet appears as an individual card with a checkbox and an editable tab name field (up to 31 characters) plus row and column counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if two Excel workbooks both have a tab named Sheet1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When keeping separate tabs, Orbitstack automatically enforces unique Excel-safe tab names (such as Sheet1 and Sheet1_2) under Excel's 31-character tab limit so Microsoft Excel opens the file without conflict warnings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Excel formats can be uploaded into Merge Excel Files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both modern OpenXML workbooks (.xlsx and .xlsm) and legacy binary .xls workbooks up to 50 MB per file are parsed cleanly client-side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are corporate financial sheets sent anywhere over the internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, all workbook reading, row extraction, and output .xlsx assembly run inside your browser memory without uploading spreadsheets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are cell formulas, conditional formatting colors, or charts kept in the merged output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SheetJS exports clean cell values cleanly across tabs, while proprietary conditional fills, Excel charts, and VBA macros are omitted in community client-side export."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I add more workbooks after my initial selection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, click + Add More Workbooks to append sheets from extra Excel files or Clear to reset the workspace."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I export the merged Excel workbook as a PDF afterward?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download your merged .xlsx and open it in Orbitstack Excel to PDF (/tools/document/excel-to-pdf) to generate a formatted multi-page PDF."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Merge Excel Files</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+        </div>
+        <h1 class="tool-page-title">Merge Excel <span class="gradient-text">Files</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Combine multiple `.xlsx` or `.xls` spreadsheets into one organized Excel workbook with worksheet selection and renaming.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="xlsxMultiInput" accept=".xlsx,.xls,.xlsm" multiple style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-honesty-banner">
+        <strong>Clean Cell Value Merging:</strong> Uses SheetJS to combine worksheet cell values cleanly across multiple workbooks. Excel community export simplifies proprietary conditional cell colors, embedded charts, and VBA macros.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload multiple Excel files">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop 2 or more Excel (.xlsx / .xls) files here</h3>
+        <p>Select exact worksheets, customize sheet tab names, or append rows into one sheet</p>
+        <button type="button" class="btn-upload-action" id="chooseFilesBtn">Select Excel Files</button>
+      </div>
+
+      <div id="mergeWorkWrap" style="display: none;">
+        <div class="doc-controls-bar">
+          <div class="doc-controls-group">
+            <div class="doc-inline-field">
+              <label for="mergeModeSelect">Merge Mode</label>
+              <select id="mergeModeSelect" class="field-select">
+                <option value="tabs" selected>Keep as separate worksheet tabs</option>
+                <option value="append">Combine selected sheets into one master tab</option>
+              </select>
+            </div>
+            <div class="doc-inline-field">
+              <label for="outputFileInput">Output Name</label>
+              <input type="text" id="outputFileInput" class="field-input" value="orbitstack-merged-workbook">
+            </div>
+          </div>
+          <div class="doc-controls-group">
+            <button type="button" class="btn-outline-sm" id="addMoreBtn">+ Add More Workbooks</button>
+            <button type="button" class="btn-outline-sm" id="clearAllBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="doc-sheet-list" id="sheetSelectionList"></div>
+
+        <div class="merge-action-bar">
+          <div class="doc-file-meta" id="mergeSummaryLabel">0 worksheets selected</div>
+          <button type="button" class="btn-primary" id="mergeXlsxBtn">Download Merged .XLSX</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Combine Excel Files</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload Workbooks:</strong> Add two or more `.xlsx` or `.xls` spreadsheets.</li>
+          <li><strong>Pick Worksheets:</strong> Toggle individual sheets on/off and customize tab names if desired.</li>
+          <li><strong>Export Unified .XLSX:</strong> Keep sheets as separate tabs or stack matching tables vertically into one sheet.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Automatic Duplicate Tab Naming</h3>
+        <p>When two workbooks both contain "Sheet1", Orbitstack automatically enforces unique Excel-safe tab names under the 31-character limit so Excel opens every file without warnings.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Merge Excel Files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Merge Excel Files combines multiple Microsoft Excel (.xlsx, .xls, and .xlsm) workbooks into one organized .xlsx file using SheetJS locally inside your browser.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>What is the difference between separate worksheet tabs and master sheet append modes?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Keep as separate worksheet tabs preserves each selected sheet as its own tab in the output workbook, whereas Combine selected sheets into one master tab stacks all rows vertically into a tab named Combined_Data.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>How does master tab append mode handle repeated header rows?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>When combining sheets vertically, Orbitstack keeps the first sheet's header row at row 1 and automatically skips identical leading header rows detected on subsequent sheets.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Can I exclude specific tabs or rename tabs before merging workbooks?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Yes, every discovered worksheet appears as an individual card with a checkbox and an editable tab name field (up to 31 characters) plus row and column counts.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>What happens if two Excel workbooks both have a tab named Sheet1?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>When keeping separate tabs, Orbitstack automatically enforces unique Excel-safe tab names (such as Sheet1 and Sheet1_2) under Excel's 31-character tab limit so Microsoft Excel opens the file without conflict warnings.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Which Excel formats can be uploaded into Merge Excel Files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Both modern OpenXML workbooks (.xlsx and .xlsm) and legacy binary .xls workbooks up to 50 MB per file are parsed cleanly client-side.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Are corporate financial sheets sent anywhere over the internet?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, all workbook reading, row extraction, and output .xlsx assembly run inside your browser memory without uploading spreadsheets.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are cell formulas, conditional formatting colors, or charts kept in the merged output?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>SheetJS exports clean cell values cleanly across tabs, while proprietary conditional fills, Excel charts, and VBA macros are omitted in community client-side export.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I add more workbooks after my initial selection?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, click + Add More Workbooks to append sheets from extra Excel files or Clear to reset the workspace.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>How do I export the merged Excel workbook as a PDF afterward?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Download your merged .xlsx and open it in Orbitstack Excel to PDF (/tools/document/excel-to-pdf) to generate a formatted multi-page PDF.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/merge-excel-files.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const catPills = document.querySelectorAll('.cat-pill');
   const searchChips = document.querySelectorAll('[data-search-term]');
   const heroSearchInput = document.getElementById('heroSearchInput');
-  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
 
   function getToolHref(tool) {
     if (window.OrbitstackRoutes && typeof window.OrbitstackRoutes.resolveHref === 'function') {
@@ -107,23 +106,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Accessible FAQ Accordion
-  function syncFaqAria(item, open) {
-    const qBtn = item.querySelector('.faq-question');
-    const ans = item.querySelector('.faq-answer');
-    item.classList.toggle('active', open);
-    if (qBtn) qBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (ans) ans.setAttribute('aria-hidden', open ? 'false' : 'true');
+  // Accessible FAQ Accordion delegated to shared js/faq.js
+  if (window.OrbitstackFaq && typeof window.OrbitstackFaq.init === 'function') {
+    window.OrbitstackFaq.init(document);
   }
-
-  faqItems.forEach((item) => {
-    const q = item.querySelector('.faq-question');
-    if (!q) return;
-    syncFaqAria(item, item.classList.contains('active'));
-    q.addEventListener('click', () => {
-      const isOpen = item.classList.contains('active');
-      faqItems.forEach((i) => syncFaqAria(i, false));
-      if (!isOpen) syncFaqAria(item, true);
-    });
-  });
 });

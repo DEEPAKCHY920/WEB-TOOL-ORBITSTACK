@@ -56,7 +56,96 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="../../../css/faq.css">
   <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack JPG to PNG Converter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack JPG to PNG is a client-side converter that turns .jpg and .jpeg images into lossless PNG files directly inside your browser without uploading photos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does converting a JPG to PNG automatically make the background transparent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, converting a solid JPG photo to PNG changes the container encoding to lossless PNG while keeping the existing solid pixels; transparent regions must be cut out separately in graphics software."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many JPG files can I convert to PNG at once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can upload up to 50 JPG or JPEG files per batch (up to 50 MB per image) and download converted PNGs individually or together via Download All ZIP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why convert a JPG image to PNG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG uses lossless compression so repeated edits, overlays, or UI screenshots do not introduce additional JPEG compression artifacts when saved multiple times."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the resulting PNG file often larger than the original JPG?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JPG discards subtle color variation using lossy compression, whereas lossless PNG encodes exact pixel grid values without quality loss, naturally producing larger files for complex photographs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Orbitstack JPG to PNG accept both .jpg and .jpeg extensions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the file validator and input picker accept both .jpg and .jpeg files cleanly (as well as standard image files up to 50 MB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are converted JPG files stored on any Orbitstack server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, decoding and PNG encoding execute inside your local browser memory via HTML5 Canvas and JavaScript."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is PNG quality unchanged even if a quality slider is shown for other formats?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PNG is strictly lossless, meaning pixel accuracy stays 100% faithful to the decoded input regardless of lossy quality controls used by JPG or WEBP."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download all converted PNGs in a single file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, after batch conversion completes, click Download All ZIP to bundle every exported .png file locally using JSZip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I convert JPG to PNG from a smartphone browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, select photos straight from your mobile gallery and save converted PNGs or ZIP archives directly onto your phone."
+      }
+    }
+  ]
+}
+  </script>
   <script src="../../../js/routes.js"></script>
 </head>
 <body>
@@ -184,21 +273,103 @@
       </div>
     </section>
 
-    <section class="tool-faq-section" id="faqs">
-      <h2>Frequently Asked Questions</h2>
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
       <div class="faq-item active">
-        <button type="button" class="faq-question">
-          <span>Are my images uploaded to convert formats?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack JPG to PNG Converter?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. Image decoding, canvas rendering, and ZIP packaging run 100% inside your browser.</div>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack JPG to PNG is a client-side converter that turns .jpg and .jpeg images into lossless PNG files directly inside your browser without uploading photos.</p>
+        </div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-question">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
           <span>Does converting a JPG to PNG automatically make the background transparent?</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="faq-answer">No. Standard JPG images contain no alpha transparency channel, so converted PNGs start opaque and support editing/transparency workflows cleanly with lossless PNG encoding.</div>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>No, converting a solid JPG photo to PNG changes the container encoding to lossless PNG while keeping the existing solid pixels; transparent regions must be cut out separately in graphics software.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>How many JPG files can I convert to PNG at once?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>You can upload up to 50 JPG or JPEG files per batch (up to 50 MB per image) and download converted PNGs individually or together via Download All ZIP.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Why convert a JPG image to PNG?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>PNG uses lossless compression so repeated edits, overlays, or UI screenshots do not introduce additional JPEG compression artifacts when saved multiple times.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Why is the resulting PNG file often larger than the original JPG?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>JPG discards subtle color variation using lossy compression, whereas lossless PNG encodes exact pixel grid values without quality loss, naturally producing larger files for complex photographs.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Does Orbitstack JPG to PNG accept both .jpg and .jpeg extensions?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>Yes, the file validator and input picker accept both .jpg and .jpeg files cleanly (as well as standard image files up to 50 MB).</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>Are converted JPG files stored on any Orbitstack server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>No, decoding and PNG encoding execute inside your local browser memory via HTML5 Canvas and JavaScript.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Why is PNG quality unchanged even if a quality slider is shown for other formats?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>PNG is strictly lossless, meaning pixel accuracy stays 100% faithful to the decoded input regardless of lossy quality controls used by JPG or WEBP.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Can I download all converted PNGs in a single file?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>Yes, after batch conversion completes, click Download All ZIP to bundle every exported .png file locally using JSZip.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Can I convert JPG to PNG from a smartphone browser?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, select photos straight from your mobile gallery and save converted PNGs or ZIP archives directly onto your phone.</p>
+        </div>
+      </div>
       </div>
     </section>
   </main>
@@ -211,6 +382,7 @@
   <script src="../../../js/tools/image/image-converter.js"></script>
   <script src="../../../js/tools-data.js"></script>
   <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
   <script src="../../../js/footer.js"></script>
 </body>
 </html>

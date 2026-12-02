@@ -1,0 +1,215 @@
+/* ==========================================================================
+   ORBITSTACK TOOLS - SHARED FAQ SECTION & ACCESSIBLE ACCORDION STYLES
+   ========================================================================== */
+
+.orbit-faq-section,
+.tool-faq-section {
+  margin-top: 48px;
+  padding: 36px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.orbit-faq-header,
+.tool-faq-section .orbit-faq-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.orbit-faq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full, 999px);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.orbit-faq-section h2,
+.tool-faq-section h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 8px;
+}
+
+.orbit-faq-subtitle {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+.orbit-faq-list,
+.tool-faq-section .orbit-faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item,
+.tool-faq-section .faq-item,
+.orbit-faq-section .faq-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md, 12px);
+  overflow: hidden;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  margin-bottom: 0;
+}
+
+.faq-item:hover,
+.tool-faq-section .faq-item:hover,
+.orbit-faq-section .faq-item:hover {
+  border-color: var(--border-focus, rgba(103, 56, 232, 0.35));
+}
+
+.faq-item.active,
+.tool-faq-section .faq-item.active,
+.orbit-faq-section .faq-item.active {
+  background: var(--bg-card);
+  border-color: var(--primary);
+  box-shadow: 0 6px 20px rgba(103, 56, 232, 0.09);
+}
+
+.faq-question,
+.tool-faq-section .faq-question,
+.orbit-faq-section .faq-question {
+  width: 100%;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+.faq-question:hover,
+.tool-faq-section .faq-question:hover,
+.orbit-faq-section .faq-question:hover {
+  color: var(--primary);
+}
+
+.faq-question:focus-visible,
+.tool-faq-section .faq-question:focus-visible,
+.orbit-faq-section .faq-question:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.faq-question svg,
+.tool-faq-section .faq-question svg,
+.orbit-faq-section .faq-question svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.faq-item.active .faq-question svg,
+.tool-faq-section .faq-item.active .faq-question svg,
+.orbit-faq-section .faq-item.active .faq-question svg {
+  transform: rotate(180deg);
+}
+
+.faq-answer,
+.tool-faq-section .faq-answer,
+.orbit-faq-section .faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 20px;
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.22s ease;
+  opacity: 0;
+}
+
+.faq-item.active .faq-answer,
+.tool-faq-section .faq-item.active .faq-answer,
+.orbit-faq-section .faq-item.active .faq-answer {
+  max-height: 460px;
+  padding: 0 20px 18px;
+  opacity: 1;
+}
+
+.faq-answer p {
+  margin: 0 0 8px;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer ol,
+.faq-answer ul {
+  margin: 6px 0 0 18px;
+  padding: 0;
+}
+
+.faq-answer li {
+  margin-bottom: 4px;
+}
+
+.faq-answer code {
+  background: var(--primary-light);
+  color: var(--primary);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+[data-theme="dark"] .faq-item.active,
+[data-theme="dark"] .tool-faq-section .faq-item.active,
+[data-theme="dark"] .orbit-faq-section .faq-item.active {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+  .orbit-faq-section,
+  .tool-faq-section {
+    padding: 22px 16px;
+    margin-top: 32px;
+  }
+
+  .faq-question,
+  .tool-faq-section .faq-question,
+  .orbit-faq-section .faq-question {
+    padding: 14px 16px;
+    font-size: 0.93rem;
+  }
+
+  .faq-answer,
+  .tool-faq-section .faq-answer,
+  .orbit-faq-section .faq-answer {
+    padding: 0 16px;
+    font-size: 0.88rem;
+  }
+
+  .faq-item.active .faq-answer,
+  .tool-faq-section .faq-item.active .faq-answer,
+  .orbit-faq-section .faq-item.active .faq-answer {
+    padding: 0 16px 14px;
+  }
+}

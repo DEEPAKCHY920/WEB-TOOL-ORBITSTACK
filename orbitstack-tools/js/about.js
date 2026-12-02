@@ -5,33 +5,9 @@
 (function () {
   'use strict';
   document.addEventListener('DOMContentLoaded', () => {
-    const faqItems = Array.from(document.querySelectorAll('.about-faq-list .faq-item'));
-    function setFaqState(item, expanded) {
-      const btn = item.querySelector('.faq-question');
-      const panel = item.querySelector('.faq-answer');
-      item.classList.toggle('active', expanded);
-      if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      if (panel) panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+    if (window.OrbitstackFaq && typeof window.OrbitstackFaq.init === 'function') {
+      window.OrbitstackFaq.init(document);
     }
-    faqItems.forEach((item, index) => {
-      const btn = item.querySelector('.faq-question');
-      if (!btn) return;
-      setFaqState(item, item.classList.contains('active'));
-      btn.addEventListener('click', () => {
-        const isOpen = item.classList.contains('active');
-        faqItems.forEach((other) => setFaqState(other, false));
-        if (!isOpen) setFaqState(item, true);
-      });
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          faqItems[(index + 1) % faqItems.length]?.querySelector('.faq-question')?.focus();
-        } else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          faqItems[(index - 1 + faqItems.length) % faqItems.length]?.querySelector('.faq-question')?.focus();
-        }
-      });
-    });
 
     // Ensure all reveals remain visible by default; animate smoothly only when IntersectionObserver is available
     const revealEls = document.querySelectorAll('.about-reveal');

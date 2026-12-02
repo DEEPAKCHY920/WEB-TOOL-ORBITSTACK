@@ -72,7 +72,47 @@
       "headers": { "Location": "/tools/json-formatter" }
     },
     {
-      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/([a-z0-9-]+)(?:\\.html)?$",
+      "src": "^/tools/add-pages-to-pdf(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+    },
+    {
+      "src": "^/(?:html/)?tools/pdf/add-pages-to-pdf\\.html$",
+      "status": 301,
+      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+    },
+    {
+      "src": "^/html/tools/pdf/add-pages-to-pdf$",
+      "status": 301,
+      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+    },
+    {
+      "src": "^/(?:html/)?pages/document-tools(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/document-tools" }
+    },
+    {
+      "src": "^/(?:tools/)?document-tools\\.html$",
+      "status": 301,
+      "headers": { "Location": "/document-tools" }
+    },
+    {
+      "src": "^/tools/document-tools$",
+      "status": 301,
+      "headers": { "Location": "/document-tools" }
+    },
+    {
+      "src": "^/(?:html/)?tools/document/([a-z0-9-]+)\\.html$",
+      "status": 301,
+      "headers": { "Location": "/tools/document/$1" }
+    },
+    {
+      "src": "^/html/tools/document/([a-z0-9-]+)$",
+      "status": 301,
+      "headers": { "Location": "/tools/document/$1" }
+    },
+    {
+      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/(?!add-pages-to-pdf$)([a-z0-9-]+)(?:\\.html)?$",
       "status": 301,
       "headers": { "Location": "/tools/$1" }
     },
@@ -96,8 +136,17 @@
       "dest": "/html/tools/image/$1.html"
     },
     {
+      "src": "^/tools/pdf/add-pages-to-pdf$",
+      "dest": "/html/tools/pdf/add-pages-to-pdf.html"
+    },
+    {
       "src": "^/tools/(image-to-pdf|jpg-to-pdf|pdf-to-jpg|merge-pdf|compress-pdf|split-pdf|rotate-pdf|word-to-pdf)$",
       "dest": "/html/tools/pdf/$1.html"
+    },
+    { "src": "^/document-tools$", "dest": "/html/pages/document-tools.html" },
+    {
+      "src": "^/tools/document/(merge-word-documents|word-to-txt|word-to-html|excel-to-pdf|csv-to-excel|merge-excel-files|powerpoint-to-pdf|powerpoint-to-images|merge-powerpoint|text-diff-checker|remove-duplicate-lines|markdown-editor|extract-images-from-word|compare-word-documents|document-metadata-viewer)$",
+      "dest": "/html/tools/document/$1.html"
     },
     {
       "src": "^/tools/(developer-tools|json-formatter|qr-code-generator|word-counter)$",

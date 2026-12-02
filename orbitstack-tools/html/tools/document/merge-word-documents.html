@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merge Word Documents (.docx) Online Free | Orbitstack Tools</title>
+
+  <meta name="description" content="Combine multiple Microsoft Word (.docx) files into one clean, valid OpenXML Word document in custom order directly inside your browser.">
+  <meta name="keywords" content="Merge Word Documents, Combine DOCX Files, Join Word Files Online, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/document/merge-word-documents">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merge Word Documents (.docx) Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Reorder and merge multiple .docx files into a single valid Microsoft Word document privately in your browser.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/document/merge-word-documents">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/document-tool-pages.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Merge Word Documents",
+    "url": "https://tools.orbitstack.in/tools/document/merge-word-documents",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Merge multiple Word (.docx) documents cleanly in custom sequence using client-side OpenXML assembly.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Orbitstack Merge Word Documents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Orbitstack Merge Word Documents combines two or more Microsoft Word (.docx) files into a single valid OpenXML Word document inside your browser using Mammoth.js, docx, and SortableJS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reorder and merge multiple DOCX files online?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drop 2 or more .docx files into the workspace, arrange the order using drag handles or Up/Down arrows, optionally check Insert page break between documents, enter an Output Name, and click Merge Word Documents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What Word formatting elements are preserved in the merged DOCX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Headings (H1–H4), bold, italic, underline runs, inline code styles, clickable external hyperlinks, bulleted and numbered lists, tables, and embedded raster images (PNG/JPEG/WebP converted to PNG) are reconstructed cleanly in the merged .docx."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Orbitstack rebuild the OpenXML package instead of joining XML directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Naively pasting raw word/document.xml nodes across DOCX files causes relationship ID (rId) and image-reference collisions that corrupt Word files. Reassembling cleanly with docx generates conflict-free relationships."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I insert a clean page break between each merged document?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, leaving Insert page break between documents enabled inserts a true docx PageBreak before each appended document so sections start cleanly at the top of a new page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Merge Word Documents accept legacy binary .doc files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, files with legacy OLE2 binary .doc headers (D0 CF 11 E0) are rejected cleanly because JavaScript needs OpenXML ZIP .docx structure; re-save .doc files as .docx first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the maximum file size per DOCX upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each uploaded .docx document can be up to 50 MB and is validated for ZIP magic bytes and word/ package integrity before queueing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are headers, footers, and floating TextBoxes kept identically when merging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, advanced Microsoft Word headers, footers, SmartArt diagrams, tracked revisions, and floating shapes are simplified or omitted to ensure clean, corruption-free OpenXML assembly across heterogeneous files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are confidential contracts uploaded to a server during merging?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, parsing, image normalization, and .docx packaging execute completely inside local browser memory with zero network file uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will the merged .docx file open without errors in Microsoft Word and Google Docs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, the exported OpenXML .docx conforms to standard WordprocessingML schema and opens cleanly in Microsoft Word, Google Docs, and LibreOffice Writer."
+      }
+    }
+  ]
+}
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/document-tools">Document Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Merge Word Documents</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        </div>
+        <h1 class="tool-page-title">Merge Word <span class="gradient-text">Documents</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Combine multiple `.docx` files into one clean Microsoft Word document with drag-and-drop ordering.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="docxMultiInput" accept=".docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" multiple style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="doc-honesty-banner">
+        <strong>Clean OpenXML Assembly:</strong> Preserves headings, formatted text (bold, italic, underline), lists, tables, and embedded images into a fresh valid <code>.docx</code> archive. Advanced Word headers/footers or floating shapes are simplified to avoid XML relationship conflicts.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload multiple Word DOCX files">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop 2 or more Word (.docx) files here</h3>
+        <p>Reorder documents before combining them cleanly into a unified Word file</p>
+        <button type="button" class="btn-upload-action" id="chooseFilesBtn">Select DOCX Files</button>
+      </div>
+
+      <div id="filesSection" style="display: none;">
+        <div class="doc-controls-bar">
+          <div class="doc-controls-group">
+            <label class="doc-inline-field" style="cursor: pointer;">
+              <input type="checkbox" id="pageBreakBetweenDocs" checked>
+              <span>Insert page break between documents</span>
+            </label>
+            <div class="doc-inline-field">
+              <label for="mergedFilenameInput">Output Name</label>
+              <input type="text" id="mergedFilenameInput" class="field-input" value="orbitstack-merged-word">
+            </div>
+          </div>
+          <div class="doc-controls-group">
+            <button type="button" class="btn-outline-sm" id="addMoreBtn">+ Add More DOCX</button>
+            <button type="button" class="btn-outline-sm" id="clearQueueBtn">Clear</button>
+          </div>
+        </div>
+
+        <ul class="merge-files-list" id="filesQueueList"></ul>
+
+        <div class="merge-action-bar">
+          <div class="doc-file-meta" id="queueSummaryLabel">0 documents queued</div>
+          <button type="button" class="btn-primary" id="mergeBtn">Merge Word Documents</button>
+        </div>
+      </div>
+
+      <div class="merge-success-card" id="successCard" style="display: none;">
+        <h3>Word Documents Merged Successfully!</h3>
+        <div class="result-stats-grid">
+          <div class="result-stat-card">
+            <div class="result-stat-label">Filename</div>
+            <div class="result-stat-value" id="resFileName">merged.docx</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="result-stat-label">Combined Files</div>
+            <div class="result-stat-value" id="resDocCount">0</div>
+          </div>
+          <div class="result-stat-card">
+            <div class="result-stat-label">Output Size</div>
+            <div class="result-stat-value" id="resFileSize">0 KB</div>
+          </div>
+        </div>
+        <div class="result-actions-row">
+          <button type="button" class="btn-primary" id="downloadMergedBtn">Download Merged .DOCX</button>
+          <button type="button" class="btn-outline-sm" id="mergeAnotherBtn">Merge More Files</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Merge Word Files</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Select DOCX Files:</strong> Upload two or more `.docx` documents.</li>
+          <li><strong>Arrange Sequence:</strong> Drag handles or use Move Up/Down buttons to set the exact order.</li>
+          <li><strong>Combine &amp; Download:</strong> Generate a structurally clean `.docx` ready for Microsoft Word or Google Docs.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Structural Conflict Prevention</h3>
+        <p>Simply concatenating raw `word/document.xml` files corrupts Word documents when relationship IDs collide. Orbitstack rebuilds unified OpenXML packages safely with unique media IDs.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Verified details on supported formats, browser processing, limits, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+      <div class="faq-item active">
+        <button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1">
+          <span>What is Orbitstack Merge Word Documents?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false">
+          <p>Orbitstack Merge Word Documents combines two or more Microsoft Word (.docx) files into a single valid OpenXML Word document inside your browser using Mammoth.js, docx, and SortableJS.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2">
+          <span>How do I reorder and merge multiple DOCX files online?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true">
+          <p>Drop 2 or more .docx files into the workspace, arrange the order using drag handles or Up/Down arrows, optionally check Insert page break between documents, enter an Output Name, and click Merge Word Documents.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3">
+          <span>What Word formatting elements are preserved in the merged DOCX?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true">
+          <p>Headings (H1–H4), bold, italic, underline runs, inline code styles, clickable external hyperlinks, bulleted and numbered lists, tables, and embedded raster images (PNG/JPEG/WebP converted to PNG) are reconstructed cleanly in the merged .docx.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4">
+          <span>Why does Orbitstack rebuild the OpenXML package instead of joining XML directly?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true">
+          <p>Naively pasting raw word/document.xml nodes across DOCX files causes relationship ID (rId) and image-reference collisions that corrupt Word files. Reassembling cleanly with docx generates conflict-free relationships.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5">
+          <span>Can I insert a clean page break between each merged document?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true">
+          <p>Yes, leaving Insert page break between documents enabled inserts a true docx PageBreak before each appended document so sections start cleanly at the top of a new page.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6">
+          <span>Does Merge Word Documents accept legacy binary .doc files?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true">
+          <p>No, files with legacy OLE2 binary .doc headers (D0 CF 11 E0) are rejected cleanly because JavaScript needs OpenXML ZIP .docx structure; re-save .doc files as .docx first.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7">
+          <span>What is the maximum file size per DOCX upload?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true">
+          <p>Each uploaded .docx document can be up to 50 MB and is validated for ZIP magic bytes and word/ package integrity before queueing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8">
+          <span>Are headers, footers, and floating TextBoxes kept identically when merging?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true">
+          <p>No, advanced Microsoft Word headers, footers, SmartArt diagrams, tracked revisions, and floating shapes are simplified or omitted to ensure clean, corruption-free OpenXML assembly across heterogeneous files.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9">
+          <span>Are confidential contracts uploaded to a server during merging?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true">
+          <p>No, parsing, image normalization, and .docx packaging execute completely inside local browser memory with zero network file uploads.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10">
+          <span>Will the merged .docx file open without errors in Microsoft Word and Google Docs?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true">
+          <p>Yes, the exported OpenXML .docx conforms to standard WordprocessingML schema and opens cleanly in Microsoft Word, Google Docs, and LibreOffice Writer.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+  <script src="../../../js/tools/document/document-core.js"></script>
+  <script src="../../../js/tools/document/merge-word-documents.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>
