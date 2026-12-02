@@ -12,6 +12,9 @@
   window.__orbitstackNavbarInitialized = true;
 
   const THEME_KEY = 'orbitstack_theme';
+  const CURRENT_SCRIPT_SRC = (typeof document !== 'undefined' && document.currentScript && document.currentScript.src)
+    ? document.currentScript.src
+    : '';
 
   /* ------------------------------------------------------------------ *
    * CLEAN-URL FALLBACK TABLE (delegates to window.OrbitstackRoutes first)
@@ -125,6 +128,11 @@
   }
 
   function logoSrc() {
+    if (CURRENT_SCRIPT_SRC) {
+      try {
+        return new URL('../assets/logo/logo.svg', CURRENT_SCRIPT_SRC).href;
+      } catch (e) {}
+    }
     if (isLocalSubfolder()) {
       const p = (window.location.pathname || '/').replace(/\\/g, '/');
       if (p.includes('/html/pages/legal/') || /\/html\/tools\/(image|pdf|developer|document)\//.test(p)) {
@@ -135,6 +143,14 @@
       return 'assets/logo/logo.svg';
     }
     return '/assets/logo/logo.svg';
+  }
+
+  function logoMarkup(heightPx) {
+    const src = logoSrc();
+    const h = heightPx || 36;
+    const w = Math.round((200 / 48) * h);
+    const fallbackSvg = `<svg viewBox="0 0 200 48" width="${w}" height="${h}" class="nav-logo-img" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none;"><defs><linearGradient id="nbOrbitGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#6738E8"/></linearGradient><linearGradient id="nbRingGrad" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#4C1D95"/></linearGradient></defs><circle cx="24" cy="24" r="14" fill="url(#nbOrbitGrad)"/><circle cx="20" cy="19" r="4.5" fill="#FFFFFF" fill-opacity="0.35"/><path d="M 7 31 C 3 24, 7 15, 17 10 C 27 5, 39 8, 43 14" stroke="url(#nbRingGrad)" stroke-width="3" stroke-linecap="round" opacity="0.4"/><ellipse cx="24" cy="24" rx="20" ry="7.5" transform="rotate(-30 24 24)" stroke="#6738E8" stroke-width="3.2" stroke-linecap="round" fill="none"/><circle cx="39" cy="16" r="3" fill="#6738E8" stroke="#FFFFFF" stroke-width="1.5"/><text x="56" y="31" font-family="'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="24" fill="#11152D" letter-spacing="-0.5">Orbit<tspan fill="#6738E8">stack</tspan></text></svg>`;
+    return `<img src="${src}" alt="Orbitstack Logo" class="nav-logo-img" width="${w}" height="${h}" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='block';">${fallbackSvg}`;
   }
 
   /* ------------------------------------------------------------------ *
@@ -253,12 +269,11 @@
   }
 
   function buildHeaderMarkup() {
-    const logo = logoSrc();
     return `
       <div class="site-container">
         <nav class="navbar" aria-label="Main Navigation">
           <a href="${hrefFor('home')}" class="nav-brand" aria-label="Orbitstack Tools Home">
-            <img src="${logo}" alt="Orbitstack Logo" class="nav-logo-img" width="150" height="36">
+            ${logoMarkup(36)}
           </a>
 
           <ul class="nav-menu">
@@ -309,13 +324,12 @@
   }
 
   function buildMobileDrawerMarkup() {
-    const logo = logoSrc();
     return `
       <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation" aria-hidden="true">
         <div class="mobile-drawer-content">
           <div class="mobile-drawer-header">
             <a href="${hrefFor('home')}" aria-label="Orbitstack Tools Home">
-              <img src="${logo}" alt="Orbitstack" style="height: 32px;">
+              ${logoMarkup(32)}
             </a>
             <button type="button" class="modal-close-btn" id="mobileDrawerClose" aria-label="Close mobile menu" style="position: static;">&times;</button>
           </div>
