@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JPG to PDF Converter - Convert JPEG Photos to PDF Free | Orbitstack Tools</title>
+  
+  <meta name="description" content="Convert JPG and JPEG photos into crisp, print-ready PDF files instantly. 100% free client-side JPG to PDF converter with page sizing, margins, and zero uploads.">
+  <meta name="keywords" content="JPG to PDF, JPEG to PDF, Convert JPG to PDF Online, Photos to PDF, Free JPG to PDF Converter, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/jpg-to-pdf">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JPG to PDF Converter - Orbitstack Tools">
+  <meta property="og:description" content="Convert JPG and JPEG photos into organized, customizable PDF documents directly in your browser.">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/jpg-to-pdf">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack JPG to PDF Converter",
+    "url": "https://tools.orbitstack.in/tools/jpg-to-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Convert JPG and JPEG photos into high-quality PDF files 100% locally in your browser.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../../css/footer.css">
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">JPG to PDF</span>
+    </nav>
+
+    <!-- Header -->
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <h1 class="tool-page-title">JPG to PDF <span class="gradient-text">Converter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Convert JPG and JPEG photographs into clean, printable PDF documents in seconds—100% client-side and private.</p>
+
+      <div class="hero-trust-row" style="display: flex; justify-content: center; gap: 24px;">
+        <div class="trust-item"><span class="trust-check">✓</span><span>100% Free</span></div>
+        <div class="trust-item"><span class="trust-check">✓</span><span>No Registration</span></div>
+        <div class="trust-item"><span class="trust-check">✓</span><span>Secure & Private</span></div>
+      </div>
+    </section>
+
+    <!-- CORE CONVERTER WORKSPACE -->
+    <section class="converter-card" id="converter" data-mode="jpg-only">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none; margin-bottom: 16px;" role="alert"></div>
+      <div class="converter-grid">
+        <div class="converter-main-col">
+          <input type="file" id="fileInput" multiple accept="image/jpeg,.jpg,.jpeg" style="display: none;">
+
+          <div class="upload-dropzone" id="dropzone" role="button" tabindex="0">
+            <div class="dropzone-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 16l-4-4-4 4"/>
+                <path d="M12 12v9"/>
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+              </svg>
+            </div>
+            <h2 class="dropzone-title">Drag & Drop JPG / JPEG Photos Here</h2>
+            <p class="dropzone-sub">or click to upload from your device</p>
+            <button type="button" class="btn-choose" id="chooseFilesBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span>Choose JPG Files</span>
+            </button>
+            <p class="dropzone-meta">Supported formats: JPG, JPEG &nbsp;|&nbsp; Max 50 photos</p>
+          </div>
+
+          <div class="upload-stats-bar" id="uploadStats">
+            <div class="stats-badges">
+              <span class="badge-tag" id="imageCountBadge">0 images</span>
+              <span id="totalSizeBadge">0 MB</span>
+            </div>
+            <div class="stats-actions">
+              <button type="button" class="btn-sm-outline" id="addMoreBtn">+ Add More</button>
+              <button type="button" class="btn-sm-danger" id="clearAllBtn">Clear All</button>
+            </div>
+          </div>
+
+          <div class="thumbnails-tray">
+            <div class="preview-container" id="previewContainer"></div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <aside class="converter-sidebar">
+          <div class="settings-panel">
+            <div class="settings-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>PDF Settings</span>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="pageSize">Page Size</label>
+              <select id="pageSize" class="form-select no-icon" style="padding-left: 12px;">
+                <option value="a4" selected>A4 (210 × 297 mm)</option>
+                <option value="a3">A3 (297 × 420 mm)</option>
+                <option value="a5">A5 (148 × 210 mm)</option>
+                <option value="letter">Letter (216 × 279 mm)</option>
+                <option value="legal">Legal (216 × 356 mm)</option>
+                <option value="original">Original Image Size</option>
+                <option value="custom">Custom Size</option>
+              </select>
+              <div class="custom-dimensions-grid" id="customDimensionsGroup" style="display: none; margin-top: 8px;">
+                <input type="number" id="customWidth" class="form-input no-icon" placeholder="Width (mm)" value="210">
+                <input type="number" id="customHeight" class="form-input no-icon" placeholder="Height (mm)" value="297">
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label">Orientation</label>
+              <div class="orientation-toggle">
+                <button type="button" class="orientation-btn active" id="orientationPortrait">Portrait</button>
+                <button type="button" class="orientation-btn" id="orientationLandscape">Landscape</button>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="imageFit">Image Fit</label>
+              <select id="imageFit" class="form-select no-icon" style="padding-left: 12px;">
+                <option value="fit" selected>Fit to Page</option>
+                <option value="fill">Fill Page</option>
+                <option value="original">Original Size</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="pageMargin">Page Margin</label>
+              <select id="pageMargin" class="form-select no-icon" style="padding-left: 12px;">
+                <option value="medium" selected>Medium (20 mm)</option>
+                <option value="none">No Margin (0 mm)</option>
+                <option value="small">Small (10 mm)</option>
+                <option value="large">Large (30 mm)</option>
+                <option value="custom">Custom</option>
+              </select>
+              <div id="customMarginGroup" style="display: none; margin-top: 8px;">
+                <input type="number" id="customMargin" class="form-input no-icon" placeholder="Margin (mm)" value="15" min="0" max="100">
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="imageQuality">Image Quality</label>
+              <select id="imageQuality" class="form-select no-icon" style="padding-left: 12px;">
+                <option value="0.95">High Quality (95%)</option>
+                <option value="0.88" selected>Balanced Quality (88%)</option>
+                <option value="0.70">Compact Size (70%)</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label class="setting-label" for="pdfFileName">Output Filename</label>
+              <input type="text" id="pdfFileName" class="form-input no-icon" value="orbitstack-jpg-to-pdf.pdf" placeholder="orbitstack-jpg-to-pdf.pdf" style="padding-left: 12px;">
+            </div>
+
+            <button type="button" class="btn-convert-main" id="convertBtn" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+              <span>Convert to PDF</span>
+            </button>
+
+            <div class="progress-wrapper" id="progressWrapper">
+              <div class="progress-header">
+                <span id="progressStatus">Converting...</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS & FAQ -->
+    <article class="tool-guide-card">
+      <h2>How to Convert JPG to PDF with Orbitstack</h2>
+      <ol>
+        <li><strong>Upload your JPG photos:</strong> Click "Choose JPG Files" or drag and drop up to 50 JPG or JPEG photos into the workspace.</li>
+        <li><strong>Customize your PDF settings:</strong> Select page size (A4, Letter, Original Image Size, or Custom), orientation (Portrait/Landscape), image fit, compression quality, and page margins. Rearrange page order by dragging thumbnail cards or clicking the arrow controls.</li>
+        <li><strong>Convert and Download:</strong> Click "Convert to PDF" to generate and automatically download your clean PDF document. Everything stays inside your browser with zero uploads.</li>
+      </ol>
+    </article>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Does this tool accept both .jpg and .jpeg extensions?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Both <code>.jpg</code> and <code>.jpeg</code> files are supported, up to 50 photos per PDF. If you need PNG or WEBP support, try our <a href="/tools/image-to-pdf">Image to PDF</a> tool.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>How do I reorder or rotate images before creating the PDF?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Drag any image thumbnail card to reorder pages, or use the quick move buttons on each card. Each card shows its live page number.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Are my images uploaded to any external server?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">No. Image decoding, canvas rendering, and PDF generation via jsPDF run 100% locally on your device.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <h2 class="success-modal-title" style="text-align: center; margin-bottom: 8px;">PDF Created!</h2>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Your PDF was generated successfully.</p>
+      <div class="success-stats-box">
+        <div class="success-stat-item"><span class="label">Document:</span><span class="val" id="successFileName">orbitstack.pdf</span></div>
+        <div class="success-stat-item"><span class="label">Pages:</span><span class="val" id="successPageCount">0</span></div>
+        <div class="success-stat-item"><span class="label">Size:</span><span class="val" id="successFileSize">0 KB</span></div>
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-primary-block" id="downloadPdfBtn">Download PDF Again</button>
+        <button type="button" class="btn-secondary-block" id="previewPdfBtn">Preview in New Tab</button>
+        <button type="button" class="btn-secondary-block" id="convertAnotherBtn">Convert Another File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/image-to-pdf.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

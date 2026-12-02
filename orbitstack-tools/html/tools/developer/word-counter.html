@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Counter & Character Statistics Online | Orbitstack Tools</title>
+  
+  <meta name="description" content="Free online word counter, character counter, reading time calculator, and text case converter. Instant real-time text analysis.">
+  <meta name="keywords" content="Word Counter, Character Counter, Reading Time Estimator, Case Converter, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/word-counter">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Word Counter",
+    "url": "https://tools.orbitstack.in/tools/word-counter",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=developer">Text Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Word Counter</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Free Online Tool</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        </div>
+        <h1 class="tool-page-title">Word <span class="gradient-text">Counter</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Analyze words, characters, sentences, reading time, and convert text case in real time.</p>
+    </section>
+
+    <!-- WORKSPACE -->
+    <section class="tool-workspace-card">
+      <!-- Live Metrics Bar -->
+      <div class="word-stats-grid">
+        <div class="word-stat-card">
+          <div class="word-stat-label">WORDS</div>
+          <div id="statWords" class="word-stat-value word-stat-value--primary">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">CHARACTERS</div>
+          <div id="statChars" class="word-stat-value">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">NO SPACES</div>
+          <div id="statCharsNoSpaces" class="word-stat-value">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">SENTENCES</div>
+          <div id="statSentences" class="word-stat-value">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">PARAGRAPHS</div>
+          <div id="statParagraphs" class="word-stat-value">0</div>
+        </div>
+        <div class="word-stat-card">
+          <div class="word-stat-label">READING TIME</div>
+          <div id="statReadingTime" class="word-stat-value word-stat-value--success">0 min</div>
+        </div>
+      </div>
+
+      <!-- Text Input Area -->
+      <textarea id="textInput" class="field-textarea" style="min-height: 240px; font-size: 1rem; line-height: 1.7;" placeholder="Paste or type your content here to start counting words and characters..."></textarea>
+
+      <!-- Case Conversions Toolbar -->
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-outline" id="btnUppercase" style="padding: 7px 14px; font-size: 0.85rem;">UPPERCASE</button>
+          <button type="button" class="btn-outline" id="btnLowercase" style="padding: 7px 14px; font-size: 0.85rem;">lowercase</button>
+          <button type="button" class="btn-outline" id="btnTitleCase" style="padding: 7px 14px; font-size: 0.85rem;">Title Case</button>
+          <button type="button" class="btn-outline" id="btnSentenceCase" style="padding: 7px 14px; font-size: 0.85rem;">Sentence case</button>
+          <button type="button" class="btn-outline" id="btnSlugify" style="padding: 7px 14px; font-size: 0.85rem;">slug-url</button>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-primary" id="btnCopyText" style="padding: 7px 16px; font-size: 0.85rem;">Copy Text</button>
+          <button type="button" class="btn-outline" id="btnClearText" style="padding: 7px 14px; font-size: 0.85rem; color: var(--danger);">Clear</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../../js/tools/developer/word-counter.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

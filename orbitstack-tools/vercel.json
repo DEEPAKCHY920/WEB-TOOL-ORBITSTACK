@@ -1,137 +1,109 @@
 {
   "version": 2,
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    { "source": "/pages/about", "destination": "/about", "statusCode": 301 },
-    { "source": "/pages/about.html", "destination": "/about", "statusCode": 301 },
-    { "source": "/pages/contact", "destination": "/contact", "statusCode": 301 },
-    { "source": "/pages/contact.html", "destination": "/contact", "statusCode": 301 },
-    { "source": "/pages/help", "destination": "/help", "statusCode": 301 },
-    { "source": "/pages/help.html", "destination": "/help", "statusCode": 301 },
-
-    { "source": "/pages/categories/all-tools", "destination": "/tools/all-tools", "statusCode": 301 },
-    { "source": "/pages/categories/all-tools.html", "destination": "/tools/all-tools", "statusCode": 301 },
-    { "source": "/all-tools", "destination": "/tools/all-tools", "statusCode": 301 },
-    { "source": "/all-tools.html", "destination": "/tools/all-tools", "statusCode": 301 },
-
-    { "source": "/pages/legal/privacy-policy", "destination": "/privacy-policy", "statusCode": 301 },
-    { "source": "/pages/legal/privacy-policy.html", "destination": "/privacy-policy", "statusCode": 301 },
-    { "source": "/pages/legal/terms", "destination": "/terms", "statusCode": 301 },
-    { "source": "/pages/legal/terms.html", "destination": "/terms", "statusCode": 301 },
-    { "source": "/pages/legal/disclaimer", "destination": "/disclaimer", "statusCode": 301 },
-    { "source": "/pages/legal/disclaimer.html", "destination": "/disclaimer", "statusCode": 301 },
-    { "source": "/pages/legal/cookie-policy", "destination": "/cookie-policy", "statusCode": 301 },
-    { "source": "/pages/legal/cookie-policy.html", "destination": "/cookie-policy", "statusCode": 301 },
-    { "source": "/pages/legal/copyright-policy", "destination": "/copyright-policy", "statusCode": 301 },
-    { "source": "/pages/legal/copyright-policy.html", "destination": "/copyright-policy", "statusCode": 301 },
-
-    { "source": "/tools/image/image-compressor", "destination": "/tools/image-compressor", "statusCode": 301 },
-    { "source": "/tools/image/image-compressor.html", "destination": "/tools/image-compressor", "statusCode": 301 },
-    { "source": "/tools/image/image-resizer", "destination": "/tools/image-resizer", "statusCode": 301 },
-    { "source": "/tools/image/image-resizer.html", "destination": "/tools/image-resizer", "statusCode": 301 },
-    { "source": "/tools/image/image-cropper", "destination": "/tools/image-cropper", "statusCode": 301 },
-    { "source": "/tools/image/image-cropper.html", "destination": "/tools/image-cropper", "statusCode": 301 },
-    { "source": "/tools/image/image-editor", "destination": "/tools/image-editor", "statusCode": 301 },
-    { "source": "/tools/image/image-editor.html", "destination": "/tools/image-editor", "statusCode": 301 },
-    { "source": "/tools/image/image-converter", "destination": "/tools/image-converter", "statusCode": 301 },
-    { "source": "/tools/image/image-converter.html", "destination": "/tools/image-converter", "statusCode": 301 },
-    { "source": "/tools/image/image-to-webp", "destination": "/tools/image-to-webp", "statusCode": 301 },
-    { "source": "/tools/image/image-to-webp.html", "destination": "/tools/image-to-webp", "statusCode": 301 },
-    { "source": "/tools/image/jpg-to-png", "destination": "/tools/jpg-to-png", "statusCode": 301 },
-    { "source": "/tools/image/jpg-to-png.html", "destination": "/tools/jpg-to-png", "statusCode": 301 },
-    { "source": "/tools/image/png-to-jpg", "destination": "/tools/png-to-jpg", "statusCode": 301 },
-    { "source": "/tools/image/png-to-jpg.html", "destination": "/tools/png-to-jpg", "statusCode": 301 },
-    { "source": "/tools/image/webp-to-jpg", "destination": "/tools/webp-to-jpg", "statusCode": 301 },
-    { "source": "/tools/image/webp-to-jpg.html", "destination": "/tools/webp-to-jpg", "statusCode": 301 },
-
-    { "source": "/tools/pdf/image-to-pdf", "destination": "/tools/image-to-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/image-to-pdf.html", "destination": "/tools/image-to-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/jpg-to-pdf", "destination": "/tools/jpg-to-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/jpg-to-pdf.html", "destination": "/tools/jpg-to-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/pdf-to-jpg", "destination": "/tools/pdf-to-jpg", "statusCode": 301 },
-    { "source": "/tools/pdf/pdf-to-jpg.html", "destination": "/tools/pdf-to-jpg", "statusCode": 301 },
-    { "source": "/tools/pdf/merge-pdf", "destination": "/tools/merge-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/merge-pdf.html", "destination": "/tools/merge-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/compress-pdf", "destination": "/tools/compress-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/compress-pdf.html", "destination": "/tools/compress-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/split-pdf", "destination": "/tools/split-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/split-pdf.html", "destination": "/tools/split-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/rotate-pdf", "destination": "/tools/rotate-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/rotate-pdf.html", "destination": "/tools/rotate-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/word-to-pdf", "destination": "/tools/word-to-pdf", "statusCode": 301 },
-    { "source": "/tools/pdf/word-to-pdf.html", "destination": "/tools/word-to-pdf", "statusCode": 301 },
-
-    { "source": "/tools/developer/developer-tools", "destination": "/tools/developer-tools", "statusCode": 301 },
-    { "source": "/tools/developer/developer-tools.html", "destination": "/tools/developer-tools", "statusCode": 301 },
-    { "source": "/tools/developer/json-formatter", "destination": "/tools/json-formatter", "statusCode": 301 },
-    { "source": "/tools/developer/json-formatter.html", "destination": "/tools/json-formatter", "statusCode": 301 },
-    { "source": "/json-validator", "destination": "/tools/json-formatter", "statusCode": 301 },
-    { "source": "/tools/developer/qr-code-generator", "destination": "/tools/qr-code-generator", "statusCode": 301 },
-    { "source": "/tools/developer/qr-code-generator.html", "destination": "/tools/qr-code-generator", "statusCode": 301 },
-    { "source": "/tools/developer/word-counter", "destination": "/tools/word-counter", "statusCode": 301 },
-    { "source": "/tools/developer/word-counter.html", "destination": "/tools/word-counter", "statusCode": 301 }
-  ],
-  "rewrites": [
-    { "source": "/", "destination": "/index.html" },
-
-    { "source": "/about", "destination": "/pages/about.html" },
-    { "source": "/contact", "destination": "/pages/contact.html" },
-    { "source": "/help", "destination": "/pages/help.html" },
-
-    { "source": "/tools/all-tools", "destination": "/pages/categories/all-tools.html" },
-
-    { "source": "/privacy-policy", "destination": "/pages/legal/privacy-policy.html" },
-    { "source": "/terms", "destination": "/pages/legal/terms.html" },
-    { "source": "/disclaimer", "destination": "/pages/legal/disclaimer.html" },
-    { "source": "/cookie-policy", "destination": "/pages/legal/cookie-policy.html" },
-    { "source": "/copyright-policy", "destination": "/pages/legal/copyright-policy.html" },
-
-    { "source": "/tools/image-compressor", "destination": "/tools/image/image-compressor.html" },
-    { "source": "/tools/image-resizer", "destination": "/tools/image/image-resizer.html" },
-    { "source": "/tools/image-cropper", "destination": "/tools/image/image-cropper.html" },
-    { "source": "/tools/image-editor", "destination": "/tools/image/image-editor.html" },
-    { "source": "/tools/image-converter", "destination": "/tools/image/image-converter.html" },
-    { "source": "/tools/image-to-webp", "destination": "/tools/image/image-to-webp.html" },
-    { "source": "/tools/jpg-to-png", "destination": "/tools/image/jpg-to-png.html" },
-    { "source": "/tools/png-to-jpg", "destination": "/tools/image/png-to-jpg.html" },
-    { "source": "/tools/webp-to-jpg", "destination": "/tools/image/webp-to-jpg.html" },
-
-    { "source": "/tools/image-to-pdf", "destination": "/tools/pdf/image-to-pdf.html" },
-    { "source": "/tools/jpg-to-pdf", "destination": "/tools/pdf/jpg-to-pdf.html" },
-    { "source": "/tools/pdf-to-jpg", "destination": "/tools/pdf/pdf-to-jpg.html" },
-    { "source": "/tools/merge-pdf", "destination": "/tools/pdf/merge-pdf.html" },
-    { "source": "/tools/compress-pdf", "destination": "/tools/pdf/compress-pdf.html" },
-    { "source": "/tools/split-pdf", "destination": "/tools/pdf/split-pdf.html" },
-    { "source": "/tools/rotate-pdf", "destination": "/tools/pdf/rotate-pdf.html" },
-    { "source": "/tools/word-to-pdf", "destination": "/tools/pdf/word-to-pdf.html" },
-
-    { "source": "/tools/developer-tools", "destination": "/tools/developer/developer-tools.html" },
-    { "source": "/tools/json-formatter", "destination": "/tools/developer/json-formatter.html" },
-    { "source": "/tools/qr-code-generator", "destination": "/tools/developer/qr-code-generator.html" },
-    { "source": "/tools/word-counter", "destination": "/tools/developer/word-counter.html" }
-  ],
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-XSS-Protection", "value": "1; mode=block" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-      ]
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "continue": true
     },
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "src": "/assets/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
     },
     {
-      "source": "/(css|js)/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
-      ]
-    }
+      "src": "/(css|js)/(.*)",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      },
+      "continue": true
+    },
+
+    {
+      "src": "^/(?:html/)?index(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "^/(.+)/$",
+      "status": 301,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/(?:html/)?pages/(about|contact|help)(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/(about|contact|help)\\.html$",
+      "status": 301,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/(?:html/)?(?:pages/(?:categories/)?)?all-tools(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/tools/all-tools" }
+    },
+    {
+      "src": "^/tools/all-tools\\.html$",
+      "status": 301,
+      "headers": { "Location": "/tools/all-tools" }
+    },
+    {
+      "src": "^/(?:html/)?(?:pages/)?legal/(privacy-policy|terms|disclaimer|cookie-policy|copyright-policy)(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/(privacy-policy|terms|disclaimer|cookie-policy|copyright-policy)\\.html$",
+      "status": 301,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/json-validator(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/tools/json-formatter" }
+    },
+    {
+      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/([a-z0-9-]+)(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/tools/$1" }
+    },
+    {
+      "src": "^/tools/([a-z0-9-]+)\\.html$",
+      "status": 301,
+      "headers": { "Location": "/tools/$1" }
+    },
+
+    { "handle": "filesystem" },
+
+    { "src": "^/$", "dest": "/html/index.html" },
+    { "src": "^/about$", "dest": "/html/pages/about.html" },
+    { "src": "^/contact$", "dest": "/html/pages/contact.html" },
+    { "src": "^/help$", "dest": "/html/pages/help.html" },
+    { "src": "^/tools/all-tools$", "dest": "/html/pages/all-tools.html" },
+    { "src": "^/(privacy-policy|terms|disclaimer|cookie-policy|copyright-policy)$", "dest": "/html/pages/legal/$1.html" },
+
+    {
+      "src": "^/tools/(image-compressor|image-resizer|image-cropper|image-editor|image-converter|image-to-webp|jpg-to-png|png-to-jpg|webp-to-jpg)$",
+      "dest": "/html/tools/image/$1.html"
+    },
+    {
+      "src": "^/tools/(image-to-pdf|jpg-to-pdf|pdf-to-jpg|merge-pdf|compress-pdf|split-pdf|rotate-pdf|word-to-pdf)$",
+      "dest": "/html/tools/pdf/$1.html"
+    },
+    {
+      "src": "^/tools/(developer-tools|json-formatter|qr-code-generator|word-counter)$",
+      "dest": "/html/tools/developer/$1.html"
+    },
+
+    { "src": "/.*", "status": 404, "dest": "/html/404.html" }
   ]
 }

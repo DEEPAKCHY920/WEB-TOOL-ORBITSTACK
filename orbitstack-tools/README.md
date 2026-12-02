@@ -10,41 +10,89 @@
 
 ## 🌟 Overview
 
-Orbitstack Tools is a centralized, high-performance, and privacy-first online tools platform designed with a modern SaaS aesthetic. Every tool processes files directly inside the user's browser via native Web APIs, guaranteeing 100% privacy, near-instant speed, and zero server storage overhead.
+Orbitstack Tools is a centralized, privacy-first online tools platform designed with a modern SaaS aesthetic. Every tool processes files directly inside the user's browser via native Web APIs, guaranteeing client-side privacy, fast speed, and zero server storage overhead.
 
 ---
 
-## 🛠️ Included Production-Ready Tools
+## 📁 Project Architecture (3 Core Source Folders)
 
-| Category | Tool | Capabilities | Technology |
-| :--- | :--- | :--- | :--- |
-| **PDF Tools** | **Image to PDF** | Up to 50 JPG/PNG/WEBP images, drag & drop reordering, custom page sizes (A4, Letter, Custom), margins, orientations | jsPDF, SortableJS |
-| **PDF Tools** | **PDF to JPG** | High-res page rendering, single and batch ZIP downloads | PDF.js, JSZip |
-| **Image Tools** | **Image Compressor** | Multi-file compression, precision quality slider, dimension scaling, format conversion, real-time savings calculations | HTML5 Canvas, JSZip |
-| **Productivity** | **QR Code Generator** | Custom foreground/background colors, resolutions, instant PNG download | QRCode.js |
-| **Text Tools** | **Word Counter** | Live word & character count, reading time, sentences, paragraphs, and 1-click case conversions (UPPERCASE, lowercase, Title Case, slug) | Vanilla ES6+ |
-| **Developer** | **JSON Formatter** | Beautify, minify, syntax validation, indentation controls, instant error detection | Native JSON API |
+```text
+orbitstack-tools/
+├── html/
+│   ├── index.html
+│   ├── 404.html
+│   ├── pages/
+│   │   ├── about.html
+│   │   ├── contact.html
+│   │   ├── help.html
+│   │   ├── all-tools.html
+│   │   └── legal/
+│   │       ├── privacy-policy.html
+│   │       ├── terms.html
+│   │       ├── disclaimer.html
+│   │       ├── cookie-policy.html
+│   │       └── copyright-policy.html
+│   └── tools/
+│       ├── image/
+│       ├── pdf/
+│       └── developer/
+├── css/
+│   ├── global.css
+│   ├── navbar.css
+│   ├── footer.css
+│   ├── homepage.css
+│   ├── tool-pages.css
+│   ├── about.css
+│   └── 404.css
+├── js/
+│   ├── app.js
+│   ├── routes.js
+│   ├── tools-data.js
+│   ├── about.js
+│   ├── navbar.js
+│   ├── footer.js
+│   ├── search.js
+│   └── tools/
+│       ├── image/
+│       ├── pdf/
+│       └── developer/
+├── assets/
+│   └── logo/
+├── config/
+│   └── routes.json
+├── reports/
+├── robots.txt
+├── sitemap.xml
+├── vercel.json
+└── README.md
+```
+
+---
+
+## 🛠️ Included Production-Ready Tools (21 Tools)
+
+| Category | Tools | Technology |
+| :--- | :--- | :--- |
+| **Image Tools (9)** | Image Compressor, Image Resizer, Image Cropper, Image Editor, Image Converter, Image to WEBP, JPG to PNG, PNG to JPG, WEBP to JPG | HTML5 Canvas, JSZip |
+| **PDF Tools (8)** | Image to PDF, JPG to PDF, PDF to JPG, Merge PDF, Compress PDF, Split PDF, Rotate PDF, Word to PDF | pdf-lib, PDF.js, jsPDF, SortableJS, Mammoth, html2canvas |
+| **Developer & Productivity (4)** | Developer Tools Suite, JSON Formatter, QR Code Generator, Word Counter | Vanilla ES6+, QRCode.js |
 
 ---
 
 ## 🚀 Key Architectural Highlights
 
-1. **Centralized Scalable Catalog (`js/tools-data.js`)**: All tools are defined in a structured configuration module. New tools can be added in seconds without editing homepage markup.
-2. **Global Real-Time Search (`js/search.js`)**: Search by name, category, or keywords with instant suggestions and keyboard arrow navigation.
-3. **SEO Optimized**: Complete OpenGraph, Twitter Cards, XML sitemap (`sitemap.xml`), `robots.txt`, and Schema.org structured data.
-4. **AdSense Ready**: Gracefully integrated reserved container slots ready for Google AdSense monetization without layout shifts.
-5. **Vercel & Clean URLs**: `vercel.json` provides clean URL rewrites (e.g. `/image-to-pdf` maps directly to `/tools/image-to-pdf.html`).
-6. **Custom Footers**: High-fidelity Orbitstack footer featuring 5 navigation columns, social buttons, product badge, copyright, and link to parent brand [https://orbitstack.in](https://orbitstack.in).
+1. **Centralized Route & Theme Registry (`js/routes.js`, `config/routes.json`)**: Single source of truth for clean public URLs, dark/light theme initialization, and local/production path resolution.
+2. **Shared Navbar & Footer Components (`js/navbar.js`, `js/footer.js`, `js/search.js`)**: Renders consistent navigation, mobile drawer, global search (`Ctrl+K`), and 5-column responsive footer across all 32 HTML pages.
+3. **Vercel Clean-URL Routing (`vercel.json`)**: Maps clean public URLs (`/`, `/about`, `/tools/all-tools`, `/tools/<slug>`, `/privacy-policy`, etc.) to `html/` destinations while preserving 301 legacy redirects and a true HTTP `404` status with `html/404.html`.
+4. **SEO & Accessibility**: Complete OpenGraph, Twitter Cards, XML sitemap (`sitemap.xml`), `robots.txt`, and Schema.org structured data.
 
 ---
 
 ## 💻 Local Development
 
-Run any local web server from the project root:
+Serve `orbitstack-tools/` using a local HTTP server (or Vercel CLI `vercel dev` to simulate `vercel.json` routes):
 
 ```powershell
 cd orbitstack-tools
-python -m http.server 3000
+npx vercel dev
 ```
-
-Then visit `http://localhost:3000` in your web browser.

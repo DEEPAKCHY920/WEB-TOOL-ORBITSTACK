@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split PDF - Extract Pages from PDF Online Free | Orbitstack Tools</title>
+  
+  <meta name="description" content="Split PDF pages or extract custom page ranges online in seconds. 100% free, browser-based, secure, and private with zero file uploads.">
+  <meta name="keywords" content="Split PDF, Extract PDF Pages, Separate PDF, PDF Cutter, Free PDF Tools, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/split-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Split PDF - Extract Pages &amp; Split PDF Files Online Free | Orbitstack Tools">
+  <meta property="og:description" content="Split a PDF by custom page ranges or extract every page into separate PDFs with individual or ZIP downloads. 100% free and browser-based.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/split-pdf">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Split PDF",
+    "url": "https://tools.orbitstack.in/tools/split-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Split PDF files by page ranges or extract every page into individual PDFs or a ZIP archive directly in your browser.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../../css/footer.css">
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Split PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        </div>
+        <h1 class="tool-page-title">Split <span class="gradient-text">PDF Pages</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Extract specific page ranges or split individual pages from large PDF documents quickly and securely.</p>
+    </section>
+
+    <!-- WORKSPACE CARD -->
+    <section class="tool-workspace-card">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="pdfDropzone" role="button" tabindex="0" aria-label="Upload PDF file to split">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/></svg>
+        </div>
+        <h3>Select PDF to Split</h3>
+        <p>Drop your PDF file here or browse from your device (up to 100 MB, 100% client-side)</p>
+        <button type="button" class="btn-upload-action" id="choosePdfBtn">Choose PDF File</button>
+      </div>
+
+      <!-- Split Configuration Workspace -->
+      <div id="splitWorkspace" style="display: none; margin-top: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <h3 id="pdfDocName" style="font-size: 1.15rem; color: var(--text-main);">Document.pdf</h3>
+            <p id="pdfDocMeta" style="font-size: 0.85rem; color: var(--text-muted);">Total pages: 0</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Change File</button>
+            <button type="button" class="btn-outline-sm" id="resetWorkspaceBtn" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">Reset</button>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 20px;">
+          <label style="display: block; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Split Mode</label>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; margin-bottom: 18px;">
+            <label style="border: 1px solid var(--primary); background: var(--primary-light); padding: 14px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
+              <span style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--primary); font-size: 0.92rem;">
+                <input type="radio" name="splitMode" value="ranges-separate" checked> Split Ranges into PDFs
+              </span>
+              <span style="font-size: 0.8rem; color: var(--text-body);">Each comma group (e.g. <code>1-3, 5, 7-9</code>) creates its own PDF.</span>
+            </label>
+
+            <label style="border: 1px solid var(--border-color); background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
+              <span style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main); font-size: 0.92rem;">
+                <input type="radio" name="splitMode" value="ranges-single"> Extract Into One PDF
+              </span>
+              <span style="font-size: 0.8rem; color: var(--text-body);">Combine all listed pages into a single trimmed PDF file.</span>
+            </label>
+
+            <label style="border: 1px solid var(--border-color); background: var(--bg-card); padding: 14px; border-radius: var(--radius-md); cursor: pointer; display: flex; flex-direction: column; gap: 4px;">
+              <span style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text-main); font-size: 0.92rem;">
+                <input type="radio" name="splitMode" value="every-page"> Split Every Page
+              </span>
+              <span style="font-size: 0.8rem; color: var(--text-body);">Turn every page of the document into a separate 1-page PDF.</span>
+            </label>
+          </div>
+
+          <div id="rangeInputGroup">
+            <label for="pageRangeInput" style="display: block; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">Custom Page Ranges</label>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Enter page numbers or ranges separated by commas (e.g. <strong>1-3, 5, 7-9</strong>):</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 540px;">
+              <input type="text" id="pageRangeInput" class="field-input" placeholder="e.g. 1-3, 5, 7-9" style="font-size: 1rem; font-weight: 500;">
+              <button type="button" class="btn-outline-sm" id="selectAllPagesBtn" style="white-space: nowrap;">All Pages</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="splitPdfBtn" style="height: 48px; padding: 0 32px; font-size: 1rem;">
+          <span>Split PDF Now</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <div id="splitStatusBox" class="merge-status-box" style="display: none; margin-top: 18px;" aria-live="polite">
+          <div class="merge-status-head">
+            <span id="splitStatusText">Splitting PDF pages...</span>
+            <span id="splitStatusStep"></span>
+          </div>
+          <div class="merge-progress-track">
+            <div id="splitProgressFill" class="merge-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div id="splitSuccessCard" style="display: none; padding: 28px 16px;">
+        <div style="text-align: center;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--success-light); color: var(--success); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 style="font-size: 1.5rem; margin-bottom: 8px;">PDF Split Complete!</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;" id="splitSuccessText">Your split PDF files are ready to download.</p>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px;">
+          <button type="button" class="btn-primary" id="downloadSplitPdfBtn" style="height: 46px; padding: 0 26px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="downloadPrimaryLabel">Download Split PDF</span>
+          </button>
+          <button type="button" class="btn-outline-sm" id="splitAnotherBtn" style="height: 46px; padding: 0 22px;">Split Another PDF</button>
+        </div>
+
+        <div id="splitResultsList" class="merge-files-list" style="max-width: 720px; margin: 0 auto;" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Split PDF Pages Online</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload your document:</strong> Choose or drag your PDF file into the dropzone.</li>
+          <li><strong>Choose how to split:</strong> Split each comma range (e.g. <code>1-3, 5, 7-9</code>) into separate PDFs, combine selected pages into one PDF, or split every page individually.</li>
+          <li><strong>Click Split PDF Now:</strong> Your browser extracts exact pages cleanly using <code>pdf-lib</code>.</li>
+          <li><strong>Download:</strong> Download individual split PDFs one by one or grab everything in a single ZIP archive.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Private &amp; Instant Browser Processing</h3>
+        <p>No documents are sent over the Internet. All page slicing operations execute locally inside your browser via JavaScript, preserving original fonts, vector shapes, and bookmarks.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Can I split one PDF into multiple files at once?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Select "Split Ranges into PDFs" and type comma-separated groups like <code>1-3, 5, 7-9</code> to create three separate PDFs, or select "Split Every Page" to generate one PDF per page and download them all as a ZIP archive.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Does splitting reduce PDF quality or text selectability?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">No. Pages are copied directly at the vector/object level so text, links, vector charts, and image resolution stay identical to your source document.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Are my PDF files uploaded anywhere?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Never. All parsing and PDF generation runs locally in your browser with zero server uploads.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/split-pdf.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer - Resize Images Online Free in Seconds | Orbitstack Tools</title>
+  
+  <meta name="description" content="Resize JPG, PNG, and WEBP images online by dimensions or percentage. Maintain aspect ratio with social media presets. 100% free and private.">
+  <meta name="keywords" content="Image Resizer, Resize Photo, Change Image Dimensions, Resize JPG, Free Image Tools, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/image-resizer">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Image Resizer - Resize Images Online Free in Seconds | Orbitstack Tools">
+  <meta property="og:description" content="Resize JPG, PNG, and WEBP images by exact pixels, presets, or percentage with quality control and aspect ratio lock.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/image-resizer">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": [
+      "SoftwareApplication",
+      "WebApplication"
+    ],
+    "name": "Orbitstack Image Resizer",
+    "url": "https://tools.orbitstack.in/tools/image-resizer",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Resize JPG, PNG, and WEBP images by exact pixels, percentages, or social presets locally in your browser.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Orbitstack Tools",
+      "url": "https://tools.orbitstack.in/"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "Deepak Choudhary",
+      "url": "https://orbitstack.in/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="../../../css/footer.css">
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <!-- NAVBAR -->
+    <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools">Image Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Image Resizer</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free & Client-Side</span>
+      </div>
+
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <h1 class="tool-page-title">Image <span class="gradient-text">Resizer</span></h1>
+      </div>
+
+      <p class="tool-page-subtitle">Resize JPG, PNG, and WEBP pictures by exact pixels or percentage while maintaining crystal-clear sharpness.</p>
+    </section>
+
+    <!-- WORKSPACE CARD -->
+    <section class="tool-workspace-card">
+      <input type="file" id="imageFileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" style="display: none;">
+
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <!-- Dropzone -->
+      <div class="tool-dropzone" id="imageDropzone" role="button" tabindex="0" aria-label="Upload image to resize">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </div>
+        <h3>Select Image to Resize</h3>
+        <p>Drop your JPG, PNG, or WEBP image here or browse from your device (up to 50 MB)</p>
+        <button type="button" class="btn-upload-action" id="chooseImageBtn">Choose Image</button>
+      </div>
+
+      <!-- Resizer Controls Workspace -->
+      <div id="resizerWorkspace" style="display: none; margin-top: 24px;">
+        <div class="resizer-grid-container">
+          
+          <!-- Left: Preview Canvas -->
+          <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; text-align: center;">
+            <div class="checkerboard-bg" style="max-height: 420px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border-radius: var(--radius-sm); padding: 10px;">
+              <img id="imagePreview" alt="Resized image preview" style="max-width: 100%; max-height: 390px; border-radius: var(--radius-sm); object-fit: contain; box-shadow: var(--shadow-sm);">
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);" id="originalDimensionsLabel">Original: 0 &times; 0 px</div>
+            <div style="font-size: 0.84rem; font-weight: 600; color: var(--primary); margin-top: 6px;" id="outputDimensionsLabel">Target: 0 &times; 0 px</div>
+          </div>
+
+          <!-- Right: Dimension Controls -->
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px;">
+            <h4 style="font-size: 1.05rem; margin-bottom: 16px; color: var(--text-main);">Resize Settings</h4>
+            
+            <!-- Quick Presets -->
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Dimension Presets</label>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn-outline-sm preset-btn" data-w="1080" data-h="1080">1:1 (1080&times;1080)</button>
+                <button type="button" class="btn-outline-sm preset-btn" data-w="1280" data-h="720">HD (1280&times;720)</button>
+                <button type="button" class="btn-outline-sm preset-btn" data-w="1920" data-h="1080">FHD (1920&times;1080)</button>
+              </div>
+            </div>
+
+            <!-- Percentage Resize -->
+            <div style="margin-bottom: 16px;">
+              <label for="percentResizeInput" style="display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Scale by Percentage (%)</label>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                <button type="button" class="btn-outline-sm percent-btn" data-pct="25">25%</button>
+                <button type="button" class="btn-outline-sm percent-btn" data-pct="50">50%</button>
+                <button type="button" class="btn-outline-sm percent-btn" data-pct="75">75%</button>
+                <button type="button" class="btn-outline-sm percent-btn" data-pct="100">100%</button>
+                <input type="number" id="percentResizeInput" class="field-input" value="100" min="1" max="500" style="width: 78px; font-weight: 600;" aria-label="Custom percentage">
+              </div>
+            </div>
+
+            <!-- Width & Height Inputs -->
+            <div class="resizer-dimensions-grid">
+              <div>
+                <label for="widthInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">Width (px)</label>
+                <input type="number" id="widthInput" class="field-input" min="1" max="12000" style="font-weight: 600;">
+              </div>
+              <div>
+                <label for="heightInput" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">Height (px)</label>
+                <input type="number" id="heightInput" class="field-input" min="1" max="12000" style="font-weight: 600;">
+              </div>
+            </div>
+
+            <!-- Maintain Aspect Ratio -->
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: var(--text-body); cursor: pointer; margin-bottom: 16px;">
+              <input type="checkbox" id="aspectRatioCheck" checked>
+              <span>Maintain aspect ratio</span>
+            </label>
+
+            <!-- Output Format & Quality -->
+            <div style="margin-bottom: 14px;">
+              <label for="formatSelect" style="display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">Output Format</label>
+              <select id="formatSelect" class="field-input" style="font-weight: 500;">
+                <option value="original">Original Format</option>
+                <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WEBP</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 18px;">
+              <label for="resizeQualitySlider" style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-main); margin-bottom: 6px;">
+                <span>Quality (JPG / WEBP)</span>
+                <span id="resizeQualityVal" style="color: var(--primary);">92%</span>
+              </label>
+              <input type="range" id="resizeQualitySlider" class="slider-control" min="10" max="100" value="92">
+            </div>
+
+            <button type="button" class="btn-primary" id="resizeDownloadBtn" style="width: 100%; height: 46px; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Resized Image</span>
+            </button>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+              <button type="button" class="btn-outline-sm" id="changeImageBtn" style="flex: 1; justify-content: center;">Change Image</button>
+              <button type="button" class="btn-outline-sm" id="resetResizerBtn" style="flex: 1; justify-content: center; color: var(--danger); border-color: rgba(239,68,68,0.3);">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Resize Images Fast</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload your image:</strong> Select a JPG, PNG, or WEBP file from your device.</li>
+          <li><strong>Pick dimensions or percentage:</strong> Type pixel dimensions, apply social presets, or scale by percentage.</li>
+          <li><strong>Lock proportions &amp; set quality:</strong> Keep aspect ratio locked to avoid stretching, and set your output format and quality.</li>
+          <li><strong>Download:</strong> Save your stepped-downscaled image immediately with zero server uploads.</li>
+        </ol>
+      </div>
+
+      <div class="guide-card">
+        <h3>Multi-Step Progressive Canvas Resampling</h3>
+        <p>When scaling large photos down by more than 50%, Orbitstack performs progressive multi-step downscaling with high-quality smoothing so resized graphics and screenshots stay sharp without jagged edges.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section" id="faqs">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item active">
+        <button type="button" class="faq-question">
+          <span>Can I resize an image by percentage as well as exact pixels?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Use quick buttons (25%, 50%, 75%) or type any custom scale percentage, or set exact pixel dimensions with optional aspect ratio locking.</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-question">
+          <span>Can I convert format and adjust quality while resizing?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer">Yes. Export your resized image as JPG, PNG, or WEBP with customizable compression quality right before downloading.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../../js/tools/image/image-core.js"></script>
+  <script src="../../../js/tools/image/image-resizer.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>
