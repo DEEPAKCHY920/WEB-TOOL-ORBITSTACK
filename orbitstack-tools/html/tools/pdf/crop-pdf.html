@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop PDF Online Free - Trim PDF Margins &amp; Page Boxes | Orbitstack Tools</title>
+
+  <meta name="description" content="Trim PDF margins and resize PDF page dimensions interactively in your browser using genuine PDF CropBox and MediaBox coordinates with preview.">
+  <meta name="keywords" content="Crop PDF, Trim PDF Margins, Resize PDF Page Box, Cut PDF Borders, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/crop-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crop PDF Online Free - Trim PDF Margins &amp; Page Boxes | Orbitstack Tools">
+  <meta property="og:description" content="Select crop boundaries visually and update native PDF CropBox/MediaBox boundaries cleanly client-side.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/crop-pdf">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/pdf-expansion.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Crop PDF",
+    "url": "https://tools.orbitstack.in/tools/pdf/crop-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Trim PDF page margins and dimensions locally by updating real PDF CropBox and MediaBox page boundaries.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is Orbitstack Crop PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack Crop PDF trims unwanted margins or framing areas from PDF pages inside your browser by setting true PDF CropBox and MediaBox coordinates via pdf-lib." } },
+      { "@type": "Question", "name": "Does Crop PDF update actual PDF page boxes or just cover borders visually?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack updates real page.setCropBox() and page.setMediaBox() coordinates inside the PDF structure so page dimensions actually shrink across PDF viewers and printers rather than masking borders with white boxes." } },
+      { "@type": "Question", "name": "Can I preview the cropped PDF result before downloading?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, click Apply & Preview Cropped Result to rebuild the cropped PDF in memory and render it through PDF.js so you can verify exact dimensions and visual framing before saving." } },
+      { "@type": "Question", "name": "Can I apply crop boundaries to just one page or all pages?", "acceptedAnswer": { "@type": "Answer", "text": "You can apply the selected crop frame to Current Page Only or across All Pages in one click." } },
+      { "@type": "Question", "name": "Does cropping reduce text quality or vector sharpness?", "acceptedAnswer": { "@type": "Answer", "text": "No, modifying CropBox and MediaBox boundaries preserves 100% of vector fonts, graphics, and selectable text inside the cropped region." } },
+      { "@type": "Question", "name": "Can I adjust crop boundaries using both mouse drag and exact percentages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, drag the interactive crop selection rectangle directly on the page preview or fine-tune Top, Right, Bottom, and Left inset percentages." } },
+      { "@type": "Question", "name": "Does Crop PDF permanently delete sensitive text outside the crop box?", "acceptedAnswer": { "@type": "Answer", "text": "Note that PDF CropBox and MediaBox changes resize the visible page frame while stream objects outside the box may remain inside the PDF; use Redact PDF to permanently strip sensitive data." } },
+      { "@type": "Question", "name": "Are uploaded PDFs sent to a server while cropping?", "acceptedAnswer": { "@type": "Answer", "text": "No, PDF.js rendering and pdf-lib CropBox modifications execute strictly on your device." } },
+      { "@type": "Question", "name": "What is the maximum file size supported by Crop PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Crop PDF supports unencrypted PDFs up to 100 MB directly in browser memory." } },
+      { "@type": "Question", "name": "Does Crop PDF work on mobile touchscreens?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, both touch drag handles and numeric inset fields allow precise margin trimming on phones and tablets." } }
+    ]
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Crop PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/><path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/></svg>
+        </div>
+        <h1 class="tool-page-title">Crop <span class="gradient-text">PDF Pages</span></h1>
+      </div>
+      <p class="tool-page-subtitle">Trim excess borders and adjust PDF page boundaries interactively using real PDF CropBox and MediaBox coordinates.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="pdf-honesty-banner">
+        <strong>Real PDF Page Boxes:</strong> Updates genuine <code>CropBox</code> and <code>MediaBox</code> dimensions via <code>pdf-lib</code> so exported page sizes truly shrink without rasterizing text. Note: objects lying outside the cropped coordinates remain inside the raw PDF stream unless removed via Redact PDF.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF file">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop your PDF file here</h3>
+        <p>Select crop margins visually and inspect the cropped output before downloading</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select PDF File</button>
+      </div>
+
+      <div id="workArea" style="display: none;">
+        <div class="pdf-file-bar">
+          <div class="pdf-file-bar-left">
+            <span class="pdf-file-pill">PDF</span>
+            <div style="min-width: 0;">
+              <div class="pdf-file-name" id="fileNameLabel">document.pdf</div>
+              <div class="pdf-file-meta" id="fileMetaLabel">0 pages</div>
+            </div>
+          </div>
+          <div class="pdf-btn-group">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Change PDF</button>
+            <button type="button" class="btn-outline-sm" id="previewCroppedBtn">Apply &amp; Preview Crop</button>
+            <button type="button" class="btn-primary" id="downloadCroppedBtn">Download Cropped PDF</button>
+          </div>
+        </div>
+
+        <div class="pdf-toolbar-card">
+          <div class="pdf-controls-grid">
+            <div class="pdf-field-group">
+              <label for="cropTopPct">Top Margin Trim (%)</label>
+              <input type="number" id="cropTopPct" class="field-input" value="8" min="0" max="45">
+            </div>
+            <div class="pdf-field-group">
+              <label for="cropRightPct">Right Margin Trim (%)</label>
+              <input type="number" id="cropRightPct" class="field-input" value="8" min="0" max="45">
+            </div>
+            <div class="pdf-field-group">
+              <label for="cropBottomPct">Bottom Margin Trim (%)</label>
+              <input type="number" id="cropBottomPct" class="field-input" value="8" min="0" max="45">
+            </div>
+            <div class="pdf-field-group">
+              <label for="cropLeftPct">Left Margin Trim (%)</label>
+              <input type="number" id="cropLeftPct" class="field-input" value="8" min="0" max="45">
+            </div>
+            <div class="pdf-field-group">
+              <label for="cropScope">Apply To</label>
+              <select id="cropScope" class="field-select">
+                <option value="all" selected>All Pages</option>
+                <option value="current">Current Page Only</option>
+              </select>
+            </div>
+            <div class="pdf-field-group">
+              <label>Page Stepper</label>
+              <div class="pdf-btn-group">
+                <button type="button" class="pdf-tool-chip" id="prevPageBtn">&larr;</button>
+                <span class="pdf-file-meta" id="pageLabel">Page 1 of 1</span>
+                <button type="button" class="pdf-tool-chip" id="nextPageBtn">&rarr;</button>
+                <button type="button" class="btn-outline-sm" id="resetCropBtn">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-split-workspace">
+          <div class="pdf-panel-box">
+            <div class="pdf-panel-head">
+              <h3>Adjust Crop Boundaries</h3>
+              <span class="pdf-file-meta" id="origSizeLabel">Original</span>
+            </div>
+            <div class="pdf-canvas-viewport">
+              <div class="pdf-page-stage" id="cropStage">
+                <canvas id="pdfBaseCanvas"></canvas>
+                <div id="cropBoxEl" class="pdf-selection-box">
+                  <div class="pdf-selection-handle" id="cropHandle" title="Resize crop frame"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pdf-panel-box">
+            <div class="pdf-panel-head">
+              <h3>Cropped Output Preview</h3>
+              <span class="pdf-file-meta" id="croppedSizeLabel">Click Apply &amp; Preview Crop</span>
+            </div>
+            <div class="pdf-canvas-viewport">
+              <div class="pdf-page-stage">
+                <canvas id="croppedPreviewCanvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Crop a PDF</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload PDF:</strong> Select any unencrypted PDF up to 100 MB.</li>
+          <li><strong>Set Crop Frame:</strong> Drag the boundary rectangle on the canvas or type margin percentages, then pick Current Page or All Pages.</li>
+          <li><strong>Preview &amp; Download:</strong> Click Apply &amp; Preview Crop to inspect cropped dimensions, then download the trimmed PDF.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Vector Page Geometry</h3>
+        <p>Preserves crisp fonts and vector curves while updating actual PDF <code>CropBox</code> and <code>MediaBox</code> properties.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Answers about PDF CropBox trimming, previews, page scope, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+        <div class="faq-item active"><button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>What is Orbitstack Crop PDF?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><p>Orbitstack Crop PDF trims unwanted margins or framing areas from PDF pages inside your browser by setting true PDF CropBox and MediaBox coordinates via pdf-lib.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>Does Crop PDF update actual PDF page boxes or just cover borders visually?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><p>Orbitstack updates real page.setCropBox() and page.setMediaBox() coordinates inside the PDF structure so page dimensions actually shrink across PDF viewers and printers rather than masking borders with white boxes.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>Can I preview the cropped PDF result before downloading?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><p>Yes, click Apply &amp; Preview Cropped Result to rebuild the cropped PDF in memory and render it through PDF.js so you can verify exact dimensions and visual framing before saving.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>Can I apply crop boundaries to just one page or all pages?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>You can apply the selected crop frame to Current Page Only or across All Pages in one click.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Does cropping reduce text quality or vector sharpness?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><p>No, modifying CropBox and MediaBox boundaries preserves 100% of vector fonts, graphics, and selectable text inside the cropped region.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Can I adjust crop boundaries using both mouse drag and exact percentages?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><p>Yes, drag the interactive crop selection rectangle directly on the page preview or fine-tune Top, Right, Bottom, and Left inset percentages.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>Does Crop PDF permanently delete sensitive text outside the crop box?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true"><p>Note that PDF CropBox and MediaBox changes resize the visible page frame while stream objects outside the box may remain inside the PDF; use Redact PDF to permanently strip sensitive data.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>Are uploaded PDFs sent to a server while cropping?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true"><p>No, PDF.js rendering and pdf-lib CropBox modifications execute strictly on your device.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>What is the maximum file size supported by Crop PDF?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true"><p>Crop PDF supports unencrypted PDFs up to 100 MB directly in browser memory.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>Does Crop PDF work on mobile touchscreens?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true"><p>Yes, both touch drag handles and numeric inset fields allow precise margin trimming on phones and tablets.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/crop-pdf.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

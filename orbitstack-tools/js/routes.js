@@ -50,6 +50,21 @@
     { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/html/tools/pdf/rotate-pdf.html', category: 'pdf' },
     { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/html/tools/pdf/word-to-pdf.html', category: 'pdf' },
     { id: 'add-pages-to-pdf', route: '/tools/pdf/add-pages-to-pdf', file: '/html/tools/pdf/add-pages-to-pdf.html', category: 'pdf' },
+    { id: 'pdf-to-word', route: '/tools/pdf/pdf-to-word', file: '/html/tools/pdf/pdf-to-word.html', category: 'pdf' },
+    { id: 'pdf-to-excel', route: '/tools/pdf/pdf-to-excel', file: '/html/tools/pdf/pdf-to-excel.html', category: 'pdf' },
+    { id: 'pdf-to-powerpoint', route: '/tools/pdf/pdf-to-powerpoint', file: '/html/tools/pdf/pdf-to-powerpoint.html', category: 'pdf' },
+    { id: 'pdf-to-txt', route: '/tools/pdf/pdf-to-txt', file: '/html/tools/pdf/pdf-to-txt.html', category: 'pdf' },
+    { id: 'pdf-to-png', route: '/tools/pdf/pdf-to-png', file: '/html/tools/pdf/pdf-to-png.html', category: 'pdf' },
+    { id: 'pdf-editor', route: '/tools/pdf/pdf-editor', file: '/html/tools/pdf/pdf-editor.html', category: 'pdf' },
+    { id: 'sign-pdf', route: '/tools/pdf/sign-pdf', file: '/html/tools/pdf/sign-pdf.html', category: 'pdf' },
+    { id: 'crop-pdf', route: '/tools/pdf/crop-pdf', file: '/html/tools/pdf/crop-pdf.html', category: 'pdf' },
+    { id: 'protect-pdf', route: '/tools/pdf/protect-pdf', file: '/html/tools/pdf/protect-pdf.html', category: 'pdf' },
+    { id: 'unlock-pdf', route: '/tools/pdf/unlock-pdf', file: '/html/tools/pdf/unlock-pdf.html', category: 'pdf' },
+    { id: 'redact-pdf', route: '/tools/pdf/redact-pdf', file: '/html/tools/pdf/redact-pdf.html', category: 'pdf' },
+    { id: 'add-watermark', route: '/tools/pdf/add-watermark', file: '/html/tools/pdf/add-watermark.html', category: 'pdf' },
+    { id: 'add-page-numbers', route: '/tools/pdf/add-page-numbers', file: '/html/tools/pdf/add-page-numbers.html', category: 'pdf' },
+    { id: 'remove-pdf-metadata', route: '/tools/pdf/remove-pdf-metadata', file: '/html/tools/pdf/remove-pdf-metadata.html', category: 'pdf' },
+    { id: 'pdf-compare', route: '/tools/pdf/pdf-compare', file: '/html/tools/pdf/pdf-compare.html', category: 'pdf' },
 
     // Developer & Productivity Tools
     { id: 'developer-tools', route: '/tools/developer-tools', file: '/html/tools/developer/developer-tools.html', category: 'developer' },
@@ -129,7 +144,8 @@
     return window.location.protocol === 'file:'
       || p.includes('/orbitstack-tools/')
       || p.startsWith('/html/')
-      || p === '/html';
+      || p === '/html'
+      || p.startsWith('/categories/');
   }
 
   function stripSubfolderPrefix(pathname) {
@@ -175,7 +191,7 @@
     if (p.includes('/html/pages/')) {
       return `../../${physical}${q}`;
     }
-    if (p.includes('/html/')) {
+    if (p.includes('/html/') || p.includes('/categories/')) {
       return `../${physical}${q}`;
     }
     return `${physical}${q}`;

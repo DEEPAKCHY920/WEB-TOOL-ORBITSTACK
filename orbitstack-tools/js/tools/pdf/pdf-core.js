@@ -310,6 +310,45 @@
     throw new Error('Could not load the PDF processing engine (pdf-lib). Please check your internet connection and refresh.');
   }
 
+  function ensurePdfJsWorker() {
+    if (global.pdfjsLib && global.pdfjsLib.GlobalWorkerOptions) {
+      global.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+    return global.pdfjsLib || null;
+  }
+
+  async function validatePdfUpload(file, maxBytes = 100 * 1024 * 1024) {
+    if (!file) throw new Error('No PDF file selected.');
+    if (file.size === 0) throw new Error(`"${file.name}" is an empty (0-byte) file.`);
+    if (file.size > maxBytes) {
+      throw new Error(`"${file.name}" exceeds the ${Math.round(maxBytes / (1024 * 1024))} MB size limit.`);
+    }
+    if (!isValidPdfFile(file)) {
+      throw new Error(`"${file.name}" is not a valid .pdf file.`);
+    }
+    const arrayBuffer = await file.arrayBuffer();
+    if (!hasPdfHeader(arrayBuffer)) {
+      throw new Error(`"${file.name}" is missing the %PDF- signature and appears corrupted.`);
+    }
+    return arrayBuffer;
+  }
+
+  function hexToRgbNormalized(hex) {
+    const clean = String(hex || '#000000').replace('#', '').trim();
+    if (!/^[0-9A-Fa-f]{6}$/.test(clean)) return { r: 0, g: 0, b: 0 };
+    return {
+      r: parseInt(clean.slice(0, 2), 16) / 255,
+      g: parseInt(clean.slice(2, 4), 16) / 255,
+      b: parseInt(clean.slice(4, 6), 16) / 255
+    };
+  }
+
+  function wrapDownloadFilename(origName, suffix, ext = '.pdf') {
+    const base = String(origName || 'document').replace(/\.pdf$/i, '') || 'document';
+    return sanitizeFilename(`${base}${suffix ? '-' + suffix : ''}`, 'orbitstack-output', ext);
+  }
+
   global.OrbitstackPdfCore = {
     escapeHtml,
     formatBytes,
@@ -328,6 +367,10 @@
     showAlert,
     hideAlert,
     initFaqAccordion,
-    ensurePdfLib
+    ensurePdfLib,
+    ensurePdfJsWorker,
+    validatePdfUpload,
+    hexToRgbNormalized,
+    wrapDownloadFilename
   };
 })(window);

@@ -50,17 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (queryFormat === 'png') {
       targetFormatSelect.value = 'image/png';
       if (breadcrumbTitle) breadcrumbTitle.textContent = 'JPG to PNG';
-      if (pageMainHeading) pageMainHeading.innerHTML = `JPG to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">PNG Converter</span>`;
+      if (pageMainHeading) pageMainHeading.innerHTML = `JPG to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">PNG Converter</span>`;
       if (pageSubHeading) pageSubHeading.textContent = 'Convert JPG/JPEG photos to lossless PNG images directly in your browser.';
     } else if (queryFormat === 'jpg' || queryFormat === 'jpeg') {
       targetFormatSelect.value = 'image/jpeg';
       if (breadcrumbTitle) breadcrumbTitle.textContent = 'PNG to JPG';
-      if (pageMainHeading) pageMainHeading.innerHTML = `PNG to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">JPG Converter</span>`;
+      if (pageMainHeading) pageMainHeading.innerHTML = `PNG to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">JPG Converter</span>`;
       if (pageSubHeading) pageSubHeading.textContent = 'Convert transparent PNG or WEBP images to lightweight JPG with selectable background fill.';
     } else if (queryFormat === 'webp') {
       targetFormatSelect.value = 'image/webp';
       if (breadcrumbTitle) breadcrumbTitle.textContent = 'Image to WEBP';
-      if (pageMainHeading) pageMainHeading.innerHTML = `Image to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">WEBP Converter</span>`;
+      if (pageMainHeading) pageMainHeading.innerHTML = `Image to <span class="gradient-text" style="background: var(--primary-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">WEBP Converter</span>`;
       if (pageSubHeading) pageSubHeading.textContent = 'Convert images to modern WebP format for faster websites and compact file size.';
     }
   } else if (presetTargetMime && targetFormatSelect) {
@@ -145,10 +145,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const res = item.result;
       const diffBadge = res
         ? (() => {
-            const deltaPct = item.size > 0 ? Math.round(((res.size - item.size) / item.size) * 100) : 0;
-            const sign = deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`;
-            return `<span class="img-status-pill ${deltaPct <= 0 ? 'pill-success' : 'pill-neutral'}">${core.formatBytes(item.size)} &rarr; ${core.formatBytes(res.size)} (${sign})</span>`;
-          })()
+          const deltaPct = item.size > 0 ? Math.round(((res.size - item.size) / item.size) * 100) : 0;
+          const sign = deltaPct > 0 ? `+${deltaPct}%` : `${deltaPct}%`;
+          return `<span class="img-status-pill ${deltaPct <= 0 ? 'pill-success' : 'pill-neutral'}">${core.formatBytes(item.size)} &rarr; ${core.formatBytes(res.size)} (${sign})</span>`;
+        })()
         : `<span class="img-status-pill pill-pending">${item.width}&times;${item.height} &bull; ${core.formatBytes(item.size)}</span>`;
 
       row.innerHTML = `

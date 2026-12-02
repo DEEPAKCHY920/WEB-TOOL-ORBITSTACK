@@ -32,7 +32,14 @@
   ].forEach((id) => {
     FALLBACK_ROUTES[id] = `/tools/${id}`;
   });
-  FALLBACK_ROUTES['add-pages-to-pdf'] = '/tools/pdf/add-pages-to-pdf';
+  [
+    'add-pages-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-powerpoint',
+    'pdf-to-txt', 'pdf-to-png', 'pdf-editor', 'sign-pdf', 'crop-pdf',
+    'protect-pdf', 'unlock-pdf', 'redact-pdf', 'add-watermark',
+    'add-page-numbers', 'remove-pdf-metadata', 'pdf-compare'
+  ].forEach((id) => {
+    FALLBACK_ROUTES[id] = `/tools/pdf/${id}`;
+  });
 
   function routeHref(idOrRoute, query = '') {
     const r = window.OrbitstackRoutes;
@@ -156,6 +163,10 @@
               <li><a href="${routeHref('rotate-pdf')}"><span>Rotate PDF</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('word-to-pdf')}"><span>Word to PDF</span><span class="chevron">&rsaquo;</span></a></li>
               <li><a href="${routeHref('add-pages-to-pdf')}"><span>Add Pages to PDF</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('pdf-editor')}"><span>PDF Editor</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('pdf-to-word')}"><span>PDF to Word</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('sign-pdf')}"><span>Sign PDF</span><span class="chevron">&rsaquo;</span></a></li>
+              <li><a href="${routeHref('protect-pdf')}"><span>Protect PDF</span><span class="chevron">&rsaquo;</span></a></li>
             </ul>
           </div>
 

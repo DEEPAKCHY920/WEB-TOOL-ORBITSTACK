@@ -72,19 +72,19 @@
       "headers": { "Location": "/tools/json-formatter" }
     },
     {
-      "src": "^/tools/add-pages-to-pdf(?:\\.html)?$",
+      "src": "^/tools/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)(?:\\.html)?$",
       "status": 301,
-      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+      "headers": { "Location": "/tools/pdf/$1" }
     },
     {
-      "src": "^/(?:html/)?tools/pdf/add-pages-to-pdf\\.html$",
+      "src": "^/(?:html/)?tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)\\.html$",
       "status": 301,
-      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+      "headers": { "Location": "/tools/pdf/$1" }
     },
     {
-      "src": "^/html/tools/pdf/add-pages-to-pdf$",
+      "src": "^/html/tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
       "status": 301,
-      "headers": { "Location": "/tools/pdf/add-pages-to-pdf" }
+      "headers": { "Location": "/tools/pdf/$1" }
     },
     {
       "src": "^/(?:html/)?pages/document-tools(?:\\.html)?$",
@@ -112,7 +112,7 @@
       "headers": { "Location": "/tools/document/$1" }
     },
     {
-      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/(?!add-pages-to-pdf$)([a-z0-9-]+)(?:\\.html)?$",
+      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/(?!add-pages-to-pdf$|pdf-to-word$|pdf-to-excel$|pdf-to-powerpoint$|pdf-to-txt$|pdf-to-png$|pdf-editor$|sign-pdf$|crop-pdf$|protect-pdf$|unlock-pdf$|redact-pdf$|add-watermark$|add-page-numbers$|remove-pdf-metadata$|pdf-compare$)([a-z0-9-]+)(?:\\.html)?$",
       "status": 301,
       "headers": { "Location": "/tools/$1" }
     },
@@ -136,8 +136,8 @@
       "dest": "/html/tools/image/$1.html"
     },
     {
-      "src": "^/tools/pdf/add-pages-to-pdf$",
-      "dest": "/html/tools/pdf/add-pages-to-pdf.html"
+      "src": "^/tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
+      "dest": "/html/tools/pdf/$1.html"
     },
     {
       "src": "^/tools/(image-to-pdf|jpg-to-pdf|pdf-to-jpg|merge-pdf|compress-pdf|split-pdf|rotate-pdf|word-to-pdf)$",

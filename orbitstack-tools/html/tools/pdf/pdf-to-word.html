@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF to Word Converter Free - Convert PDF to Editable DOCX | Orbitstack Tools</title>
+
+  <meta name="description" content="Convert digital PDF pages into editable Microsoft Word (.docx) documents in your browser with automatic heading detection and reading-order extraction.">
+  <meta name="keywords" content="PDF to Word, PDF to DOCX Converter, Convert PDF to Editable Word, Free PDF to DOCX, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/pdf-to-word">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF to Word Converter Free - Convert PDF to Editable DOCX | Orbitstack Tools">
+  <meta property="og:description" content="Extract headings and paragraphs from PDF files into structured .docx Word documents privately inside your browser.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/pdf-to-word">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/pdf-expansion.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack PDF to Word Converter",
+    "url": "https://tools.orbitstack.in/tools/pdf/pdf-to-word",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Convert digital PDF files into editable DOCX Word documents locally in your browser using PDF.js and docx.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does Orbitstack PDF to Word convert PDFs into DOCX?", "acceptedAnswer": { "@type": "Answer", "text": "PDF.js reads digital text items, coordinates, and font heights from each PDF page, groups lines into paragraphs and headings, and writes a native .docx Word package using the docx library in your browser." } },
+      { "@type": "Question", "name": "Does PDF to Word work on scanned image-only PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "No, scanned image-only PDFs do not contain selectable text streams. Without server-side OCR, image scans yield empty text extraction." } },
+      { "@type": "Question", "name": "Will complex multi-column magazine layouts convert pixel-identically?", "acceptedAnswer": { "@type": "Answer", "text": "Complex multi-column designs, overlapping badges, and custom graphics are simplified into clean sequential Word headings and paragraphs for easy text editing." } },
+      { "@type": "Question", "name": "Does it detect document headings automatically?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, when Detect Headings by Font Size is enabled, text significantly larger than the median body font size is exported as Word Heading 1 or Heading 2 styles." } },
+      { "@type": "Question", "name": "Can I convert only specific pages of a large PDF to Word?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, choose Selected Page Range and enter expressions like 1-3, 5 to export only the pages you need into your DOCX file." } },
+      { "@type": "Question", "name": "Can I edit and copy the extracted text before downloading the DOCX?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the extracted preview shows detected pages, headings, and paragraph counts so you can verify text accuracy before downloading." } },
+      { "@type": "Question", "name": "Does the exported DOCX open in Microsoft Word and Google Docs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, Orbitstack generates standard Office Open XML (.docx) packages compatible with Microsoft Word, Google Docs, and LibreOffice Writer." } },
+      { "@type": "Question", "name": "Are contracts, resumes, or reports uploaded to any server?", "acceptedAnswer": { "@type": "Answer", "text": "No, PDF parsing and DOCX ZIP packaging happen strictly inside browser RAM with zero network uploads." } },
+      { "@type": "Question", "name": "Why are page breaks optional during DOCX export?", "acceptedAnswer": { "@type": "Answer", "text": "Keeping page breaks mirrors the original PDF page separation, while disabling them lets paragraphs flow continuously across the Word document." } },
+      { "@type": "Question", "name": "What file size limit applies to PDF to Word conversion?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack PDF to Word supports unencrypted PDFs up to 100 MB directly in the browser." } }
+    ]
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">PDF to Word</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h1 class="tool-page-title">Convert <span class="gradient-text">PDF to Word</span></h1>
+      </div>
+      <p class="tool-page-subtitle">Reconstruct headings, reading order, and editable paragraphs from digital PDFs into clean .docx Word documents.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="pdf-honesty-banner">
+        <strong>Best for Text-Based PDFs:</strong> Extracts real digital PDF text, reading order, and font-size headings into clean editable <code>.docx</code> paragraphs. Complex multi-column magazine layouts, embedded graphics, or scanned image-only PDFs (without OCR) are simplified or require desktop/OCR software.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF file">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop your PDF file here</h3>
+        <p>Convert resumes, contracts, essays, and reports to editable Microsoft Word (.docx)</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select PDF File</button>
+      </div>
+
+      <div id="workArea" style="display: none;">
+        <div class="pdf-file-bar">
+          <div class="pdf-file-bar-left">
+            <span class="pdf-file-pill">PDF &rarr; DOCX</span>
+            <div style="min-width: 0;">
+              <div class="pdf-file-name" id="fileNameLabel">document.pdf</div>
+              <div class="pdf-file-meta" id="fileMetaLabel">0 pages</div>
+            </div>
+          </div>
+          <div class="pdf-btn-group">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Change PDF</button>
+            <button type="button" class="btn-primary" id="convertWordBtn">Download DOCX</button>
+          </div>
+        </div>
+
+        <div class="pdf-toolbar-card">
+          <div class="pdf-controls-grid">
+            <div class="pdf-control-item">
+              <label for="scopeSelect">Pages to Convert</label>
+              <select id="scopeSelect">
+                <option value="all" selected>All Pages</option>
+                <option value="custom">Selected Page Range</option>
+              </select>
+            </div>
+            <div class="pdf-control-item" id="customPagesWrap" style="display: none;">
+              <label for="customPagesInput">Page Range (e.g. 1-3, 5)</label>
+              <input type="text" id="customPagesInput" placeholder="e.g. 1-3, 5">
+            </div>
+            <div class="pdf-control-item">
+              <label><input type="checkbox" id="headingDetectCheck" checked> Detect Headings by Font Size</label>
+            </div>
+            <div class="pdf-control-item">
+              <label><input type="checkbox" id="pageBreakCheck" checked> Insert Page Breaks Between Pages</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-stats-strip" id="statsStrip">
+          <div class="pdf-stat-card"><div class="pdf-stat-num" id="statPages">0</div><div class="pdf-stat-label">Pages Parsed</div></div>
+          <div class="pdf-stat-card"><div class="pdf-stat-num" id="statHeadings">0</div><div class="pdf-stat-label">Headings Detected</div></div>
+          <div class="pdf-stat-card"><div class="pdf-stat-num" id="statParas">0</div><div class="pdf-stat-label">Paragraph Blocks</div></div>
+        </div>
+
+        <div class="pdf-panel-box">
+          <div class="pdf-panel-head">
+            <h3>Structured DOCX Text Preview</h3>
+            <span class="pdf-file-meta" id="previewStatus">Ready</span>
+          </div>
+          <textarea id="docxPreviewText" class="pdf-textarea-output" readonly aria-label="Extracted Word text preview"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Convert PDF to Word</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Select PDF:</strong> Upload a text-based PDF up to 100 MB.</li>
+          <li><strong>Review Extracted Structure:</strong> Verify detected headings, paragraphs, and optional page breaks.</li>
+          <li><strong>Download DOCX:</strong> Click Download DOCX to save an editable Word file ready for Microsoft Word or Google Docs.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Local DOCX Generation</h3>
+        <p>Built with PDF.js text coordinate analysis and docx OpenXML packaging so confidential files stay on your device.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">What to expect when converting digital PDFs into editable Word DOCX files.</p>
+      </div>
+      <div class="orbit-faq-list">
+        <div class="faq-item active"><button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>How does Orbitstack PDF to Word convert PDFs into DOCX?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><p>PDF.js reads digital text items, coordinates, and font heights from each PDF page, groups lines into paragraphs and headings, and writes a native .docx Word package using the docx library in your browser.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>Does PDF to Word work on scanned image-only PDFs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><p>No, scanned image-only PDFs do not contain selectable text streams. Without server-side OCR, image scans yield empty text extraction.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>Will complex multi-column magazine layouts convert pixel-identically?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><p>Complex multi-column designs, overlapping badges, and custom graphics are simplified into clean sequential Word headings and paragraphs for easy text editing.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>Does it detect document headings automatically?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>Yes, when Detect Headings by Font Size is enabled, text significantly larger than the median body font size is exported as Word Heading 1 or Heading 2 styles.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Can I convert only specific pages of a large PDF to Word?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><p>Yes, choose Selected Page Range and enter expressions like 1-3, 5 to export only the pages you need into your DOCX file.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Can I edit and copy the extracted text before downloading the DOCX?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><p>Yes, the extracted preview shows detected pages, headings, and paragraph counts so you can verify text accuracy before downloading.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>Does the exported DOCX open in Microsoft Word and Google Docs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true"><p>Yes, Orbitstack generates standard Office Open XML (.docx) packages compatible with Microsoft Word, Google Docs, and LibreOffice Writer.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>Are contracts, resumes, or reports uploaded to any server?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true"><p>No, PDF parsing and DOCX ZIP packaging happen strictly inside browser RAM with zero network uploads.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>Why are page breaks optional during DOCX export?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true"><p>Keeping page breaks mirrors the original PDF page separation, while disabling them lets paragraphs flow continuously across the Word document.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>What file size limit applies to PDF to Word conversion?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true"><p>Orbitstack PDF to Word supports unencrypted PDFs up to 100 MB directly in the browser.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/pdf-to-word.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

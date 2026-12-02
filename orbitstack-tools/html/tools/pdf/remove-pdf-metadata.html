@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove PDF Metadata - Scrub Author, Title &amp; PDF Info Free | Orbitstack Tools</title>
+
+  <meta name="description" content="Inspect and permanently strip Title, Author, Subject, Keywords, Creator, Producer, timestamps, and XMP metadata from PDF files locally inside your browser.">
+  <meta name="keywords" content="Remove PDF Metadata, PDF Metadata Cleaner, Strip Author from PDF, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/remove-pdf-metadata">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Remove PDF Metadata - Scrub Author, Title &amp; PDF Info Free | Orbitstack Tools">
+  <meta property="og:description" content="View and strip Info dictionary and XMP metadata properties from PDF documents with post-export verification.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/remove-pdf-metadata">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/pdf-expansion.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Remove PDF Metadata",
+    "url": "https://tools.orbitstack.in/tools/pdf/remove-pdf-metadata",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Inspect and scrub PDF Info dictionary properties and XMP metadata streams locally inside your browser.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is Orbitstack Remove PDF Metadata?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack Remove PDF Metadata inspects PDF Info dictionary fields and XMP metadata streams locally using pdf-lib, clears supported properties cleanly, and verifies the exported file." } },
+      { "@type": "Question", "name": "Which PDF metadata fields are displayed and removed?", "acceptedAnswer": { "@type": "Answer", "text": "It displays and scrubs Title, Author, Subject, Keywords, Creator Application, PDF Producer, Creation Date, Modification Date, and embedded catalog /Metadata XMP streams." } },
+      { "@type": "Question", "name": "How does Orbitstack verify that metadata was actually removed?", "acceptedAnswer": { "@type": "Answer", "text": "Immediately after generating the cleaned PDF bytes, the tool reloads that output with PDFLib.PDFDocument.load and displays a side-by-side Verified Export Metadata column." } },
+      { "@type": "Question", "name": "Does removing metadata alter visible PDF pages, text, or images?", "acceptedAnswer": { "@type": "Answer", "text": "No, scrubbing metadata only deletes trailer Info keys and XMP catalog streams, keeping all document pages, fonts, and graphics untouched." } },
+      { "@type": "Question", "name": "Why does pdf-lib serialize an empty string or clear field instead of undefined?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack deletes Info dictionary entries directly from the PDF trailer and removes the XMP Metadata entry while passing updateMetadata: false on save so pdf-lib does not stamp its own producer string." } },
+      { "@type": "Question", "name": "Are confidential PDFs uploaded to strip metadata?", "acceptedAnswer": { "@type": "Answer", "text": "No, all PDF parsing, metadata scrubbing, verification reloads, and downloads run strictly inside your browser." } },
+      { "@type": "Question", "name": "Can I remove individual metadata fields instead of all of them?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, check or uncheck Title, Author, Subject, Keywords, Creator, Producer, Dates, and XMP Metadata stream before clicking Clean & Verify Metadata." } },
+      { "@type": "Question", "name": "What is the maximum file size supported by Remove PDF Metadata?", "acceptedAnswer": { "@type": "Answer", "text": "Unencrypted PDFs up to 100 MB are supported directly inside browser memory." } },
+      { "@type": "Question", "name": "Can Remove PDF Metadata clean password-protected PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "No, encrypted PDFs cannot be modified until unlocked first with Orbitstack Unlock PDF." } },
+      { "@type": "Question", "name": "Does stripping metadata remove watermarks or text written on the page itself?", "acceptedAnswer": { "@type": "Answer", "text": "No, page-level visible text such as author names printed inside paragraphs requires Redact PDF rather than metadata scrubbing." } }
+    ]
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Remove PDF Metadata</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+        </div>
+        <h1 class="tool-page-title">Remove PDF <span class="gradient-text">Metadata</span></h1>
+      </div>
+      <p class="tool-page-subtitle">Inspect hidden Title, Author, Producer, timestamps, and XMP streams, strip them cleanly, and verify the cleaned PDF.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF file">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop your PDF file here</h3>
+        <p>Inspect hidden document properties and verify complete metadata removal locally</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select PDF File</button>
+      </div>
+
+      <div id="workArea" style="display: none;">
+        <div class="pdf-file-bar">
+          <div class="pdf-file-bar-left">
+            <span class="pdf-file-pill">PDF</span>
+            <div style="min-width: 0;">
+              <div class="pdf-file-name" id="fileNameLabel">document.pdf</div>
+              <div class="pdf-file-meta" id="fileMetaLabel">0 pages</div>
+            </div>
+          </div>
+          <div class="pdf-btn-group">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Inspect Another</button>
+            <button type="button" class="btn-primary" id="cleanMetadataBtn">Clean &amp; Verify Metadata</button>
+            <button type="button" class="btn-primary" id="downloadCleanedBtn" style="display: none;">Download Cleaned PDF</button>
+          </div>
+        </div>
+
+        <div class="pdf-toolbar-card">
+          <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; color: var(--text-main);">Select Metadata Fields to Strip:</div>
+          <div class="pdf-perm-grid" id="fieldsToggleGrid">
+            <label class="pdf-perm-item"><input type="checkbox" data-field="title" checked> Title</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="author" checked> Author</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="subject" checked> Subject</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="keywords" checked> Keywords</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="creator" checked> Creator Software</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="producer" checked> PDF Producer</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="dates" checked> Creation &amp; Mod Dates</label>
+            <label class="pdf-perm-item"><input type="checkbox" data-field="xmp" checked> Catalog XMP Stream</label>
+          </div>
+        </div>
+
+        <div class="pdf-table-scroll">
+          <table class="pdf-data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Original PDF Value</th>
+                <th>Verified Cleaned Export</th>
+              </tr>
+            </thead>
+            <tbody id="metaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Strip PDF Metadata</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload PDF:</strong> Select any unencrypted PDF up to 100 MB to inspect existing Info dictionary and XMP entries.</li>
+          <li><strong>Choose Fields:</strong> Select all properties or keep specific fields checked.</li>
+          <li><strong>Clean &amp; Verify:</strong> Click Clean &amp; Verify Metadata to confirm zero unwanted properties remain, then download.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Genuine Trailer &amp; XMP Scrubbing</h3>
+        <p>Deletes both PDF trailer Info dictionary keys and catalog XMP XML metadata streams while disabling automatic <code>pdf-lib</code> Producer rewriting.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Answers about PDF Info dictionary removal, XMP stream cleaning, and post-export verification.</p>
+      </div>
+      <div class="orbit-faq-list">
+        <div class="faq-item active"><button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>What is Orbitstack Remove PDF Metadata?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><p>Orbitstack Remove PDF Metadata inspects PDF Info dictionary fields and XMP metadata streams locally using pdf-lib, clears supported properties cleanly, and verifies the exported file.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>Which PDF metadata fields are displayed and removed?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><p>It displays and scrubs Title, Author, Subject, Keywords, Creator Application, PDF Producer, Creation Date, Modification Date, and embedded catalog /Metadata XMP streams.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>How does Orbitstack verify that metadata was actually removed?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><p>Immediately after generating the cleaned PDF bytes, the tool reloads that output with PDFLib.PDFDocument.load and displays a side-by-side Verified Export Metadata column.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>Does removing metadata alter visible PDF pages, text, or images?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>No, scrubbing metadata only deletes trailer Info keys and XMP catalog streams, keeping all document pages, fonts, and graphics untouched.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Why does pdf-lib serialize an empty string or clear field instead of undefined?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><p>Orbitstack deletes Info dictionary entries directly from the PDF trailer and removes the XMP Metadata entry while passing updateMetadata: false on save so pdf-lib does not stamp its own producer string.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Are confidential PDFs uploaded to strip metadata?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><p>No, all PDF parsing, metadata scrubbing, verification reloads, and downloads run strictly inside your browser.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>Can I remove individual metadata fields instead of all of them?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true"><p>Yes, check or uncheck Title, Author, Subject, Keywords, Creator, Producer, Dates, and XMP Metadata stream before clicking Clean &amp; Verify Metadata.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>What is the maximum file size supported by Remove PDF Metadata?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true"><p>Unencrypted PDFs up to 100 MB are supported directly inside browser memory.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>Can Remove PDF Metadata clean password-protected PDFs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true"><p>No, encrypted PDFs cannot be modified until unlocked first with Orbitstack Unlock PDF.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>Does stripping metadata remove watermarks or text written on the page itself?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true"><p>No, page-level visible text such as author names printed inside paragraphs requires Redact PDF rather than metadata scrubbing.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/remove-pdf-metadata.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

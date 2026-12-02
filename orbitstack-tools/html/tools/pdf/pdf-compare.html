@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF Compare Online Free - Side-by-Side &amp; Text Diff | Orbitstack Tools</title>
+
+  <meta name="description" content="Compare two PDF documents side-by-side in your browser: preview page canvases simultaneously, highlight page-level text additions and deletions, and export reports.">
+  <meta name="keywords" content="PDF Compare, Compare Two PDFs, PDF Diff Checker, PDF Text Difference, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/pdf-compare">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PDF Compare Online Free - Side-by-Side &amp; Text Diff | Orbitstack Tools">
+  <meta property="og:description" content="Compare original and revised PDF files locally with side-by-side visual canvases and page-level text diffs.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/pdf-compare">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/pdf-expansion.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack PDF Compare",
+    "url": "https://tools.orbitstack.in/tools/pdf/pdf-compare",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Compare two PDF documents side-by-side visually and via page-level extracted text diffs inside your browser.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is Orbitstack PDF Compare?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack PDF Compare displays two PDF documents side by side using PDF.js and computes highlighted text additions and deletions using jsdiff inside your browser." } },
+      { "@type": "Question", "name": "How do I compare two PDF files side-by-side?", "acceptedAnswer": { "@type": "Answer", "text": "Upload Original PDF (A) and Revised PDF (B) up to 100 MB each; Orbitstack renders both pages side by side with synchronized Prev/Next controls and highlights every text difference." } },
+      { "@type": "Question", "name": "Can I view differences page-by-page or across the entire PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, switch Comparison Scope between Current Page Diff and All Pages Combined, and toggle Line-by-Line or Word-by-Word granularity." } },
+      { "@type": "Question", "name": "What is the difference between visual canvas comparison and text diff?", "acceptedAnswer": { "@type": "Answer", "text": "Side-by-side canvases let you inspect layout, images, and spacing visually, while the diff panel highlights added and removed embedded text strings; scanned PDFs without text layers cannot show text diffs without OCR." } },
+      { "@type": "Question", "name": "Can I export a comparison report of all detected differences?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, click Copy Report or Download Report (.txt) to export a plain-text summary listing filenames, added lines, and removed lines." } },
+      { "@type": "Question", "name": "Are confidential contracts or legal filings uploaded during comparison?", "acceptedAnswer": { "@type": "Answer", "text": "No, PDF.js text extraction, page rendering, and jsdiff comparison execute completely locally inside your browser tab." } },
+      { "@type": "Question", "name": "What if Document A and Document B have different page counts?", "acceptedAnswer": { "@type": "Answer", "text": "PDF Compare supports differing page counts cleanly, flagging extra trailing pages as added or missing in both visual steppers and text diffs." } },
+      { "@type": "Question", "name": "Can I ignore capitalization changes when comparing two PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, enable Ignore case in the toolbar to focus purely on wording and numeric edits rather than letter casing." } },
+      { "@type": "Question", "name": "What file size limit applies to each uploaded PDF in PDF Compare?", "acceptedAnswer": { "@type": "Answer", "text": "Each PDF file (Document A and Document B) can be up to 100 MB in unencrypted format." } },
+      { "@type": "Question", "name": "How do I compare two Microsoft Word .docx documents instead of PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "Use Orbitstack Compare Word Documents (/tools/document/compare-word-documents) when comparing .docx files directly." } }
+    ]
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">PDF Compare</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>100% Free &amp; Client-Side</span>
+      </div>
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="8" height="16" rx="1"/><rect x="13" y="4" width="8" height="16" rx="1"/></svg>
+        </div>
+        <h1 class="tool-page-title">Compare <span class="gradient-text">PDF Documents</span></h1>
+      </div>
+      <p class="tool-page-subtitle">Inspect two PDFs side-by-side visually while highlighting page-level or full-document text additions and deletions.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="pdfAInput" accept=".pdf,application/pdf" style="display: none;">
+      <input type="file" id="pdfBInput" accept=".pdf,application/pdf" style="display: none;">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="pdf-honesty-banner">
+        <strong>Text &amp; Side-by-Side Comparison:</strong> Renders visual PDF pages side by side for visual inspection and compares extracted text layers via <code>jsdiff</code>. Image-only scanned PDFs without embedded text require OCR for textual diffs.
+      </div>
+
+      <div class="pdf-split-workspace">
+        <div class="pdf-panel-box">
+          <div class="pdf-panel-head">
+            <h3>Original PDF (Document A)</h3>
+            <span class="pdf-file-meta" id="metaALabel">Not loaded</span>
+          </div>
+          <div class="tool-dropzone" id="dropzoneA" tabindex="0" role="button" style="padding: 24px 16px;">
+            <p style="margin-bottom: 10px; font-weight: 600; color: var(--text-main);">Drop Original PDF (A)</p>
+            <button type="button" class="btn-upload-action" id="chooseABtn">Select Original PDF</button>
+          </div>
+          <div class="pdf-canvas-viewport" id="previewWrapA" style="display: none; min-height: 280px;">
+            <div class="pdf-page-stage"><canvas id="canvasA"></canvas></div>
+          </div>
+        </div>
+
+        <div class="pdf-panel-box">
+          <div class="pdf-panel-head">
+            <h3>Revised PDF (Document B)</h3>
+            <span class="pdf-file-meta" id="metaBLabel">Not loaded</span>
+          </div>
+          <div class="tool-dropzone" id="dropzoneB" tabindex="0" role="button" style="padding: 24px 16px;">
+            <p style="margin-bottom: 10px; font-weight: 600; color: var(--text-main);">Drop Revised PDF (B)</p>
+            <button type="button" class="btn-upload-action" id="chooseBBtn">Select Revised PDF</button>
+          </div>
+          <div class="pdf-canvas-viewport" id="previewWrapB" style="display: none; min-height: 280px;">
+            <div class="pdf-page-stage"><canvas id="canvasB"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pdf-toolbar-card">
+        <div class="pdf-toolbar-row">
+          <div class="pdf-btn-group">
+            <select id="scopeSelect" class="field-select" style="width: auto; height: 38px;">
+              <option value="all" selected>All Pages Text Diff</option>
+              <option value="page">Current Page Only</option>
+            </select>
+            <select id="diffModeSelect" class="field-select" style="width: auto; height: 38px;">
+              <option value="lines" selected>Line-by-Line</option>
+              <option value="words">Word-by-Word</option>
+            </select>
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="ignoreCaseCheck"> Ignore case
+            </label>
+          </div>
+          <div class="pdf-btn-group">
+            <button type="button" class="pdf-tool-chip" id="prevPageBtn">&larr;</button>
+            <span class="pdf-file-meta" id="syncPageLabel">Page 1</span>
+            <button type="button" class="pdf-tool-chip" id="nextPageBtn">&rarr;</button>
+            <button type="button" class="btn-outline-sm" id="copyReportBtn">Copy Diff</button>
+            <button type="button" class="btn-outline-sm" id="downloadReportBtn">Download Report (.txt)</button>
+            <button type="button" class="btn-primary" id="compareBtn">Compare PDFs</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="diffResultsWrap" style="display: none;">
+        <div class="pdf-btn-group" style="margin-bottom: 12px;">
+          <span class="pdf-file-pill" style="background: #DCFCE7; color: #166534;" id="statAdded">+0 added</span>
+          <span class="pdf-file-pill" style="background: #FEE2E2; color: #991B1B;" id="statRemoved">-0 removed</span>
+          <span class="pdf-file-pill" id="statUnchanged">0 unchanged</span>
+        </div>
+        <div class="pdf-diff-viewer" id="pdfDiffViewer"></div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Compare Two PDFs</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload Original &amp; Revised PDFs:</strong> Drop PDF A and PDF B (up to 100 MB each).</li>
+          <li><strong>Inspect Visually &amp; Diff:</strong> Step pages side-by-side and switch between page-level or full-document text diffs.</li>
+          <li><strong>Export Report:</strong> Save detected changes as a clean plain-text comparison report.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Confidential Review Offline</h3>
+        <p>Contracts, NDAs, and revision drafts compare strictly inside your browser without external file uploads.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Answers about side-by-side canvas comparison, text diffs, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+        <div class="faq-item active"><button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>What is Orbitstack PDF Compare?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><p>Orbitstack PDF Compare displays two PDF documents side by side using PDF.js and computes highlighted text additions and deletions using jsdiff inside your browser.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>How do I compare two PDF files side-by-side?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><p>Upload Original PDF (A) and Revised PDF (B) up to 100 MB each; Orbitstack renders both pages side by side with synchronized Prev/Next controls and highlights every text difference.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>Can I view differences page-by-page or across the entire PDF?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><p>Yes, switch Comparison Scope between Current Page Diff and All Pages Combined, and toggle Line-by-Line or Word-by-Word granularity.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>What is the difference between visual canvas comparison and text diff?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>Side-by-side canvases let you inspect layout, images, and spacing visually, while the diff panel highlights added and removed embedded text strings; scanned PDFs without text layers cannot show text diffs without OCR.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Can I export a comparison report of all detected differences?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><p>Yes, click Copy Report or Download Report (.txt) to export a plain-text summary listing filenames, added lines, and removed lines.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>Are confidential contracts or legal filings uploaded during comparison?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><p>No, PDF.js text extraction, page rendering, and jsdiff comparison execute completely locally inside your browser tab.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>What if Document A and Document B have different page counts?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true"><p>PDF Compare supports differing page counts cleanly, flagging extra trailing pages as added or missing in both visual steppers and text diffs.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>Can I ignore capitalization changes when comparing two PDFs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true"><p>Yes, enable Ignore case in the toolbar to focus purely on wording and numeric edits rather than letter casing.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>What file size limit applies to each uploaded PDF in PDF Compare?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true"><p>Each PDF file (Document A and Document B) can be up to 100 MB in unencrypted format.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>How do I compare two Microsoft Word .docx documents instead of PDFs?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true"><p>Use Orbitstack Compare Word Documents (/tools/document/compare-word-documents) when comparing .docx files directly.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/7.0.0/diff.min.js"></script>
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script src="../../../js/tools/pdf/pdf-compare.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>

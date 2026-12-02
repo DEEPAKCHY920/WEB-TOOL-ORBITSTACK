@@ -43,7 +43,14 @@
   });
   FALLBACK_ROUTES['all-tools'] = '/tools/all-tools';
   FALLBACK_ROUTES['document-tools'] = '/document-tools';
-  FALLBACK_ROUTES['add-pages-to-pdf'] = '/tools/pdf/add-pages-to-pdf';
+  [
+    'add-pages-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-powerpoint',
+    'pdf-to-txt', 'pdf-to-png', 'pdf-editor', 'sign-pdf', 'crop-pdf',
+    'protect-pdf', 'unlock-pdf', 'redact-pdf', 'add-watermark',
+    'add-page-numbers', 'remove-pdf-metadata', 'pdf-compare'
+  ].forEach((id) => {
+    FALLBACK_ROUTES[id] = '/tools/pdf/' + id;
+  });
   [
     'merge-word-documents', 'word-to-txt', 'word-to-html', 'excel-to-pdf', 'csv-to-excel',
     'merge-excel-files', 'powerpoint-to-pdf', 'powerpoint-to-images', 'merge-powerpoint',
@@ -85,6 +92,13 @@
     return q ? route + (q.charAt(0) === '?' ? q : '?' + q) : route;
   }
 
+  const SUBDIR_PDF_SLUGS = new Set([
+    'add-pages-to-pdf', 'pdf-to-word', 'pdf-to-excel', 'pdf-to-powerpoint',
+    'pdf-to-txt', 'pdf-to-png', 'pdf-editor', 'sign-pdf', 'crop-pdf',
+    'protect-pdf', 'unlock-pdf', 'redact-pdf', 'add-watermark',
+    'add-page-numbers', 'remove-pdf-metadata', 'pdf-compare'
+  ]);
+
   /** Map any pathname (clean or physical .html) to its canonical clean route. */
   function normalizeRoute(pathname) {
     const lib = routesLib();
@@ -100,7 +114,11 @@
     p = p.replace(/^\/pages\/(?:categories\/)?all-tools$/, '/tools/all-tools');
     p = p.replace(/^\/pages\/legal\/([^/]+)$/, '/$1');
     p = p.replace(/^\/pages\/(about|contact|help)$/, '/$1');
-    if (p !== '/tools/pdf/add-pages-to-pdf' && !p.startsWith('/tools/document/')) {
+    const pdfSlugMatch = p.match(/^\/tools\/pdf\/([^/]+)$/);
+    if (pdfSlugMatch && SUBDIR_PDF_SLUGS.has(pdfSlugMatch[1])) {
+      return p;
+    }
+    if (!p.startsWith('/tools/document/')) {
       p = p.replace(/^\/tools\/(image|pdf|developer|document)\/([^/]+)$/, '/tools/$2');
     }
     return p;
@@ -113,7 +131,7 @@
         return '../../../assets/logo/logo.svg';
       }
       if (p.includes('/html/pages/')) return '../../assets/logo/logo.svg';
-      if (p.includes('/html/')) return '../assets/logo/logo.svg';
+      if (p.includes('/html/') || p.includes('/categories/')) return '../assets/logo/logo.svg';
       return 'assets/logo/logo.svg';
     }
     return '/assets/logo/logo.svg';
@@ -160,8 +178,20 @@
       icon: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>' },
     { id: 'word-to-pdf', title: 'Word to PDF', desc: 'Convert DOCX documents to PDF',
       icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
-    { id: 'add-pages-to-pdf', title: 'Add Pages to PDF', desc: 'Insert images, blank or PDF pages', isNew: true,
-      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>' }
+    { id: 'add-pages-to-pdf', title: 'Add Pages to PDF', desc: 'Insert images, blank or PDF pages',
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/>' },
+    { id: 'pdf-editor', title: 'PDF Editor', desc: 'Add text, highlights & shapes', isNew: true,
+      icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' },
+    { id: 'pdf-to-word', title: 'PDF to Word', desc: 'Convert PDF text to DOCX', popular: true,
+      icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/>' },
+    { id: 'pdf-to-excel', title: 'PDF to Excel', desc: 'Extract tables into XLSX', isNew: true,
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/>' },
+    { id: 'sign-pdf', title: 'Sign PDF', desc: 'Draw, type or upload signature', isNew: true,
+      icon: '<path d="M2 17c3-4 6 2 9-2s5 2 9-2"/>' },
+    { id: 'protect-pdf', title: 'Protect PDF', desc: 'Encrypt PDFs with AES-256 lock', isNew: true,
+      icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>' },
+    { id: 'redact-pdf', title: 'Redact PDF', desc: 'Permanently black out text', isNew: true,
+      icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="13" width="10" height="4" fill="currentColor"/>' }
   ];
 
   const DOCUMENT_TOOLS = [
@@ -235,7 +265,7 @@
             <li class="nav-item"><a href="${hrefFor('home')}" class="nav-link">Home</a></li>
             <li class="nav-item"><a href="${hrefFor('all-tools')}" class="nav-link">All Tools</a></li>
             ${dropdownMarkup('imageTools', 'Image Tools', 'Image Processing Utilities', IMAGE_TOOLS, 'image', 'Explore All Image Tools')}
-            ${dropdownMarkup('pdfTools', 'PDF Tools', 'PDF Document Suite', PDF_TOOLS, 'pdf', 'Explore All PDF Tools')}
+            ${dropdownMarkup('pdfTools', 'PDF Tools', 'PDF Document Suite (24)', PDF_TOOLS, 'pdf', 'Explore All 24 PDF Tools')}
             ${dropdownMarkup('documentTools', 'Document Tools', 'Word, Excel, PPT &amp; Text Tools', DOCUMENT_TOOLS, 'document', 'Explore All 15 Document Tools')}
             <li class="nav-item"><a href="${hrefFor('developer-tools')}" class="nav-link">Developer Tools</a></li>
             <li class="nav-item"><a href="${hrefFor('about')}" class="nav-link">About</a></li>

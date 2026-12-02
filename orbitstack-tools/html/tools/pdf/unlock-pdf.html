@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlock PDF Online - Remove Password From Encrypted PDF | Orbitstack Tools</title>
+
+  <meta name="description" content="Decrypt password-protected PDF files using your authorized user or owner password directly in the browser via QPDF WebAssembly.">
+  <meta name="keywords" content="Unlock PDF, Remove PDF Password, Decrypt PDF Online, QPDF Decrypt Browser, Orbitstack Tools">
+  <meta name="author" content="Orbitstack">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/unlock-pdf">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unlock PDF Online - Remove Password From Encrypted PDF | Orbitstack Tools">
+  <meta property="og:description" content="Decrypt authorized password-protected PDF files permanently in your browser without uploading credentials or documents.">
+  <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/unlock-pdf">
+  <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/navbar.css">
+  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="../../../css/pdf-expansion.css">
+  <link rel="stylesheet" href="../../../css/faq.css">
+  <link rel="stylesheet" href="../../../css/footer.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Orbitstack Unlock PDF Tool",
+    "url": "https://tools.orbitstack.in/tools/pdf/unlock-pdf",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Authorized browser-side PDF decryption using QPDF WebAssembly when you supply the valid document password.",
+    "isPartOf": { "@type": "WebSite", "name": "Orbitstack Tools", "url": "https://tools.orbitstack.in/" },
+    "creator": { "@type": "Person", "name": "Deepak Choudhary", "url": "https://orbitstack.in/" }
+  }
+  </script>
+  <script type="application/ld+json" data-orbitstack-faq="true">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Can Orbitstack Unlock PDF crack or bypass an unknown PDF password?", "acceptedAnswer": { "@type": "Answer", "text": "No. Orbitstack Unlock PDF performs legitimate cryptographic decryption only when you provide the authorized User or Owner password — it never attempts brute-force password cracking." } },
+      { "@type": "Question", "name": "Which encryption standards can Unlock PDF decrypt?", "acceptedAnswer": { "@type": "Answer", "text": "Using QPDF WebAssembly, it decrypts standard RC4-40, RC4-128, AES-128, and AES-256 encrypted PDF files cleanly." } },
+      { "@type": "Question", "name": "What happens when a PDF has an empty open password and only owner restrictions?", "acceptedAnswer": { "@type": "Answer", "text": "If you have permission and the PDF opens without a user password prompt (empty user password), clicking Decrypt with an owner restriction toggle strips owner-only locks when QPDF permits it." } },
+      { "@type": "Question", "name": "Will my decrypted PDF require a password again when shared?", "acceptedAnswer": { "@type": "Answer", "text": "No, the downloaded PDF has its encryption dictionary removed so it opens immediately without prompts." } },
+      { "@type": "Question", "name": "Are bank statements, tax returns, or passwords sent to a server?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Both your encrypted PDF and password remain inside local browser memory throughout QPDF WebAssembly execution." } },
+      { "@type": "Question", "name": "What error appears if I enter an incorrect password?", "acceptedAnswer": { "@type": "Answer", "text": "QPDF stops immediately and Orbitstack displays a clear incorrect-password alert without generating a corrupted download." } },
+      { "@type": "Question", "name": "Does Unlock PDF preserve fonts, bookmarks, and form quality?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, QPDF decrypts streams directly inside the original PDF structure without re-rendering pages to images." } },
+      { "@type": "Question", "name": "What if my PDF is already unencrypted?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack checks encryption status on upload and notifies you immediately if no password lock exists." } },
+      { "@type": "Question", "name": "Can I re-protect the decrypted file with a new password afterward?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, once unlocked and saved, you can open Orbitstack Protect PDF (/tools/pdf/protect-pdf) to apply a new AES-256 password." } },
+      { "@type": "Question", "name": "What is the maximum PDF file size for Unlock PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Orbitstack Unlock PDF handles encrypted PDFs up to 100 MB in browser memory." } }
+    ]
+  }
+  </script>
+  <script src="../../../js/routes.js"></script>
+</head>
+<body>
+  <div class="bg-wave-left" aria-hidden="true"></div>
+  <div class="bg-wave-right" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader"></header>
+  <script src="../../../js/navbar.js"></script>
+
+  <main class="site-container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="breadcrumb-separator">/</span>
+      <a href="/tools/all-tools?category=pdf">PDF Tools</a>
+      <span class="breadcrumb-separator">/</span>
+      <span class="breadcrumb-current">Unlock PDF</span>
+    </nav>
+
+    <section class="tool-page-header">
+      <div class="tool-badge-pill">
+        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Authorized Local Decryption</span>
+      </div>
+      <div class="tool-title-row">
+        <div class="tool-title-icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+        </div>
+        <h1 class="tool-page-title">Authorized <span class="gradient-text">Unlock PDF</span></h1>
+      </div>
+      <p class="tool-page-subtitle">Remove password protection from PDFs you are authorized to open by supplying the valid document password.</p>
+    </section>
+
+    <section class="tool-workspace-card" id="workspaceCard">
+      <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display: none;">
+      <div id="workspaceAlert" class="workspace-alert alert-warning" style="display: none;" role="alert"></div>
+
+      <div class="pdf-honesty-banner is-security">
+        <strong>Authorized Use Only:</strong> Genuine PDF encryption cannot be cracked or bypassed without credentials. Supply the authorized User or Owner password to remove protection locally via QPDF WebAssembly.
+      </div>
+
+      <div class="tool-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF file">
+        <div class="dropzone-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <h3>Drop your protected PDF here</h3>
+        <p>Decrypt password-locked bank statements, agreements, and forms locally in your browser</p>
+        <button type="button" class="btn-upload-action" id="chooseFileBtn">Select PDF File</button>
+      </div>
+
+      <div id="workArea" style="display: none;">
+        <div class="pdf-file-bar">
+          <div class="pdf-file-bar-left">
+            <span class="pdf-file-pill" id="lockStatusPill">LOCKED</span>
+            <div style="min-width: 0;">
+              <div class="pdf-file-name" id="fileNameLabel">protected.pdf</div>
+              <div class="pdf-file-meta" id="fileMetaLabel">Checking encryption...</div>
+            </div>
+          </div>
+          <div class="pdf-btn-group">
+            <button type="button" class="btn-outline-sm" id="changeFileBtn">Change PDF</button>
+            <button type="button" class="btn-primary" id="unlockPdfBtn">Unlock &amp; Download PDF</button>
+          </div>
+        </div>
+
+        <div class="pdf-toolbar-card">
+          <div class="pdf-controls-grid">
+            <div class="pdf-control-item">
+              <label for="unlockPasswordInput">Authorized Document Password</label>
+              <input type="password" id="unlockPasswordInput" placeholder="Enter user or owner password" autocomplete="current-password">
+            </div>
+            <div class="pdf-control-item" style="justify-content: flex-end;">
+              <label><input type="checkbox" id="showPasswordCheck"> Show password</label>
+            </div>
+            <div class="pdf-control-item" style="justify-content: flex-end;">
+              <label><input type="checkbox" id="allowEmptyOwnerCheck"> File only has Owner permission lock (no open prompt)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-guide-grid">
+      <div class="guide-card">
+        <h3>How to Unlock a Protected PDF</h3>
+        <ol class="guide-steps-list">
+          <li><strong>Upload Locked PDF:</strong> Select your password-protected PDF file.</li>
+          <li><strong>Enter Password:</strong> Provide the authorized user or owner password you were given.</li>
+          <li><strong>Unlock &amp; Download:</strong> Save a clean unencrypted copy with all original pages and fonts intact.</li>
+        </ol>
+      </div>
+      <div class="guide-card">
+        <h3>Lossless QPDF Decryption</h3>
+        <p>Instead of rasterizing pages to screenshots, QPDF decrypts internal PDF streams cleanly while keeping crisp vector text and bookmarks.</p>
+      </div>
+    </section>
+
+    <section class="tool-faq-section orbit-faq-section" id="faqs" aria-labelledby="faqs-heading">
+      <div class="orbit-faq-header">
+        <span class="orbit-faq-badge">Frequently Asked Questions</span>
+        <h2 id="faqs-heading">Frequently Asked Questions</h2>
+        <p class="orbit-faq-subtitle">Answers about authorized decryption, encryption formats, and privacy.</p>
+      </div>
+      <div class="orbit-faq-list">
+        <div class="faq-item active"><button type="button" class="faq-question" id="faq-q-1" aria-expanded="true" aria-controls="faq-a-1"><span>Can Orbitstack Unlock PDF crack or bypass an unknown PDF password?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-1" role="region" aria-labelledby="faq-q-1" aria-hidden="false"><p>No. Orbitstack Unlock PDF performs legitimate cryptographic decryption only when you provide the authorized User or Owner password — it never attempts brute-force password cracking.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-2" aria-expanded="false" aria-controls="faq-a-2"><span>Which encryption standards can Unlock PDF decrypt?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-2" role="region" aria-labelledby="faq-q-2" aria-hidden="true"><p>Using QPDF WebAssembly, it decrypts standard RC4-40, RC4-128, AES-128, and AES-256 encrypted PDF files cleanly.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-3" aria-expanded="false" aria-controls="faq-a-3"><span>What happens when a PDF has an empty open password and only owner restrictions?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-3" role="region" aria-labelledby="faq-q-3" aria-hidden="true"><p>If you have permission and the PDF opens without a user password prompt (empty user password), clicking Decrypt with an owner restriction toggle strips owner-only locks when QPDF permits it.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-4" aria-expanded="false" aria-controls="faq-a-4"><span>Will my decrypted PDF require a password again when shared?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-4" role="region" aria-labelledby="faq-q-4" aria-hidden="true"><p>No, the downloaded PDF has its encryption dictionary removed so it opens immediately without prompts.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-5" aria-expanded="false" aria-controls="faq-a-5"><span>Are bank statements, tax returns, or passwords sent to a server?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-5" role="region" aria-labelledby="faq-q-5" aria-hidden="true"><p>Never. Both your encrypted PDF and password remain inside local browser memory throughout QPDF WebAssembly execution.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-6" aria-expanded="false" aria-controls="faq-a-6"><span>What error appears if I enter an incorrect password?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-6" role="region" aria-labelledby="faq-q-6" aria-hidden="true"><p>QPDF stops immediately and Orbitstack displays a clear incorrect-password alert without generating a corrupted download.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-7" aria-expanded="false" aria-controls="faq-a-7"><span>Does Unlock PDF preserve fonts, bookmarks, and form quality?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-7" role="region" aria-labelledby="faq-q-7" aria-hidden="true"><p>Yes, QPDF decrypts streams directly inside the original PDF structure without re-rendering pages to images.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-8" aria-expanded="false" aria-controls="faq-a-8"><span>What if my PDF is already unencrypted?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-8" role="region" aria-labelledby="faq-q-8" aria-hidden="true"><p>Orbitstack checks encryption status on upload and notifies you immediately if no password lock exists.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-9" aria-expanded="false" aria-controls="faq-a-9"><span>Can I re-protect the decrypted file with a new password afterward?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-9" role="region" aria-labelledby="faq-q-9" aria-hidden="true"><p>Yes, once unlocked and saved, you can open Orbitstack Protect PDF (/tools/pdf/protect-pdf) to apply a new AES-256 password.</p></div></div>
+        <div class="faq-item"><button type="button" class="faq-question" id="faq-q-10" aria-expanded="false" aria-controls="faq-a-10"><span>What is the maximum PDF file size for Unlock PDF?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-answer" id="faq-a-10" role="region" aria-labelledby="faq-q-10" aria-hidden="true"><p>Orbitstack Unlock PDF handles encrypted PDFs up to 100 MB in browser memory.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact"></footer>
+
+  <script src="../../../js/tools/pdf/pdf-core.js"></script>
+  <script type="module" src="../../../js/tools/pdf/unlock-pdf.js"></script>
+  <script src="../../../js/tools-data.js"></script>
+  <script src="../../../js/search.js"></script>
+  <script src="../../../js/faq.js"></script>
+  <script src="../../../js/footer.js"></script>
+</body>
+</html>
