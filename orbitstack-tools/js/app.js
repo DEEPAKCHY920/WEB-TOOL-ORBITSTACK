@@ -36,7 +36,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="tool-card-icon ${tool.iconColor}">
             ${tool.iconSvg}
           </div>
-          <span class="tool-category-badge">${tool.categoryName}</span>
+          <div class="tool-card-badges">
+            ${tool.isNew ? '<span class="tool-new-badge"><span class="new-launch-dot" aria-hidden="true"></span>New</span>' : ''}
+            <span class="tool-category-badge">${tool.categoryName}</span>
+          </div>
         </div>
 
         <h3 class="tool-card-title">${tool.name}</h3>

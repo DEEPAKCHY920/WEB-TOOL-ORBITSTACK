@@ -362,6 +362,7 @@ const ORBITSTACK_TOOLS = [
     description: 'Delete specific pages or ranges from any PDF visually using thumbnails locally in your browser.',
     featured: true,
     popular: true,
+    isNew: true,
     status: 'active',
     seoTitle: 'Remove PDF Pages Online Free - Delete Pages | Orbitstack',
     seoDesc: 'Delete unwanted pages from PDF files locally in your browser. Click thumbnails or enter page ranges with zero uploads.',
