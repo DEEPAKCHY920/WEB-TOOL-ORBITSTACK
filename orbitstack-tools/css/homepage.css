@@ -863,7 +863,7 @@
 .hero-launch-row {
   display: flex;
   justify-content: center;
-  margin-top: 14px;
+  margin: -8px auto 20px;
 }
 
 .hero-new-launch-pill {
