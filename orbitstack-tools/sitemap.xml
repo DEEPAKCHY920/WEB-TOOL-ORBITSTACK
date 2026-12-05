@@ -76,10 +76,16 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- PDF Tools (24) -->
+  <!-- PDF Tools (25) -->
   <url>
     <loc>https://tools.orbitstack.in/tools/pdf/add-pages-to-pdf</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://tools.orbitstack.in/tools/pdf/remove-pdf-pages</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>

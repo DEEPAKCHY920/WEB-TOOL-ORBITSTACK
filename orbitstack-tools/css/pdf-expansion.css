@@ -610,3 +610,124 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Remove PDF Pages Grid */
+.remove-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.remove-pages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.remove-page-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  user-select: none;
+}
+
+.remove-page-card:hover {
+  border-color: var(--secondary);
+  box-shadow: var(--shadow-md);
+}
+
+.remove-page-card.is-marked {
+  border-color: var(--danger);
+  border-style: dashed;
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.remove-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.remove-card-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.remove-page-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--danger);
+  cursor: pointer;
+}
+
+.remove-page-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
+}
+
+.remove-page-card.is-marked .remove-page-badge {
+  background: rgba(239, 68, 68, 0.16);
+  color: #DC2626;
+}
+
+[data-theme="dark"] .remove-page-badge {
+  color: #6EE7B7;
+}
+
+[data-theme="dark"] .remove-page-card.is-marked .remove-page-badge {
+  color: #FCA5A5;
+}
+
+.remove-page-thumb {
+  width: 100%;
+  min-height: 170px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.remove-page-thumb canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 2px;
+}
+
+.remove-page-card.is-marked .remove-page-thumb {
+  opacity: 0.45;
+}
+
+.remove-thumb-placeholder {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+  .remove-pages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}

@@ -51,6 +51,7 @@
     { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/html/tools/pdf/rotate-pdf.html', category: 'pdf' },
     { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/html/tools/pdf/word-to-pdf.html', category: 'pdf' },
     { id: 'add-pages-to-pdf', route: '/tools/pdf/add-pages-to-pdf', file: '/html/tools/pdf/add-pages-to-pdf.html', category: 'pdf' },
+    { id: 'remove-pdf-pages', route: '/tools/pdf/remove-pdf-pages', file: '/html/tools/pdf/remove-pdf-pages.html', category: 'pdf' },
     { id: 'pdf-to-word', route: '/tools/pdf/pdf-to-word', file: '/html/tools/pdf/pdf-to-word.html', category: 'pdf' },
     { id: 'pdf-to-excel', route: '/tools/pdf/pdf-to-excel', file: '/html/tools/pdf/pdf-to-excel.html', category: 'pdf' },
     { id: 'pdf-to-powerpoint', route: '/tools/pdf/pdf-to-powerpoint', file: '/html/tools/pdf/pdf-to-powerpoint.html', category: 'pdf' },
