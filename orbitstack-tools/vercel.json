@@ -117,7 +117,7 @@
       "headers": { "Location": "/tools/document/$1" }
     },
     {
-      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/(?!add-pages-to-pdf$|pdf-to-word$|pdf-to-excel$|pdf-to-powerpoint$|pdf-to-txt$|pdf-to-png$|pdf-editor$|sign-pdf$|crop-pdf$|protect-pdf$|unlock-pdf$|redact-pdf$|add-watermark$|add-page-numbers$|remove-pdf-metadata$|pdf-compare$)([a-z0-9-]+)(?:\\.html)?$",
+      "src": "^/(?:html/)?tools/(?:image|pdf|developer)/(?!add-pages-to-pdf$|remove-pdf-pages$|pdf-to-word$|pdf-to-excel$|pdf-to-powerpoint$|pdf-to-txt$|pdf-to-png$|pdf-editor$|sign-pdf$|crop-pdf$|protect-pdf$|unlock-pdf$|redact-pdf$|add-watermark$|add-page-numbers$|remove-pdf-metadata$|pdf-compare$)([a-z0-9-]+)(?:\\.html)?$",
       "status": 301,
       "headers": { "Location": "/tools/$1" }
     },
