@@ -28,12 +28,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const levelBtns = document.querySelectorAll('.comp-level-btn');
   const qualitySlider = document.getElementById('qualitySlider');
   const qualityValueText = document.getElementById('qualityValueText');
+  const targetKbGroup = document.getElementById('targetKbGroup');
+  const targetKbBtns = document.querySelectorAll('.target-kb-btn');
+  const targetKbValueText = document.getElementById('targetKbValueText');
+  const keepDimensionsToggle = document.getElementById('keepDimensionsToggle');
   const outputFormatSelect = document.getElementById('outputFormat');
   const resizeToggle = document.getElementById('resizeToggle');
   const resizeFieldsGroup = document.getElementById('resizeFieldsGroup');
   const customWidthInput = document.getElementById('customWidth');
   const customHeightInput = document.getElementById('customHeight');
   const maintainAspectCheckbox = document.getElementById('maintainAspectRatio');
+
+  const isTargetMode = Boolean(targetKbGroup && targetKbBtns.length > 0);
+  const MAX_TARGET_CANVAS_PIXELS = 24000000; // ~24 MP cap for mobile Safari canvas safety
+  let selectedTargetKb = isTargetMode
+    ? Number(targetKbGroup.dataset.defaultKb || 100)
+    : 0;
 
   const compressBtn = document.getElementById('compressBtn');
   const progressWrapper = document.getElementById('progressWrapper');
@@ -78,6 +88,17 @@ document.addEventListener('DOMContentLoaded', () => {
   qualitySlider?.addEventListener('input', () => {
     syncLevelUI(qualitySlider.value);
   });
+
+  if (isTargetMode) {
+    targetKbBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const kb = Number(btn.dataset.targetKb || 100);
+        selectedTargetKb = kb;
+        targetKbBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        if (targetKbValueText) targetKbValueText.textContent = `${kb} KB`;
+      });
+    });
+  }
 
   resizeToggle?.addEventListener('change', () => {
     if (resizeFieldsGroup) {
@@ -145,19 +166,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let statusHtml = `<span class="img-status-pill pill-pending">Ready (${item.width}&times;${item.height} &bull; ${core.formatBytes(item.size)})</span>`;
       if (res) {
-        if (res.notSmaller) {
+        if (res.alreadyUnderTarget) {
+          statusHtml = `<span class="img-status-pill pill-neutral">Already under ${res.targetKb} KB (${formatDecimalKb(res.size)} &bull; unchanged)</span>`;
+        } else if (res.targetMissed) {
+          statusHtml = `<span class="img-status-pill pill-warning">${formatDecimalKb(item.size)} &rarr; ${formatDecimalKb(res.size)} (exceeds ${res.targetKb} KB at original dimensions)</span>`;
+        } else if (res.targetKb) {
+          const resizedNote = (res.width !== item.width || res.height !== item.height) ? ' &bull; resized' : '';
+          statusHtml = `<span class="img-status-pill pill-success">${formatDecimalKb(item.size)} &rarr; ${formatDecimalKb(res.size)} (-${res.percent}% &bull; &le; ${res.targetKb} KB${resizedNote})</span>`;
+        } else if (res.notSmaller) {
           statusHtml = `<span class="img-status-pill pill-neutral">Already optimal (${core.formatBytes(res.size)} &bull; 0% smaller)</span>`;
         } else {
           statusHtml = `<span class="img-status-pill pill-success">${core.formatBytes(item.size)} &rarr; ${core.formatBytes(res.size)} (-${res.percent}%)</span>`;
         }
       }
 
+      const dimsSubmeta = res && (res.width !== item.width || res.height !== item.height)
+        ? `${item.width}&times;${item.height} px &rarr; ${res.width}&times;${res.height} px`
+        : `${item.width}&times;${item.height} px`;
+
       card.innerHTML = `
         <div class="img-card-left">
           ${compareThumbsHtml}
           <div class="img-card-meta">
             <div class="file-name" title="${core.escapeHtml(item.name)}">${core.escapeHtml(item.name)}</div>
-            <div class="file-submeta">${item.width}&times;${item.height} px ${res && (res.width !== item.width || res.height !== item.height) ? ` &rarr; ${res.width}&times;${res.height} px` : ''}</div>
+            <div class="file-submeta">${dimsSubmeta}</div>
             <div style="margin-top: 6px;">${statusHtml}</div>
           </div>
         </div>
@@ -269,6 +301,169 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isProcessing) fileInput?.click();
   });
 
+  function formatDecimalKb(bytes) {
+    if (!bytes || bytes <= 0) return '0 B';
+    if (bytes < 1000) return `${bytes} B`;
+    if (bytes < 1000 * 1000) return `${(bytes / 1000).toFixed(1)} KB`;
+    return `${(bytes / (1000 * 1000)).toFixed(2)} MB`;
+  }
+
+  async function compressToTargetKb(item, targetKb, targetMime, startW, startH) {
+    const targetBytes = targetKb * 1000;
+    const minAcceptBytes = targetBytes * 0.90;
+    const keepDimensions = Boolean(keepDimensionsToggle?.checked);
+    let activeMime = targetMime;
+    let activeFillBg = activeMime === 'image/jpeg' ? '#FFFFFF' : null;
+
+    // Guard against >~24 MP canvas allocations on mobile Safari
+    let baseW = startW;
+    let baseH = startH;
+    const pxCount = baseW * baseH;
+    if (pxCount > MAX_TARGET_CANVAS_PIXELS) {
+      const capScale = Math.sqrt(MAX_TARGET_CANVAS_PIXELS / pxCount);
+      baseW = Math.max(1, Math.floor(baseW * capScale));
+      baseH = Math.max(1, Math.floor(baseH * capScale));
+    }
+
+    let bestBlob = null;
+    let outW = baseW;
+    let outH = baseH;
+    let targetMissed = false;
+
+    let baseCanvas = core.drawHighQuality(item.img, baseW, baseH, { fillBackground: activeFillBg });
+
+    async function encodeWithMimeFallback(canvasRef, w, h, q, isBaseCanvas) {
+      let blob = await core.canvasToBlob(canvasRef, activeMime, q);
+      if (blob.type && blob.type !== activeMime) {
+        activeMime = 'image/jpeg';
+        activeFillBg = '#FFFFFF';
+        const fbCanvas = core.drawHighQuality(item.img, w, h, { fillBackground: activeFillBg });
+        if (isBaseCanvas) {
+          baseCanvas.width = 0;
+          baseCanvas.height = 0;
+          baseCanvas = fbCanvas;
+          blob = await core.canvasToBlob(baseCanvas, activeMime, q);
+        } else {
+          try {
+            blob = await core.canvasToBlob(fbCanvas, activeMime, q);
+          } finally {
+            fbCanvas.width = 0;
+            fbCanvas.height = 0;
+          }
+        }
+      }
+      return blob;
+    }
+
+    try {
+      // Test high quality first (PNG ignores quality; JPEG/WEBP stays crisp if already <= target)
+      const highBlob = await encodeWithMimeFallback(
+        baseCanvas,
+        baseW,
+        baseH,
+        activeMime === 'image/png' ? 0.92 : 0.96,
+        true
+      );
+
+      if (activeMime === 'image/png' || highBlob.size <= targetBytes) {
+        bestBlob = highBlob;
+      } else {
+        let low = 0.05;
+        let high = 0.96;
+        let smallestBlob = highBlob;
+
+        for (let iter = 0; iter < 9; iter++) {
+          const mid = (low + high) / 2;
+          const probe = await encodeWithMimeFallback(baseCanvas, baseW, baseH, mid, true);
+          if (probe.size < smallestBlob.size) smallestBlob = probe;
+
+          if (probe.size <= targetBytes) {
+            if (!bestBlob || probe.size > bestBlob.size) {
+              bestBlob = probe;
+            }
+            if (probe.size >= minAcceptBytes) {
+              break; // Hit 90-100% target ceiling band
+            }
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+
+        if (!bestBlob) {
+          bestBlob = smallestBlob;
+        }
+      }
+    } finally {
+      baseCanvas.width = 0;
+      baseCanvas.height = 0;
+    }
+
+    // Phase 2: Proportional dimension downscale if Phase 1 still exceeds targetBytes
+    if (bestBlob.size > targetBytes) {
+      if (keepDimensions) {
+        targetMissed = true;
+      } else {
+        let lowScale = 0.10;
+        let highScale = 1.0;
+        let fittedBlob = null;
+        let fittedW = baseW;
+        let fittedH = baseH;
+        let smallestScaledBlob = bestBlob;
+        let smallestScaledW = baseW;
+        let smallestScaledH = baseH;
+
+        for (let iter = 0; iter < 7; iter++) {
+          const midScale = (lowScale + highScale) / 2;
+          const tryW = Math.max(16, Math.round(baseW * midScale));
+          const tryH = Math.max(16, Math.round(baseH * midScale));
+          const scaledCanvas = core.drawHighQuality(item.img, tryW, tryH, { fillBackground: activeFillBg });
+          let probe;
+          try {
+            const searchQuality = activeMime === 'image/png' ? 0.92 : 0.72;
+            probe = await encodeWithMimeFallback(scaledCanvas, tryW, tryH, searchQuality, false);
+          } finally {
+            scaledCanvas.width = 0;
+            scaledCanvas.height = 0;
+          }
+
+          if (probe.size < smallestScaledBlob.size) {
+            smallestScaledBlob = probe;
+            smallestScaledW = tryW;
+            smallestScaledH = tryH;
+          }
+
+          if (probe.size <= targetBytes) {
+            fittedBlob = probe;
+            fittedW = tryW;
+            fittedH = tryH;
+            if (probe.size >= minAcceptBytes) {
+              break;
+            }
+            lowScale = midScale;
+          } else {
+            highScale = midScale;
+          }
+        }
+
+        if (fittedBlob) {
+          bestBlob = fittedBlob;
+          outW = fittedW;
+          outH = fittedH;
+        } else {
+          bestBlob = smallestScaledBlob;
+          outW = smallestScaledW;
+          outH = smallestScaledH;
+          if (bestBlob.size > targetBytes) {
+            targetMissed = true;
+          }
+        }
+      }
+    }
+
+    return { blob: bestBlob, width: outW, height: outH, targetMissed };
+  }
+
   async function compressOne(item) {
     const quality = Math.max(0.05, Math.min(1, Number(qualitySlider?.value || 75) / 100));
     const fmt = outputFormatSelect?.value || 'original';
@@ -306,6 +501,52 @@ document.addEventListener('DOMContentLoaded', () => {
         targetH = reqH;
         targetW = Math.round(reqH * ratio);
       }
+    }
+
+    if (isTargetMode) {
+      const targetBytes = selectedTargetKb * 1000;
+      let blob;
+      let outW = item.width;
+      let outH = item.height;
+      let alreadyUnderTarget = false;
+      let targetMissed = false;
+
+      if (item.size <= targetBytes && !resizeToggle?.checked) {
+        blob = item.file;
+        alreadyUnderTarget = true;
+      } else {
+        const res = await compressToTargetKb(item, selectedTargetKb, targetMime, targetW, targetH);
+        blob = res.blob;
+        outW = res.width;
+        outH = res.height;
+        targetMissed = res.targetMissed;
+      }
+
+      const ext = `.${core.mimeToExt(blob.type || targetMime)}`;
+      const suffix = alreadyUnderTarget ? 'original' : `${selectedTargetKb}kb`;
+      const filename = core.sanitizeFilename(`${item.name.replace(/\.[^/.]+$/, '')}-${suffix}`, 'orbitstack-compressed', ext);
+      if (item.result?.url) core.revokeManagedUrl(item.result.url);
+      const url = core.createManagedUrl(blob);
+
+      const saved = Math.max(0, item.size - blob.size);
+      const percent = (item.size > 0 && saved > 0) ? Math.min(99, Math.round((saved / item.size) * 100)) : 0;
+      const heavyDownscale = !alreadyUnderTarget && ((outW < item.width * 0.5) || (outH < item.height * 0.5));
+
+      item.result = {
+        blob,
+        url,
+        filename,
+        size: blob.size,
+        width: outW,
+        height: outH,
+        percent,
+        notSmaller: blob.size >= item.size,
+        targetKb: selectedTargetKb,
+        alreadyUnderTarget,
+        targetMissed,
+        heavyDownscale
+      };
+      return;
     }
 
     const canvas = core.drawHighQuality(item.img, targetW, targetH, {
@@ -360,6 +601,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
       let unshrunkCount = 0;
+      let alreadyUnderCount = 0;
+      let missedTargetCount = 0;
       for (let i = 0; i < items.length; i++) {
         const pct = Math.round(((i + 1) / items.length) * 100);
         if (progressStatus) progressStatus.textContent = `Compressing ${i + 1} of ${items.length}...`;
@@ -367,13 +610,48 @@ document.addEventListener('DOMContentLoaded', () => {
         if (progressBar) progressBar.style.width = `${pct}%`;
 
         await compressOne(items[i]);
-        if (items[i].result?.notSmaller) unshrunkCount++;
+        if (items[i].result?.alreadyUnderTarget) alreadyUnderCount++;
+        else if (items[i].result?.targetMissed) missedTargetCount++;
+        else if (items[i].result?.notSmaller) unshrunkCount++;
       }
 
       renderList();
       updateSummaryCard();
 
-      if (unshrunkCount === items.length) {
+      if (isTargetMode) {
+        const heavyItems = items.filter((x) => x.result?.heavyDownscale);
+        const heavyNotice = heavyItems
+          .map((x) => {
+            const outMime = x.result?.blob?.type || '';
+            let suggestion = 'try JPG or WEBP output.';
+            if (outMime === 'image/jpeg') {
+              suggestion = 'try a larger target size.';
+            } else if (outMime === 'image/webp') {
+              suggestion = 'try a larger target size or JPG output.';
+            }
+            return `Image was reduced from ${x.width}x${x.height} to ${x.result.width}x${x.result.height} to reach the target. For better quality at this size, ${suggestion}`;
+          })
+          .join(' ');
+
+        if (missedTargetCount > 0) {
+          const fmt = outputFormatSelect?.value || 'jpeg';
+          let formatHint = ' or switch Output Format to JPG / WEBP.';
+          if (fmt === 'jpeg') {
+            formatHint = ' or switch Output Format to WEBP.';
+          } else if (fmt === 'webp') {
+            formatHint = '.';
+          }
+          const msg = `${missedTargetCount} image(s) could not reach ${selectedTargetKb} KB at original dimensions. Uncheck "Keep original dimensions"${formatHint}`;
+          core.showAlert(workspaceAlert, heavyNotice ? `${msg} ${heavyNotice}` : msg, 'warning');
+        } else if (heavyNotice || alreadyUnderCount > 0) {
+          const parts = [];
+          if (heavyNotice) parts.push(heavyNotice);
+          if (alreadyUnderCount > 0) {
+            parts.push(`${alreadyUnderCount} image(s) were already under ${selectedTargetKb} KB and returned unchanged.`);
+          }
+          core.showAlert(workspaceAlert, parts.join(' '), 'info');
+        }
+      } else if (unshrunkCount === items.length) {
         core.showAlert(workspaceAlert, 'Note: Images are already tightly optimized for the selected settings—no additional byte reduction was possible without lowering quality or switching to WEBP.', 'info');
       } else if (unshrunkCount > 0) {
         core.showAlert(workspaceAlert, `${unshrunkCount} image(s) could not be compressed smaller cleanly and kept their original compact size.`, 'info');
@@ -381,8 +659,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (window.showToast) {
         window.showToast(
-          unshrunkCount === items.length ? 'Processed images (0% further savings possible).' : 'Images compressed! Preview before/after or download.',
-          unshrunkCount === items.length ? 'info' : 'success'
+          isTargetMode
+            ? (missedTargetCount > 0 ? `Processed batch; ${missedTargetCount} image(s) need smaller dimensions to hit ${selectedTargetKb} KB.` : `Images ready under ${selectedTargetKb} KB!`)
+            : (unshrunkCount === items.length ? 'Processed images (0% further savings possible).' : 'Images compressed! Preview before/after or download.'),
+          missedTargetCount > 0 ? 'warning' : (unshrunkCount === items.length ? 'info' : 'success')
         );
       }
     } catch (err) {

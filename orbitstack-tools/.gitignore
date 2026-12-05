@@ -1,0 +1,10 @@
+# Temporary SEO audit, test, and scratch artifacts
+crawl_audit.json
+*_audit*.json
+scratch/
+test_images*/
+.playwright/
+node_modules/
+*.tmp
+.DS_Store
+mobile_*_390x844.png

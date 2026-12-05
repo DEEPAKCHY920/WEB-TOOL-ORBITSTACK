@@ -31,6 +31,7 @@
 
     // Image Tools
     { id: 'image-compressor', route: '/tools/image-compressor', file: '/html/tools/image/image-compressor.html', category: 'image' },
+    { id: 'compress-image-to-100kb', route: '/tools/compress-image-to-100kb', file: '/html/tools/image/compress-image-to-100kb.html', category: 'image' },
     { id: 'image-resizer', route: '/tools/image-resizer', file: '/html/tools/image/image-resizer.html', category: 'image' },
     { id: 'image-cropper', route: '/tools/image-cropper', file: '/html/tools/image/image-cropper.html', category: 'image' },
     { id: 'image-editor', route: '/tools/image-editor', file: '/html/tools/image/image-editor.html', category: 'image' },
@@ -50,6 +51,7 @@
     { id: 'rotate-pdf', route: '/tools/rotate-pdf', file: '/html/tools/pdf/rotate-pdf.html', category: 'pdf' },
     { id: 'word-to-pdf', route: '/tools/word-to-pdf', file: '/html/tools/pdf/word-to-pdf.html', category: 'pdf' },
     { id: 'add-pages-to-pdf', route: '/tools/pdf/add-pages-to-pdf', file: '/html/tools/pdf/add-pages-to-pdf.html', category: 'pdf' },
+    { id: 'remove-pdf-pages', route: '/tools/pdf/remove-pdf-pages', file: '/html/tools/pdf/remove-pdf-pages.html', category: 'pdf' },
     { id: 'pdf-to-word', route: '/tools/pdf/pdf-to-word', file: '/html/tools/pdf/pdf-to-word.html', category: 'pdf' },
     { id: 'pdf-to-excel', route: '/tools/pdf/pdf-to-excel', file: '/html/tools/pdf/pdf-to-excel.html', category: 'pdf' },
     { id: 'pdf-to-powerpoint', route: '/tools/pdf/pdf-to-powerpoint', file: '/html/tools/pdf/pdf-to-powerpoint.html', category: 'pdf' },

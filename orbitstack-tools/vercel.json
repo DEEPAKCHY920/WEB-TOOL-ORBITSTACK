@@ -72,17 +72,22 @@
       "headers": { "Location": "/tools/json-formatter" }
     },
     {
-      "src": "^/tools/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)(?:\\.html)?$",
+      "src": "^/tools/(?:pdf/)?delete-pdf-pages(?:\\.html)?$",
+      "status": 301,
+      "headers": { "Location": "/tools/pdf/remove-pdf-pages" }
+    },
+    {
+      "src": "^/tools/(add-pages-to-pdf|remove-pdf-pages|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)(?:\\.html)?$",
       "status": 301,
       "headers": { "Location": "/tools/pdf/$1" }
     },
     {
-      "src": "^/(?:html/)?tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)\\.html$",
+      "src": "^/(?:html/)?tools/pdf/(add-pages-to-pdf|remove-pdf-pages|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)\\.html$",
       "status": 301,
       "headers": { "Location": "/tools/pdf/$1" }
     },
     {
-      "src": "^/html/tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
+      "src": "^/html/tools/pdf/(add-pages-to-pdf|remove-pdf-pages|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
       "status": 301,
       "headers": { "Location": "/tools/pdf/$1" }
     },
@@ -132,11 +137,11 @@
     { "src": "^/(privacy-policy|terms|disclaimer|cookie-policy|copyright-policy)$", "dest": "/html/pages/legal/$1.html" },
 
     {
-      "src": "^/tools/(image-compressor|image-resizer|image-cropper|image-editor|image-converter|image-to-webp|jpg-to-png|png-to-jpg|webp-to-jpg)$",
+      "src": "^/tools/(image-compressor|compress-image-to-100kb|image-resizer|image-cropper|image-editor|image-converter|image-to-webp|jpg-to-png|png-to-jpg|webp-to-jpg)$",
       "dest": "/html/tools/image/$1.html"
     },
     {
-      "src": "^/tools/pdf/(add-pages-to-pdf|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
+      "src": "^/tools/pdf/(add-pages-to-pdf|remove-pdf-pages|pdf-to-word|pdf-to-excel|pdf-to-powerpoint|pdf-to-txt|pdf-to-png|pdf-editor|sign-pdf|crop-pdf|protect-pdf|unlock-pdf|redact-pdf|add-watermark|add-page-numbers|remove-pdf-metadata|pdf-compare)$",
       "dest": "/html/tools/pdf/$1.html"
     },
     {

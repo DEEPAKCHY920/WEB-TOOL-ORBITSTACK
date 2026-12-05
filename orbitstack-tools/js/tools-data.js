@@ -1,10 +1,10 @@
 /**
  * Orbitstack Tools - Master Centralized Catalog
- * Source of truth for all 52 active browser utilities across tools.orbitstack.in.
+ * Source of truth for all 54 active browser utilities across tools.orbitstack.in.
  */
 
 const ORBITSTACK_TOOLS = [
-  // ==================== IMAGE TOOLS (9) ====================
+  // ==================== IMAGE TOOLS (10) ====================
   {
     id: 'image-compressor',
     name: 'Image Compressor',
@@ -22,6 +22,24 @@ const ORBITSTACK_TOOLS = [
     seoTitle: 'Image Compressor - Reduce Image File Size Online | Orbitstack Tools',
     seoDesc: 'Compress images in your browser with quality control and batch ZIP downloads.',
     keywords: ['image compressor', 'compress jpg', 'compress png', 'compress webp', 'reduce image size', 'shrink photo']
+  },
+  {
+    id: 'compress-image-to-100kb',
+    name: 'Compress Image to 100KB',
+    slug: 'compress-image-to-100kb',
+    url: '/tools/compress-image-to-100kb',
+    route: '/tools/compress-image-to-100kb',
+    category: 'image',
+    categoryName: 'Image Tools',
+    iconColor: 'purple',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`,
+    description: 'Compress JPG, PNG, and WEBP images to exact 20, 50, 100, 150, or 200 KB limits locally.',
+    featured: true,
+    popular: true,
+    status: 'active',
+    seoTitle: 'Compress Image to 100KB Free Online | Orbitstack',
+    seoDesc: 'Compress JPG, PNG & WEBP images to 100KB, 50KB, 20KB, 150KB, or 200KB locally in your browser.',
+    keywords: ['compress image to 100kb', 'compress image to 50kb', 'compress image to 20kb', 'reduce photo size for exam form', 'image compressor for government form']
   },
   {
     id: 'image-resizer',
@@ -330,6 +348,24 @@ const ORBITSTACK_TOOLS = [
     seoTitle: 'Add Pages to PDF - Insert Images, Blank or PDF Pages | Orbitstack Tools',
     seoDesc: 'Add JPG, PNG, WEBP images, blank pages, or pages from another PDF at any position directly in your browser.',
     keywords: ['add pages to pdf', 'insert pages pdf', 'insert image into pdf', 'add image to pdf', 'add blank page pdf', 'pdf page organizer', 'append pdf pages', 'webp to pdf']
+  },
+  {
+    id: 'remove-pdf-pages',
+    name: 'Remove PDF Pages',
+    slug: 'remove-pdf-pages',
+    url: '/tools/pdf/remove-pdf-pages',
+    route: '/tools/pdf/remove-pdf-pages',
+    category: 'pdf',
+    categoryName: 'PDF Tools',
+    iconColor: 'rose',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`,
+    description: 'Delete specific pages or ranges from any PDF visually using thumbnails locally in your browser.',
+    featured: true,
+    popular: true,
+    status: 'active',
+    seoTitle: 'Remove PDF Pages Online Free - Delete Pages | Orbitstack',
+    seoDesc: 'Delete unwanted pages from PDF files locally in your browser. Click thumbnails or enter page ranges with zero uploads.',
+    keywords: ['remove pdf pages', 'delete pdf pages', 'remove pages from pdf', 'delete pages from pdf', 'trim pdf pages']
   },
   {
     id: 'pdf-to-word',

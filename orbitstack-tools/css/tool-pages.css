@@ -964,8 +964,10 @@
 }
 
 .dropzone-title {
+  font-family: 'Poppins', 'Inter', -apple-system, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--text-main);
   margin-bottom: 4px;
 }
@@ -1865,4 +1867,119 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 30px;
+}
+
+.success-modal-title,
+.tool-status-heading,
+.merge-files-title {
+  font-family: 'Poppins', 'Inter', -apple-system, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.success-modal-title {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.tool-status-heading {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.tool-status-heading--compact {
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+}
+
+.tool-status-heading--lg {
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.merge-files-title {
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+.target-kb-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.target-kb-btn {
+  padding: 8px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.target-kb-btn small {
+  display: block;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.target-kb-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.img-status-pill.pill-warning {
+  background: rgba(245, 158, 11, 0.14);
+  color: #B45309;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .img-status-pill.pill-warning {
+  background: rgba(245, 158, 11, 0.18);
+  color: #FCD34D;
+}
+
+.related-tools-card {
+  margin-top: 24px;
+}
+
+.related-tools-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.related-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.related-tool-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .target-kb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

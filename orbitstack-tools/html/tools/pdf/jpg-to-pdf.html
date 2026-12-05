@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JPG to PDF Converter - Convert JPEG Photos to PDF Free | Orbitstack Tools</title>
+  <title>JPG to PDF Converter Free - Photos to PDF | Orbitstack</title>
   
-  <meta name="description" content="Convert JPG and JPEG photos into crisp, print-ready PDF files instantly. 100% free client-side JPG to PDF converter with page sizing, margins, and zero uploads.">
+  <meta name="description" content="Convert JPG and JPEG photos to printable PDFs locally in your browser. Reorder pages, set margins and A4 size with zero uploads or watermarks.">
   <meta name="keywords" content="JPG to PDF, JPEG to PDF, Convert JPG to PDF Online, Photos to PDF, Free JPG to PDF Converter, Orbitstack Tools">
   <meta name="author" content="Orbitstack">
   <meta name="robots" content="index, follow">
@@ -13,12 +13,17 @@
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="JPG to PDF Converter - Orbitstack Tools">
-  <meta property="og:description" content="Convert JPG and JPEG photos into organized, customizable PDF documents directly in your browser.">
+  <meta property="og:title" content="JPG to PDF Converter Free - Photos to PDF | Orbitstack">
+  <meta property="og:description" content="Convert JPG and JPEG photos to printable PDFs locally in your browser. Reorder pages, set margins and A4 size with zero uploads or watermarks.">
   <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JPG to PDF Converter Free - Photos to PDF | Orbitstack">
+  <meta name="twitter:description" content="Convert JPG and JPEG photos to printable PDFs locally in your browser. Reorder pages, set margins and A4 size with zero uploads or watermarks.">
+  <meta name="twitter:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
   <meta property="og:url" content="https://tools.orbitstack.in/tools/jpg-to-pdf">
 
-  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,9 +31,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="../../../css/global.css">
-  <link rel="stylesheet" href="../../../css/navbar.css">
-  <link rel="stylesheet" href="../../../css/tool-pages.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/tool-pages.css">
 
   <script type="application/ld+json">
   {
@@ -59,8 +64,8 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="../../../css/faq.css">
-  <link rel="stylesheet" href="../../../css/footer.css">
+  <link rel="stylesheet" href="/css/faq.css">
+  <link rel="stylesheet" href="/css/footer.css">
   <script type="application/ld+json" data-orbitstack-faq="true">
 {
   "@context": "https://schema.org",
@@ -149,7 +154,7 @@
   ]
 }
   </script>
-  <script src="../../../js/routes.js"></script>
+  <script src="/js/routes.js"></script>
 </head>
 <body>
 
@@ -158,7 +163,7 @@
 
   <!-- NAVBAR -->
     <header class="site-header" id="siteHeader"></header>
-  <script src="../../../js/navbar.js"></script>
+  <script src="/js/navbar.js"></script>
 
   <main class="site-container">
     <!-- Breadcrumb -->
@@ -208,7 +213,7 @@
                 <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
               </svg>
             </div>
-            <h2 class="dropzone-title">Drag & Drop JPG / JPEG Photos Here</h2>
+            <p class="dropzone-title">Drag & Drop JPG / JPEG Photos Here</p>
             <p class="dropzone-sub">or click to upload from your device</p>
             <button type="button" class="btn-choose" id="chooseFilesBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -435,7 +440,7 @@
   <div class="modal-overlay" id="successModal">
     <div class="modal-box">
       <button type="button" class="modal-close-btn" id="modalCloseBtn">&times;</button>
-      <h2 class="success-modal-title" style="text-align: center; margin-bottom: 8px;">PDF Created!</h2>
+      <div role="status" class="success-modal-title">PDF Created!</div>
       <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Your PDF was generated successfully.</p>
       <div class="success-stats-box">
         <div class="success-stat-item"><span class="label">Document:</span><span class="val" id="successFileName">orbitstack.pdf</span></div>
@@ -455,11 +460,11 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-  <script src="../../../js/tools/pdf/pdf-core.js"></script>
-  <script src="../../../js/tools/pdf/image-to-pdf.js"></script>
-  <script src="../../../js/tools-data.js"></script>
-  <script src="../../../js/search.js"></script>
-  <script src="../../../js/faq.js"></script>
-  <script src="../../../js/footer.js"></script>
+  <script src="/js/tools/pdf/pdf-core.js"></script>
+  <script src="/js/tools/pdf/image-to-pdf.js"></script>
+  <script src="/js/tools-data.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/faq.js"></script>
+  <script src="/js/footer.js"></script>
 </body>
 </html>

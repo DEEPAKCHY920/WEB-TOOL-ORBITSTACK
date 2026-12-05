@@ -3,32 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add Pages to PDF - Insert Images, Blank or PDF Pages Online Free | Orbitstack Tools</title>
+  <title>Add Pages to PDF Online Free - Insert | Orbitstack</title>
 
-  <meta name="description" content="Add JPG, PNG, WEBP images, blank pages, or pages from another PDF at any position. Reorder, delete, preview real thumbnails, and download your PDF 100% locally in your browser.">
+  <meta name="description" content="Insert JPG/PNG images, blank pages, or PDF pages at any position in your browser. Reorder, delete, and save privately with zero uploads.">
   <meta name="keywords" content="Add Pages to PDF, Insert Image into PDF, JPG to PDF Pages, Add Blank Page to PDF, PDF Page Organizer, Orbitstack Tools">
   <meta name="author" content="Orbitstack">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://tools.orbitstack.in/tools/pdf/add-pages-to-pdf">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Add Pages to PDF - Insert Blank or PDF Pages Online Free | Orbitstack Tools">
-  <meta property="og:description" content="Insert blank pages or import pages from other PDF documents at any position, reorder thumbnails, and export a clean PDF locally in your browser.">
+  <meta property="og:title" content="Add Pages to PDF Online Free - Insert | Orbitstack">
+  <meta property="og:description" content="Insert JPG/PNG images, blank pages, or PDF pages at any position in your browser. Reorder, delete, and save privately with zero uploads.">
   <meta property="og:url" content="https://tools.orbitstack.in/tools/pdf/add-pages-to-pdf">
   <meta property="og:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
 
-  <link rel="icon" type="image/svg+xml" href="../../../assets/logo/logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Add Pages to PDF Online Free - Insert | Orbitstack">
+  <meta name="twitter:description" content="Insert JPG/PNG images, blank pages, or PDF pages at any position in your browser. Reorder, delete, and save privately with zero uploads.">
+  <meta name="twitter:image" content="https://tools.orbitstack.in/assets/logo/logo.svg">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../../../css/global.css">
-  <link rel="stylesheet" href="../../../css/navbar.css">
-  <link rel="stylesheet" href="../../../css/tool-pages.css">
-  <link rel="stylesheet" href="../../../css/add-pages-to-pdf.css">
-  <link rel="stylesheet" href="../../../css/faq.css">
-  <link rel="stylesheet" href="../../../css/footer.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/tool-pages.css">
+  <link rel="stylesheet" href="/css/add-pages-to-pdf.css">
+  <link rel="stylesheet" href="/css/faq.css">
+  <link rel="stylesheet" href="/css/footer.css">
 
   <script type="application/ld+json">
   {
@@ -147,7 +152,7 @@
   ]
 }
   </script>
-  <script src="../../../js/routes.js"></script>
+  <script src="/js/routes.js"></script>
 </head>
 <body>
 
@@ -156,7 +161,7 @@
 
   <!-- NAVBAR -->
   <header class="site-header" id="siteHeader"></header>
-  <script src="../../../js/navbar.js"></script>
+  <script src="/js/navbar.js"></script>
 
   <main class="site-container">
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -212,7 +217,7 @@
         <!-- Uploaded Files Summary -->
         <div class="ap-files-panel">
           <div class="ap-files-header">
-            <h2>Uploaded Files (<span id="sourceFileCount">0</span>)</h2>
+            <p class="ap-files-title" role="status">Uploaded Files (<span id="sourceFileCount">0</span>)</p>
             <div class="ap-toolbar-group">
               <button type="button" class="btn-outline-sm" id="addMorePdfsBtn">+ Add More Files (PDF / Images)</button>
               <button type="button" class="btn-outline-sm ap-btn-danger-sm" id="resetAllBtn">Reset Workspace</button>
@@ -286,7 +291,7 @@
               <div class="success-icon-circle">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>
               </div>
-              <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Updated PDF Downloaded!</h2>
+              <div role="status" class="tool-status-heading tool-status-heading--compact">Updated PDF Downloaded!</div>
               <p style="color: var(--text-muted); font-size: 0.92rem;" id="exportSuccessDesc">Your PDF has been assembled locally and downloaded.</p>
               <div class="result-stats-grid" style="margin-bottom: 18px;">
                 <div class="result-stat-card">
@@ -519,6 +524,16 @@
       </div>
     </section>
 
+    <section class="guide-card related-tools-card" aria-labelledby="related-pdf-heading">
+      <h2 id="related-pdf-heading">Related PDF Workflows</h2>
+      <p>Need only to delete unwanted sheets, extract ranges, or combine entire files?</p>
+      <div class="related-tools-links">
+        <a href="/tools/pdf/remove-pdf-pages" class="related-tool-pill">Remove PDF Pages</a>
+        <a href="/tools/split-pdf" class="related-tool-pill">Split PDF</a>
+        <a href="/tools/merge-pdf" class="related-tool-pill">Merge PDF</a>
+      </div>
+    </section>
+
     <!-- HOW TO USE GUIDE -->
     <section class="tool-guide-grid">
       <article class="guide-card">
@@ -649,11 +664,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-  <script src="../../../js/tools/pdf/pdf-core.js"></script>
-  <script src="../../../js/tools/pdf/add-pages-to-pdf.js"></script>
-  <script src="../../../js/tools-data.js"></script>
-  <script src="../../../js/search.js"></script>
-  <script src="../../../js/faq.js"></script>
-  <script src="../../../js/footer.js"></script>
+  <script src="/js/tools/pdf/pdf-core.js"></script>
+  <script src="/js/tools/pdf/add-pages-to-pdf.js"></script>
+  <script src="/js/tools-data.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/faq.js"></script>
+  <script src="/js/footer.js"></script>
 </body>
 </html>
